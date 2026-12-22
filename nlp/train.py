@@ -38,21 +38,21 @@ def read(folder):
 
 
 def noisy(text, language):
-    """The same phrase the way people type it: a filler word, a typo."""
-    chance = random.random()
+    """The same phrase the way people type it: a filler word, a typo. Always the same one, so new phrases do not change the others."""
+    dice = random.Random(text)
+    chance = dice.random()
     if chance < .35 and language in BEFORE:
-        text = random.choice(BEFORE[language].split('|')) + text
+        text = dice.choice(BEFORE[language].split('|')) + text
     elif chance < .65 and language in AFTER:
-        text += random.choice(AFTER[language].split('|'))
-    if random.random() < .35 and len(text) >= 6:
-        i = random.randrange(1, len(text) - 1)
-        text = random.choice([text[:i] + text[i + 1:], text[:i] + text[i + 1] + text[i] + text[i + 2:], text[:i] + text[i] + text[i:]])
+        text += dice.choice(AFTER[language].split('|'))
+    if dice.random() < .35 and len(text) >= 6:
+        i = dice.randrange(1, len(text) - 1)
+        text = dice.choice([text[:i] + text[i + 1:], text[:i] + text[i + 1] + text[i] + text[i + 2:], text[:i] + text[i] + text[i:]])
     return text
 
 
 def train(rows):
     """Returns (intents, rarity, bias, weights)."""
-    random.seed(0)
     found = [features(text) for _, _, text in rows] + [features(noisy(text, language)) for _, language, text in rows]
     y = np.array([row[0] for row in rows] * 2)
     buckets = np.concatenate([np.array(f, int) for f in found])
