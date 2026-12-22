@@ -3267,6 +3267,8 @@ Compliment	pt	mona vc é um bafo
 Compliment	pt	amiga vc é bafo
 Compliment	pt	vc hoje tá um bafo só
 Compliment	pt	você tá um bafo de linda
+Compliment	pt	gata vc tá um bafo
+Compliment	pt	vc tá um bafo hoje amiga
 Compliment	pt	vc é bafo
 Compliment	pt	vc é um bafo
 Compliment	pt	isso ficou bafo
@@ -4429,6 +4431,11 @@ Faith	en	praise the lord
 Faith	en	i prayed to the lord
 Faith	en	the lord bless you
 Faith	en	i believe in the lord
+Faith	en	the lord is good
+Faith	en	trust in the lord
+Faith	en	thank the lord
+Faith	en	in the name of the lord
+Faith	en	the lord is my strength
 Faith	en	do you believe in god?
 Faith	en	god bless you
 Faith	en	jesus loves you
@@ -4496,6 +4503,33 @@ Faith	pt	o senhor é bom
 Faith	pt	só o senhor pra salvar a gente
 Faith	pt	só jesus salva
 Faith	pt	o senhor é o salvador
+Faith	pt	o senhor é a minha força
+Faith	pt	o senhor é a minha salvação
+Faith	pt	o senhor é a minha rocha
+Faith	pt	o senhor é justo
+Faith	pt	o senhor é misericordioso
+Faith	pt	o senhor é maravilhoso
+Faith	pt	o senhor é contigo
+Faith	pt	o senhor cuida da gente
+Faith	pt	o senhor cuida de todos
+Faith	pt	o senhor te proteja
+Faith	pt	que o senhor te acompanhe
+Faith	pt	que o senhor ilumine seu caminho
+Faith	pt	entrego minha vida ao senhor
+Faith	pt	entreguei tudo ao senhor
+Faith	pt	tá nas mãos do senhor
+Faith	pt	graças ao senhor eu tô aqui
+Faith	pt	agradeço ao senhor todo dia
+Faith	pt	agradeci ao senhor pela vida
+Faith	pt	confio no senhor
+Faith	pt	busque o senhor
+Faith	pt	a palavra do senhor
+Faith	pt	na casa do senhor
+Faith	pt	louvo ao senhor
+Faith	pt	o senhor ouviu minha oração
+Faith	pt	o senhor tem um plano pra mim
+Faith	pt	nosso senhor jesus cristo
+Faith	pt	a bênção do senhor
 Faith	pt	você acredita em deus?
 Faith	pt	deus te abençoe
 Faith	pt	fica com deus
@@ -10580,6 +10614,28 @@ Reaction	en	lord, give me patience
 Reaction	en	god, that scared me
 Reaction	en	jeez, you scared me
 Reaction	en	omg you scared me
+Reaction	en	omg lord
+Reaction	en	lord omg
+Reaction	en	oh my lord
+Reaction	en	sweet jesus
+Reaction	en	jesus christ
+Reaction	en	jesus h christ
+Reaction	en	oh god
+Reaction	en	good god
+Reaction	en	god almighty
+Reaction	en	dear lord
+Reaction	en	dear god
+Reaction	en	holy moly
+Reaction	en	holy crap
+Reaction	en	lord have mercy on me
+Reaction	en	i'm gonna die laughing
+Reaction	en	i almost died laughing
+Reaction	en	i could die laughing
+Reaction	en	you make me want to die laughing
+Reaction	en	i'm dying of cringe
+Reaction	en	i could die of cringe
+Reaction	en	i want to die of secondhand embarrassment
+Reaction	en	i almost died of shame
 Reaction	en	gagged
 Reaction	en	im crine
 Reaction	en	crine
@@ -10608,10 +10664,8 @@ Reaction	en	omfg
 Reaction	en	oh lord
 Reaction	en	lord have mercy
 Reaction	en	jesus
-Reaction	en	jesus christ
 Reaction	en	good lord
 Reaction	en	good heavens
-Reaction	en	holy moly
 Reaction	en	bruh
 Reaction	en	bro
 Reaction	en	bro what
@@ -10768,6 +10822,72 @@ Reaction	pt	meu senhor amado
 Reaction	pt	senhor, que barulho
 Reaction	pt	senhor, que foi isso
 Reaction	pt	senhor, o que é isso
+Reaction	pt	senhor, de novo não
+Reaction	pt	senhor, de novo isso
+Reaction	pt	senhor, lá vem
+Reaction	pt	senhor, ninguém merece
+Reaction	pt	senhor, e agora
+Reaction	pt	senhor, olha a hora
+Reaction	pt	ai senhor, de novo
+Reaction	pt	senhor, socorro
+Reaction	pt	senhor, que coisa
+Reaction	pt	mds senhor
+Reaction	pt	mds senhor que isso
+Reaction	pt	senhor mds
+Reaction	pt	ai mds senhor
+Reaction	pt	mds senhor jesus
+Reaction	pt	senhor jesus que isso
+Reaction	pt	senhor!
+Reaction	pt	senhor!!
+Reaction	pt	senhor...
+Reaction	pt	senhor?!
+Reaction	pt	pqp senhor
+Reaction	pt	krl senhor
+Reaction	pt	nossa senhor
+Reaction	pt	gente senhor
+Reaction	pt	senhor gente
+Reaction	pt	mds senhor amado
+Reaction	pt	senhor amado mds
+Reaction	pt	senhor do céu mds
+Reaction	pt	ai senhor amado
+Reaction	pt	ai senhor jesus
+Reaction	pt	oh senhor
+Reaction	pt	ô senhor
+Reaction	pt	senhor misericórdia
+Reaction	pt	misericórdia
+Reaction	pt	misericórdia senhor
+Reaction	pt	senhor tende piedade
+Reaction	pt	jesus amado
+Reaction	pt	jesus cristo
+Reaction	pt	jesus maria josé
+Reaction	pt	ai jesus amado
+Reaction	pt	deus me livre
+Reaction	pt	deus me dibre
+Reaction	pt	valha-me deus
+Reaction	pt	vixe maria
+Reaction	pt	virgem maria
+Reaction	pt	minha nossa senhora
+Reaction	pt	nossa senhora mds
+Reaction	pt	credo em cruz
+Reaction	pt	pai amado
+Reaction	pt	pai do céu
+Reaction	pt	meu pai do céu
+Reaction	pt	deus é mais
+Reaction	pt	sangue de jesus tem poder
+Reaction	pt	jesus me segura
+Reaction	pt	senhor me segura
+Reaction	pt	senhor me leva
+Reaction	pt	quero morrer de rir com isso
+Reaction	pt	vou morrer de rir
+Reaction	pt	quase morri de rir
+Reaction	pt	me matei de rir
+Reaction	pt	vou me matar de rir
+Reaction	pt	eu ia morrer de rir
+Reaction	pt	me mata de rir
+Reaction	pt	quero morrer de tanta vergonha
+Reaction	pt	vou morrer de vergonha
+Reaction	pt	morri de vergonha
+Reaction	pt	quase morri de vergonha
 Reaction	pt	to gag
 Reaction	pt	fiquei gag
 Reaction	pt	gag de la gag
@@ -10800,10 +10920,7 @@ Reaction	pt	que b.o
 Reaction	pt	uó
 Reaction	pt	que uó
 Reaction	pt	quero morrer de vergonha alheia
-Reaction	pt	vou morrer de vergonha
-Reaction	pt	morri de vergonha
 Reaction	pt	quero morrer de rir
-Reaction	pt	vou morrer de rir
 Reaction	pt	morri de rir
 Reaction	pt	to morrendo de rir
 Reaction	pt	quero morrer de tanto rir
@@ -10818,18 +10935,13 @@ Reaction	pt	senhor jesus
 Reaction	pt	meu senhor
 Reaction	pt	senhor que isso
 Reaction	pt	jesus
-Reaction	pt	jesus amado
-Reaction	pt	misericórdia
 Reaction	pt	ave maria
 Reaction	pt	nossa senhora
 Reaction	pt	nossinhora
 Reaction	pt	minha nossa
 Reaction	pt	meu deus do céu
-Reaction	pt	mds senhor
 Reaction	pt	meu pai amado
-Reaction	pt	pai amado
 Reaction	pt	pelo amor de deus
-Reaction	pt	deus me livre
 Reaction	pt	credo
 Reaction	pt	cruz credo
 Reaction	pt	cruzes
@@ -10842,7 +10954,6 @@ Reaction	pt	uai
 Reaction	pt	uai sô
 Reaction	pt	égua
 Reaction	pt	vixe
-Reaction	pt	vixe maria
 Reaction	pt	vish
 Reaction	pt	afe
 Reaction	pt	aff
@@ -12808,7 +12919,6 @@ Swear	en	oh shit
 Swear	en	ah shit
 Swear	en	holy shit
 Swear	en	holy fuck
-Swear	en	holy crap
 Swear	en	crap
 Swear	en	oh crap
 Swear	en	damn
