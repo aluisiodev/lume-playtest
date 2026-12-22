@@ -1,11 +1,13 @@
 # Lume playtest
 
-A small web page where people chat with Lume, the AI of a game in development. Lume understands English and Portuguese with a small language model that runs offline, and answers with hand-written lines. No large language model is involved.
+A small web page where people chat with Lume, the AI of a game in development. Lume understands English and Portuguese, slang and swear words included, and answers with hand-written lines. No large language model is involved.
+
+**The language model is ours, trained from scratch, and free to use in your own game or bot: see [nlp/](nlp/).**
 
 ## How it works
 
 1. `lume_privacy.py` looks for e-mails and long numbers. They are erased before anything is saved. No filter catches everything, so messages are also checked by hand before any of them is published.
-2. `lume_nlp.py` turns the message into a vector, and a small layer trained for Lume picks one of its topics.
+2. `nlp/word_reader.py` guesses the topic of the message in about a millisecond, on a normal processor.
 3. `lume_conversation.py` chooses a line, remembers what was said and asks when it is not sure.
 4. `server.py` serves the page and stores the message, topic, reply, rating and consent in Postgres.
 
@@ -24,4 +26,4 @@ There are no accounts, and the app does not store names or network addresses. To
 
 ## License
 
-The code is under the [MIT License](LICENSE). **Lume's lines, face and character are not**: see [LICENSE-LUME.md](LICENSE-LUME.md). Third-party work is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+The code and everything in `nlp/` are under the [MIT License](LICENSE). **Lume's lines, face and character are not**: see [LICENSE-LUME.md](LICENSE-LUME.md). The fonts are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

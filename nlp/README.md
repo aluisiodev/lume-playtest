@@ -1,0 +1,75 @@
+# Word reader
+
+A tiny, free language model that guesses what a short chat message is about. Made for characters in games and small bots, in **English and Brazilian Portuguese**, with the way people really type: slang, typos, shorthand and swear words.
+
+```
+$ python word_reader.py "bro im hungry af" "cê tá viva?" "what is a router"
+Hunger (50%)
+Alive (58%)
+Unknown (36%)
+```
+
+- **Ours from top to bottom.** Trained from scratch on 19,000 phrases written for it. No pretrained model, no scraped messages.
+- **Offline and small.** One 7 MB file, about a millisecond per message on a normal processor. No graphics card, no server, no key.
+- **No dependencies.** One Python file or one C# file, which works in Unity. Both give the same answers.
+- **Not generative.** It never writes anything. It tells you the topic, and you write the answers.
+- **Yours to change.** Add phrases or whole new intents and train again in seconds.
+
+## Use it
+
+Python 3.9 or newer:
+
+```python
+from word_reader import WordReader
+
+reader = WordReader('model.bytes', 'intents.json')
+reader.guess('are you alive?')      # ('Alive', chance)
+reader.chances('are you alive?')    # the chance of every intent, in the order of reader.intents
+```
+
+C# (put `model.bytes` and `intents.json` in a Unity `Resources` folder, or read them any other way):
+
+```csharp
+[System.Serializable] class Info { public float minScore; public string[] intents; }
+
+var info = JsonUtility.FromJson<Info>(Resources.Load<TextAsset>("intents").text);
+var reader = new AIBox.WordReader(Resources.Load<TextAsset>("model").bytes, info.intents);
+double[] chances = reader.Chances("are you alive?");  // below info.minScore, treat it as Unknown
+```
+
+## Teach it something new
+
+The phrases are in `phrases/`, one per line: intent, language, text. Add yours, then:
+
+```
+pip install numpy scipy scikit-learn
+python train.py
+```
+
+To start from zero with your own intents, make a folder with your own `.tsv` files and run `python train.py my_phrases/ my.bytes my.json`. Some 30 different phrases per intent are a good start. Keep an intent called `Unknown` with messages about anything else, so the model learns to say that it does not know.
+
+## How it works
+
+Every message is broken into words, pairs of words and pieces of words. Each one falls into one of 65,536 buckets, and rare buckets count more. Every intent has one weight per bucket, learned with logistic regression. That is all: it reads words, not meaning, so a sentence with no familiar words becomes `Unknown`.
+
+## How good is it
+
+Measured on messages that were not used for training:
+
+| Test | English | Portuguese |
+|---|---|---|
+| Conversations with 40 invented players, right topic out of 102 | 63% | 64% |
+| Slang and swear words, 54 messages | 83% | 87% |
+| 1,780 real messages about other subjects, noticed as Unknown | 77% | 90% |
+
+The invented players and the slang test were written by the same author as the phrases, so expect a little less with real people.
+
+## Good to know
+
+- The phrases include insults and swear words, because players use them. Slurs were left out.
+- `Crisis` means that someone may be talking about hurting themselves. It is not a medical tool and it will miss some messages. If you use it, show real help, never a joke.
+- The phrases talk to a character called Lume. The name and the character belong to her game, but the phrases are free to use.
+
+## License
+
+[MIT](LICENSE). Free for anything, games you sell included. Please keep the copyright notice.

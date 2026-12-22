@@ -1,11 +1,9 @@
-"""Python port of LumeConversation.cs and LumeIntentClassifier.cs. One instance per player."""
+"""Python port of LumeConversation.cs, LumeIntentClassifier.cs and LumeRules.cs."""
 import json
 import re
 import unicodedata
 
-import numpy as np
-
-from lume_nlp import clean
+from nlp.word_reader import WordReader, clean, no_accents
 from lume_privacy import mask
 
 SHORT_ANSWERS = {word: answer for answer, words in {
@@ -15,6 +13,8 @@ SHORT_ANSWERS = {word: answer for answer, words in {
     'Who': 'whos there|who is there|who|who is it|quem e|quem ta ai|quem esta ai|quem',
     'More': 'another|another one|one more|tell me another|tell me another one|more|outra|mais uma|mais|conta outra|conta mais uma|fala outra',
 }.items() for word in words.split('|')}
+# Plain enough to get "yes what?" when she asked nothing. "ok" and "never" go to the model instead.
+PLAIN_YES_OR_NO = set('yes y yeah yep yup sim s ss aham uhum no n nope nah nao nn'.split())
 
 
 # The player may be talking about hurting themselves. Checked before anything else, on plain() text.
@@ -22,11 +22,53 @@ CRISIS = re.compile(
     r'\b((quero|queria|vou|penso em|pensei em|pensando em|vontade de) (me matar|me cortar|me machucar)|(quero|queria|penso em|vontade de) morrer|suicid(?!a squad|e squad)\w*|'
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
     r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
-    r'(hurting|cutting) myself|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms)\b(?! (de|from|of) )(?! laughing)')
-MAYBE_CRISIS = .2  # lower than for other intents: offering help by mistake is better than joking by mistake
+    r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms)\b(?! (de|from|of) )(?! laughing)')
+STAYS_ON_TOPIC = 3  # a message is more likely to be about the same topic as her last line
+ASK_WHICH_TOPIC = .08  # a guess this weak becomes "is it about {a} or {b}?"
+SURE = .3  # below this, a short question that repeats her words is about her words
+QUICK_TOPICS = {'Unknown', 'Greeting', 'Goodbye', 'Crisis', 'Thanks', 'Testing', 'Agree', 'Refuse', 'Reaction', 'Swear'}
+MAYBE_CRISIS = .25  # lower than for other intents: offering help by mistake is better than joking by mistake
 
-# About the conversation itself, so never offered in "are you talking about {a} or {b}?".
-TALK = ('Repeat', 'Agree', 'Refuse', 'Doubt', 'Wait', 'Avoid', 'Understood', 'Goodbye', 'Apology', 'Complaint', 'Compliment', 'Lewd', 'Crisis')
+# "my name is Ana". One word, and only words that can be a name.
+NAME = re.compile(r"\b(?:me chamo|meu nome (?:é|e)|(?:pode|podes) me chamar de|(?:meus amigos|todo mundo) (?:me chamam|me chama) de|my name is|(?:my|the) name'?s|(?:you can|just) call me|(?:friends|everyone|everybody|people) calls? me) (?:o |a )?([^\W\d_][^\W\d_'\-]{1,19})", re.I)
+NOT_A_NAME = re.compile(
+    r'(nao|not|none|nenhum|qual|what|quem|who|que|como|how|um|uma|an|the|so|really|very|muito|bem|tao|segredo|secret|mesmo|ainda|still|igual|'
+    r'important|importante|irrelevante|irrelevant|feio|ugly|bonito|estranho|strange|weird|dificil|hard|comum|common|legal|cool|you|voce|your|seu|tua|mine|meu|later|depois|when|quando|'
+    r'hitler|adolf|nazi|nigg\w*|fag\w*|cunt|dick|cock|pussy|bitch|fuck\w*|shit\w*|puta|puto|buceta|caralho|porra|cu|cuzao|merda|piroca|pinto|rola|viado|macaco)')  # these go to the model like any message
+
+NUMBER_WORDS = {word: str(n) for words in ('zero um dois tres quatro cinco seis sete oito nove dez', 'zero one two three four five six seven eight nine ten')
+                for n, word in enumerate(words.split())}
+SUM = re.compile(
+    r"(?P<cue>(?:e |ok |and |so )?(?:quanto e|quanto da|quanto que e|quanto fica|quantos sao|calcula|how much is|what is|what's|whats|solve|calculate) )?"
+    r'(?P<a>\d{1,4}) ?(?P<sign>\+|\*|x|-|/|mais|menos|vezes|dividido por|plus|minus|times|divided by) ?(?P<b>\d{1,4}) ?(?P<equals>=)?[ ?!.]*')
+SIGNS = {'mais': '+', 'plus': '+', 'menos': '-', 'minus': '-', 'vezes': '*', 'times': '*', 'x': '*', 'dividido por': '/', 'divided by': '/'}
+
+# Messages without a single word.
+HEARTS = '❤♥💕💖💗💘💙💚💛🧡💜🖤🤍🤎💞💓💝💋😍🥰😘🤗'
+SMILEYS = {smiley: intent for intent, smileys in {
+    'Love': HEARTS, 'Laugh': '😂🤣😹😆😅😄😁', 'Sadness': '😢😭😞😔💔☹🙁😿😥😓', 'Insult': '😡🤬🖕😠', 'Greeting': '👋', 'Agree': '👍👌🤝', 'Refuse': '👎',
+}.items() for smiley in smileys}
+TYPED_SMILEY = re.compile(r"[:;=xX8][-']?([)\](\[dDpPoO3/|*]+)")
+
+# When the model does not know, she answers the kind of question, or gives back one of the player's own words. All on plain() text.
+OPENING = r'^(?:(?:and|so|but|ok|hey|lume|e|mas|entao|ei|oi|ai|tipo|mano|cara|nossa|puts|eita|meu deus|puta que pariu|porra|caralho|oh my god|bro|dude|bruh|damn|fuck|shit) )*'
+KINDS = [(kind, re.compile(OPENING + r'(?:' + words + r')\b')) for kind, words in (
+    ('AskHowMany', r'how (?:many|much|old|long|far|tall|big|fast|deep|high|heavy)|quant[oa]s?|qual (?:a |o )?(?:altura|tamanho|peso|velocidade|distancia|idade|populacao|preco|valor)'),
+    ('AskHow', r"how (?:do|to|can|does|did|would|should)|(?:(?:can|could) you )?(?:show|teach|tell) me how|(?:o )?como|me ensina|passo a passo"),
+    ('AskWho', r'who|whos|whose|quem|de quem|com quem|pra quem'),
+    ('AskWhen', r'when|whens|what (?:day|date|time|year|month)|quando|que (?:dia|horas|ano|mes)|desde quando|ate quando'),
+    ('AskWhere', r'where|wheres|onde|aonde|de onde|pra onde|cade'),
+    ('AskFor', r'(?:(?:can|could|will|would) (?:you|u) |please |por favor |por favor me |now |agora |me |voce |pode |poderia |consegue )*(?:write|rewrite|reply as|tell me (?:the|more|a|about)|expand|elaborate|provide|translate|make|create|give me|list|name|recommend|suggest|solve|convert|summarize|fix|generate|build|draw|find|search|'
+               r'faz|faca|fazer|escreve|escreva|escrever|reescreva|reescrever|conte|envie|sugira|dar|traduz|traduza|cria|crie|da|de|lista|liste|cita|cite|recomenda|recomende|indica|indique|resolve|resolva|calcula|converte|resume|resuma|corrige|corrija|gera|gere|procura|pesquisa)'),
+    ('AskWhat', r'what|whats|which|define|explain|describe|o que|qual|quais|que|explica|explique|me explica|defina|descreva'),
+)]
+HEAVY = re.compile(
+    r'\b(abus(?:ed?|ive|o|ou|ad[ao])|rap(?:ed?|ist)|molest\w*|assault\w*|(?:beats?|beaten|hits?|hurts) me|cancer|tumou?r|chemo\w*|died|dying|dead|death|funeral|murdered|(?:killed|lost) (?:my|his|her|him|himself|herself)|miscarriage|overdos\w*|addict\w*|'
+    r'bull(?:y|ied|ying)|harass\w*|hospice|estupr\w*|violentad[oa]|me bat(?:e|eu|ia|em)|quimio\w*|morreu|faleceu|morte d[aeo]|velorio|enterro|assassin\w*|mataram|viciad[oa]|assedi\w*|derrame|aborto)\b')
+ABOUT_THEM = re.compile(r'\b(i|im|ive|my|me|we|our|eu|meus?|minhas?|nos|noss[oa]s?|gente)\b')
+NOT_REPEATED = re.compile(r'\b(hitler|adolf|nazi\w*|nigg\w*|fag\w*|retard\w*|cunt\w*|dicks?|cocks?|puss(?:y|ies)|bitch\w*|fuck\w*|shit\w*|whores?|sluts?|rap(?:e|ist)\w*|porn\w*|sex\w*|nudes?|put[ao]s?|bucet\w*|caralh\w*|porra|cuz\w*|merda|pirocas?|viad\w*|macacos?|estupr\w*|pedo\w*|fod\w*|fud\w*|cu|cacete|arrombad\w*|bosta|crap\w*|damn\w*|\w*asses|\w*ass|asshole\w*|bastard\w*|wank\w*|twat\w*)\b')
+LIKE_A_VERB = re.compile(r'(ing|ed|ly|ando|endo|indo|mente|[aei]r|[eo]u|[aei]ram|[aei]va|ado|ada)$')
+BEFORE_A_THING = set('the a an my your this that these those some our his her their o os as um uma uns umas meu minha meus minhas seu sua seus suas esse essa este esta aquele aquela do da dos das no na nos nas pelo pela ao num numa'.split())
 
 
 def plain(text):
@@ -38,44 +80,114 @@ def plain(text):
     return ' '.join(out.split())
 
 
+def name_in(message):
+    """The name the player just gave, or None."""
+    m = NAME.search(message.replace('\u2019', "'"))
+    return m[1][0].upper() + m[1][1:].lower() if m and not NOT_A_NAME.fullmatch(plain(m[1])) else None
+
+
+def sum_in(message):
+    """The result of a simple sum as text, 'zero' when it divides by zero, or None."""
+    text = re.sub(r'[a-z]+', lambda m: NUMBER_WORDS.get(m[0], m[0]), no_accents(message.lower()).replace('\u2019', "'").strip())
+    m = SUM.fullmatch(text)
+    if not m or (m['sign'] in 'x-/' and not m['cue'] and not m['equals']):  # "7x1", "24/7" and "9-5" are not questions
+        return None
+    a, b, sign = int(m['a']), int(m['b']), SIGNS.get(m['sign'], m['sign'])
+    if sign != '/':
+        return str(a + b if sign == '+' else a - b if sign == '-' else a * b)
+    if b == 0:
+        return 'zero'
+    cents = (a * 200 // b + 1) // 2  # two decimals, rounded half up
+    return f'{cents // 100}.{cents % 100:02}'.rstrip('0').rstrip('.')
+
+
+def kind_of(message, common):
+    """(topic, word) for a message the model did not know. word is the one she gives back; common holds the ones not worth it."""
+    text = plain(clean(message))
+    if HEAVY.search(text) and ABOUT_THEM.search(text) and '?' not in message:
+        return 'Heavy', None
+    for kind, opening in KINDS:
+        if opening.search(text):
+            return kind, None
+    if NOT_REPEATED.search(text):
+        return 'Unknown', None
+    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)*", clean(message))
+    good = [w for w in words if 4 <= len(w) <= 16 and "'" not in w and plain(w) not in common]
+    good = [w for w in good if not LIKE_A_VERB.search(plain(w))] or good
+    after = [w for before, w in zip(words, words[1:]) if plain(before) in BEFORE_A_THING and w in good]
+    return ('Word', after[0] if after else max(good, key=len)) if good else ('Unknown', None)
+
+
+def wordless(message):
+    """The topic of a message made only of smileys or punctuation, or None when it has words."""
+    text = message.strip()
+    if re.fullmatch(r'(<3+ *)+|s2', text, re.I):
+        return 'Love'
+    m = TYPED_SMILEY.fullmatch(text)
+    if m:
+        return 'Laugh' if m[1][0] in 'dD' else 'Sadness' if m[1][0] in '([/' else 'Emoji'
+    if any(c.isalnum() for c in text):
+        return None
+    found = next((SMILEYS[c] for c in text if c in SMILEYS), None)
+    if found:
+        return found
+    if '?' in text:
+        return 'Repeat'
+    return 'Emoji' if any(ord(c) > 0x2100 for c in text) else 'Silence'
+
+
+def foreign(message):
+    """Mostly written in another alphabet."""
+    letters = [c for c in no_accents(message.lower()) if c.isalpha()]
+    return 2 * sum(not 'a' <= c <= 'z' for c in letters) > len(letters)
+
+
 class Brain:
-    """The parts every player shares: encoder, intent layer and lines."""
+    """The parts every player shares: the word reader and the lines."""
 
-    def __init__(self, folder, encoder):
-        self.encoder = encoder
-        intents = json.load(open(folder + '/lume_intents.json', encoding='utf8'))
-        lines = json.load(open(folder + '/lume_lines.json', encoding='utf8'))
-        self.intents, self.min_score = intents['intents'], intents['minScore']
-        self.bias = np.array(intents['bias'])
-        self.weights = np.array(intents['weights']).reshape(-1, intents['dim'])
+    def __init__(self, folder):
+        self.reader = WordReader(folder + '/nlp/model.bytes', folder + '/nlp/intents.json')
+        self.intents = self.reader.intents
+        with open(folder + '/lume_lines.json', encoding='utf8') as f:
+            lines = json.load(f)
         self.lines = lines['lines']
-        self.topics = {t['intent']: t for t in lines['topics']}
-        # Always compared in English, so both languages pick the same line.
-        self.line_meaning = {l['id']: encoder([l['en']])[0] for l in self.lines}
+        self.common_words = set(lines['commonWords'].split())
+        self.topics = {t['intent']: t for t in lines['topics']}  # the ones she can ask about: "is it about {a} or {b}?"
+        self.vectors = {}
 
-    def classify(self, meaning):
-        z = self.weights @ meaning + self.bias
-        p = np.exp(z - z.max())
-        p /= p.sum()
-        order = [int(i) for i in np.argsort(-p)]
+    def vector(self, line, language):
+        key = line['id'], language
+        if key not in self.vectors:
+            self.vectors[key] = self.reader.vector(line[language])
+        return self.vectors[key]
+
+    def classify(self, message, talking_about=None):
+        p = self.reader.chances(message)
+        crisis = p[self.intents.index('Crisis')]
+        if talking_about in self.intents and talking_about not in QUICK_TOPICS:
+            i = self.intents.index(talking_about)
+            p[i] = min(1.0, p[i] * STAYS_ON_TOPIC)
+        order = sorted(range(len(p)), key=lambda i: -p[i])
         best = order[0]
-        first, second = [i for i in order if self.intents[i] != 'Unknown' and self.intents[i] not in TALK][:2]
-        return dict(guess=self.intents[best], score=float(p[best]), first=self.intents[first],
-                    second=self.intents[second], first_score=float(p[first]), crisis=float(p[self.intents.index('Crisis')]))
+        first, second = [i for i in order if self.intents[i] != 'Unknown' and self.intents[i] in self.topics][:2]
+        return dict(guess=self.intents[best], score=p[best], first=self.intents[first], second=self.intents[second], first_score=p[first], crisis=crisis)
 
 
 class Conversation:
+    """One player."""
+
     def __init__(self, brain):
         self.brain, self.said, self.last = brain, set(), None
         self.unsure, self.told_about_care = 0, False
         self.last_text = None
+        self.name = None  # what the player asked to be called
 
     def line(self, line_id):
         return next(l for l in self.brain.lines if l['id'] == line_id)
 
     def answer_to_last(self, answer):
         """Her follow-up when her last line has one for this answer."""
-        return next((l for l in self.brain.lines if self.last and l.get('parent') == self.last['id'] and l.get('answer') == answer), None)
+        return next((l for l in self.brain.lines if self.last and l['parent'] == self.last['id'] and l['answer'] == answer), None)
 
     def open(self, portuguese):
         """The line on the screen before the player writes anything."""
@@ -86,13 +198,20 @@ class Conversation:
         text = plain(message)
         if CRISIS.search(text):
             return self.support(portuguese, None)
-        answer = SHORT_ANSWERS.get(text)
-        line = answer and (self.answer_to_last(answer) or next((l for l in self.brain.lines if l['intent'] == 'Loose' and l.get('answer') == answer), None))
+        symbols = wordless(message)
+        answer = {'Agree': 'Yes', 'Refuse': 'No'}.get(symbols) or SHORT_ANSWERS.get(text)
+        line = answer and self.answer_to_last(answer)
+        if not line and not symbols and (text in PLAIN_YES_OR_NO or answer == 'Why'):
+            line = self.next_of([l for l in self.brain.lines if l['intent'] == 'Loose' and l['answer'] == answer])
         if line:
             self.unsure = 0
             return self.say(line, portuguese, None)
-        if not text:
-            return self.say(self.next_line('Unknown'), portuguese, None)
+        if symbols == 'Repeat' and self.last_text:
+            return self.repeat(portuguese, None)
+        if symbols:
+            return self.say(self.next_line(symbols), portuguese, None)
+        if foreign(message):
+            return self.say(self.next_line('Languages'), portuguese, None)
         if not clean(message):
             return self.say(self.next_line('Laugh'), portuguese, None)
 
@@ -100,20 +219,34 @@ class Conversation:
             self.unsure = 0
             return self.say(self.next_line('Private'), portuguese, None)
 
-        meaning = self.brain.encoder([message])[0]
-        r = self.brain.classify(meaning)
-        intent = r['guess'] if r['score'] >= self.brain.min_score else 'Unknown'
+        r = self.brain.classify(message, self.last['intent'] if self.last else None)
+        intent = r['guess'] if r['score'] >= self.brain.reader.min_score else 'Unknown'
         if answer == 'More' and self.last and self.last['intent'] in self.brain.intents:
             intent = self.last['intent']
         if intent == 'Crisis' or r['crisis'] > MAYBE_CRISIS:
             return self.support(portuguese, r)
+        name, result = name_in(message), sum_in(message)
+        if name:
+            self.name = name
+            if intent not in ('Sadness', 'Worry'):
+                intent = 'MyName'
+        elif result:
+            intent = 'MathZero' if result == 'zero' else 'Math'
+        elif intent == 'AskName' or (intent == 'Memory' and self.last and self.last['intent'] == 'MyName'):  # "will you remember it?"
+            intent = 'AskName' if self.name else 'NoName'
+        elif (intent == 'Unknown' or r['score'] < SURE) and '?' in message and self.echoes(text):
+            intent = 'Echo'
         if intent == 'Unknown':
-            ask = self.unsure == 0 and r['guess'] != 'Unknown' and r['first_score'] > .2
+            kind, word = kind_of(message, self.brain.common_words)
+            ask = self.unsure == 0 and kind != 'Heavy' and r['guess'] == r['first'] and r['first_score'] > ASK_WHICH_TOPIC
             self.unsure += 1
-            line, out, r = self.say(self.line('Unsure1') if ask else self.next_line('Unknown'), portuguese, r)
+            line, out, r = self.say(self.line('Unsure1') if ask else self.next_line(kind), portuguese, r)
+            if word:
+                out = self.fill('{word}', word)
             if ask:
                 key = 'pt' if portuguese else 'en'
-                self.last_text = out = out.replace('{a}', self.brain.topics[r['first']][key]).replace('{b}', self.brain.topics[r['second']][key])
+                out = self.fill('{a}', self.brain.topics[r['first']][key])
+                out = self.fill('{b}', self.brain.topics[r['second']][key])
             return line, out, r
 
         self.unsure = 0
@@ -121,25 +254,56 @@ class Conversation:
             return self.say(self.line('LooseRepeat'), portuguese, r)
         if intent in ('Agree', 'Refuse'):
             line = self.answer_to_last('Yes' if intent == 'Agree' else 'No')
-            if line:
+            if line and (r['score'] >= .5 or len(text.split()) <= 5):  # a long sentence is rarely just a yes
                 return self.say(line, portuguese, r)
         if intent == 'Greeting' and self.told_about_care:
             self.told_about_care = False
             return self.say(self.line('Remember1'), portuguese, r)
         if intent in ('Hunger', 'Sleep', 'Medicine'):
             self.told_about_care = True
-        line = self.next_line(intent, None if intent == 'Sadness' else meaning)  # sad messages always get "i'm sorry" first
-        if intent == 'Repeat':  # the repeated line stays the last one, so it can still be answered
-            return line, line['pt' if portuguese else 'en'].replace('{last}', self.last_text), r
-        return self.say(line, portuguese, r)
+        if intent == 'Repeat':
+            return self.repeat(portuguese, r)
+        self.say(self.next_line(intent, message, portuguese), portuguese, r)
+        self.fill('{result}', (result or '').replace('.', ',' if portuguese else '.'))
+        return self.last, self.fill('{name}', self.name or ''), r
 
-    def next_line(self, intent, meaning=None):
-        """The closest line not said yet, or simply the next one when there is no meaning to compare."""
-        options = [l for l in self.brain.lines if l['intent'] == intent and not l.get('parent') and l['id'] != 'Unsure1']
+    def echoes(self, text):
+        """A short question that repeats a word she just said: "the fan spins faster?"."""
+        words = text.split()
+        return len(words) <= 4 and any(len(w) > 3 and w in plain(self.last_text or '').split() for w in words)
+
+    def fill(self, mark, words):
+        self.last_text = self.last_text.replace(mark, words)
+        return self.last_text
+
+    def repeat(self, portuguese, reading):
+        """The repeated line stays the last one, so it can still be answered."""
+        line = self.next_line('Repeat')
+        return line, line['pt' if portuguese else 'en'].replace('{last}', self.last_text), reading
+
+    def next_line(self, intent, message=None, portuguese=False):
+        """First a line written for a detail of the message (its "when" words), then the general ones."""
+        options = [l for l in self.brain.lines if l['intent'] == intent and not l['parent'] and l['id'] != 'Unsure1']
+        if message:
+            text = plain(clean(message))
+            detail = [l for l in options if l['when'] and l['id'] not in self.said and re.search(rf"\b(?:{l['when']})\b", text)]
+            if detail:
+                return self.next_of(detail, message, portuguese)
+        in_order = intent in ('Sadness', 'MyName', 'Math')  # sad messages always get "i'm sorry" first
+        return self.next_of([l for l in options if not l['when']], None if in_order else message, portuguese)
+
+    def next_of(self, options, message=None, portuguese=False):
+        """The line not said yet that shares the most words with the message, or simply the next one."""
         if all(l['id'] in self.said for l in options):
             self.said -= {l['id'] for l in options}
         options = [l for l in options if l['id'] not in self.said]
-        line = options[0] if meaning is None else max(options, key=lambda l: float(meaning @ self.brain.line_meaning[l['id']]))
+        line = options[0]
+        if message:
+            said = self.brain.reader.vector(message)
+            def shared(option):
+                hers = self.brain.vector(option, 'pt' if portuguese else 'en')
+                return sum(value * hers.get(k, 0) for k, value in said.items())
+            line = max(options, key=shared)
         self.said.add(line['id'])
         return line
 
