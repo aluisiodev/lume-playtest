@@ -8,7 +8,7 @@ from lume_privacy import mask
 
 SHORT_ANSWERS = {word: answer for answer, words in {
     'Yes': 'yes|y|yeah|yep|yup|sure|of course|i do|okay|ok|please do|yes please|sim|s|ss|claro|quero|aham|uhum|pode|pode ser|com certeza|sim quero|lembro',
-    'No': 'no|n|nope|nah|never|i dont|no way|no thanks|nao|nn|nem|nunca|nao quero|de jeito nenhum',
+    'No': 'no|n|nope|nah|never|i dont|no way|no thanks|nao|nn|nem|nunca|nao quero|nao precisa|precisa nao|no need|de jeito nenhum',
     'Why': 'why|why not|how come|what do you mean|porque|por que|pq|como assim|por que nao|que outro jeito|que jeito|what other way|which way',
     'Who': 'whos there|who is there|who|who is it|quem e|quem ta ai|quem esta ai|quem',
     'More': 'another|another one|one more|tell me another|tell me another one|more|outra|mais uma|mais|conta outra|conta mais uma|fala outra',
@@ -214,9 +214,10 @@ class Conversation:
         if CRISIS.search(text):
             return self.support(portuguese, None)
         symbols = wordless(message)
-        answer = {'Agree': 'Yes', 'Refuse': 'No'}.get(symbols) or SHORT_ANSWERS.get(text)
+        short = text if text in SHORT_ANSWERS else re.sub(r'(.)\1+', r'\1', text)  # "simm", "nooo"
+        answer = {'Agree': 'Yes', 'Refuse': 'No'}.get(symbols) or SHORT_ANSWERS.get(short)
         line = answer and self.answer_to_last(answer)
-        if not line and not symbols and (text in PLAIN_YES_OR_NO or answer == 'Why'):
+        if not line and not symbols and (short in PLAIN_YES_OR_NO or answer == 'Why'):
             line = self.next_of([l for l in self.brain.lines if l['intent'] == 'Loose' and l['answer'] == answer])
         if line:
             self.unsure = 0
