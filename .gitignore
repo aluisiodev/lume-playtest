@@ -1,0 +1,11 @@
+__pycache__/
+.env
+# Private conversations must never be committed
+*.zip
+_chat*.txt
+*whatsapp*
+*WhatsApp*
+chat_vectors*
+exports/
+*.csv
+*.tsv
