@@ -9,3 +9,6 @@ chat_vectors*
 exports/
 *.csv
 *.tsv
+
+# The phrases our own model learns from: written for it, free to publish
+!nlp/phrases/*.tsv
