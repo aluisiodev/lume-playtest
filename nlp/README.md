@@ -4,12 +4,12 @@ A tiny, free language model that guesses what a short chat message is about. Mad
 
 ```
 $ python word_reader.py "bro im hungry af" "cê tá viva?" "what is a router"
-Hunger (50%)
-Alive (57%)
-Unknown (36%)
+Hunger (54%)
+Alive (55%)
+Unknown (28%)
 ```
 
-- **Ours from top to bottom.** Trained from scratch on nearly 20,000 phrases written for it. No pretrained model, no scraped messages.
+- **Ours from top to bottom.** Trained from scratch on more than 21,000 phrases written for it. No pretrained model, no scraped messages.
 - **Offline and small.** One 7 MB file, about a millisecond per message on a normal processor. No graphics card, no server, no key.
 - **No dependencies.** One Python file or one C# file, which works in Unity. Both give the same answers.
 - **Not generative.** It never writes anything. It tells you the topic, and you write the answers.
@@ -59,8 +59,8 @@ Measured on messages that were not used for training:
 | Test | English | Portuguese |
 |---|---|---|
 | Conversations with 40 invented players, right topic out of 102 | 63% | 64% |
-| Slang and swear words, 54 messages | 88% | 83% |
-| 1,780 real messages about other subjects, noticed as Unknown | 78% | 89% |
+| Slang, swear words and words with two meanings, 162 messages | 70% | 87% |
+| 1,780 real messages about other subjects, noticed as Unknown | 77% | 89% |
 
 The invented players and the slang test were written by the same author as the phrases, so expect a little less with real people.
 

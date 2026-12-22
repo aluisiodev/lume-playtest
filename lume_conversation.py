@@ -23,6 +23,21 @@ CRISIS = re.compile(
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
     r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
     r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms)\b(?! (de|from|of) )(?! laughing)')
+# Someone died: never a joke, whatever the model says. {who} is a person or an animal. On plain() text.
+MOURNING = (
+    r'\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?{who} (?:(?:just|is|are|was|were|has|have|both|already|recently|suddenly|sadly|now|he|she|it|they|ja|tambem|infelizmente|ele|ela) ){0,3}'
+    r'(?:died|dead|passed away|morreu|morreram|faleceu|faleceram)\b'
+    r'(?! (?:of|de) (?:laugh\w*|shame|embarrassment|boredom|cringe|rir|rindo|sono|fome|vergonha|medo|susto|tedio|raiva|inveja|calor|frio|cansaco|saudades?|amores|ciumes?)\b)'
+    r'(?! (?:tired|asleep|serious|laughing|inside|in the game|on level|no jogo|na fase|por dentro)\b)'
+    r'|\b(?:lost|buried|perdi|perdemos|enterrei|enterramos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b'
+    r'|\bput (?:my|our|the) (?:\w+ )?{who} (?:down|to sleep)\b')
+PEOPLE = (
+    r'(?:grand(?:pa|ma|father|mother|parents?)|granny|nana|mom|mum|mother|dad|father|parents?|brother|sister|son|daughter|baby|uncle|aunt|cousin|nephew|niece|wife|husband|boyfriend|girlfriend|friend|'
+    r'avos?|vos?|vovos?|mae|pai|pais|irmaos?|irmas?|filh[oa]s?|ti[oa]s?|prim[oa]s?|esposa|marido|namorad[oa]|amig[oa]s?|sogr[oa]|padrasto|madrasta|sobrinh[oa]|bebe)')
+ANIMALS = (
+    r'(?:dog|doggo|puppy|cat|kitty|kitten|fish|goldfish|hamster|bird|parrot|rabbit|bunny|turtle|horse|guinea pig|pet|'
+    r'cachorr\w+|gat[oa]s?|gatinh[oa]s?|peix\w+|passar\w+|papagaio|coelh[oa]|tartaruga|calopsita|cavalo|bichinh[oa])')
+PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who)) for who in (PEOPLE, ANIMALS))
 STAYS_ON_TOPIC = 3  # a message is more likely to be about the same topic as her last line
 ASK_WHICH_TOPIC = .08  # a guess this weak becomes "is it about {a} or {b}?"
 SURE = .3  # below this, a short question that repeats her words is about her words
@@ -226,7 +241,9 @@ class Conversation:
         if intent == 'Crisis' or r['crisis'] > MAYBE_CRISIS:
             return self.support(portuguese, r)
         name, result = name_in(message), sum_in(message)
-        if name:
+        if PERSON_DIED.search(text) or PET_DIED.search(text):
+            intent, name = 'Sadness' if PERSON_DIED.search(text) else 'PetLoss', None
+        elif name:
             self.name = name
             if intent not in ('Sadness', 'Worry'):
                 intent = 'MyName'
