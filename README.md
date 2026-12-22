@@ -4,7 +4,7 @@ A small web page where people chat with Lume, the AI of a game in development. L
 
 ## How it works
 
-1. `lume_privacy.py` looks for e-mails and long numbers. They are erased before anything is saved.
+1. `lume_privacy.py` looks for e-mails and long numbers. They are erased before anything is saved. No filter catches everything, so the page asks people not to write personal details.
 2. `lume_nlp.py` turns the message into a vector, and a small layer trained for Lume picks one of its topics.
 3. `lume_conversation.py` chooses a line, remembers what was said and asks when it is not sure.
 4. `server.py` serves the page and stores the message, topic, reply, rating and consent in Postgres.
@@ -20,7 +20,7 @@ DATABASE_URL=postgresql://... python server.py
 
 ## Privacy
 
-There are no accounts, and the app does not store names or network addresses. Messages are not in this repository. Only messages from people who agreed (`share`) may ever be published, after a manual check for personal details.
+There are no accounts, and the app does not store names or network addresses. To stop abuse it counts requests per visitor, only in memory, under a scrambled code that changes at every start. Messages are not in this repository. Only messages from people who agreed (`share`) may ever be published, after a manual check for personal details.
 
 ## License
 

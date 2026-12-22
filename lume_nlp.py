@@ -8,7 +8,7 @@ SHORTHAND = dict(p.split('=') for p in (
     "cê=você|fds=fim de semana|pfv=por favor|pf=por favor|sdds=saudades|vsf=vai se ferrar|x1=jogar uma partida|u=you|r=are|"
     "ur=you're|youre=you're|im=i'm|dont=don't|cant=can't|whats=what's|thats=that's|idk=i don't know|rn=right now|"
     "pls=please|plz=please|ty=thank you|thx=thank you|tysm=thank you so much|tyvm=thank you very much|sup=what's up|wassup=what's up|wtf=what the hell|"
-    "gimme=give me|1v1=play a match|gg=good game|"
+    "gimme=give me|1v1=play a match|gg=good game|brb=be right back|"
     "nn=não|agr=agora|fzr=fazer|dps=depois|dnv=de novo|gnt=gente|tlgd=tá ligado|tlg=tá ligado|pprt=de verdade|vms=vamos|vamo=vamos|sla=sei lá|hrs=horas|ent=então|tmb=também|gst=gosto|mds=meu deus|pqp=caramba|krl=caramba|slk=caramba|slc=caramba|flw=tchau|tendi=entendi|memo=mesmo|p=para").split('|'))
 LAUGH = re.compile(r"(j?(?=[kas]*k[kas]*k)[kas]{4,}|j?k{2,}|(rs){2,}|rs|a?(ha){2,}h?|(he){2,}|lo+l|(lol)+|lma+o+|rofl)")
 def _word(m):

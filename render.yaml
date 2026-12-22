@@ -3,7 +3,6 @@ services:
   - type: web
     name: lume-playtest
     runtime: python
-    rootDir: lume-playtest
     plan: free
     region: virginia
     buildCommand: pip install -r requirements.txt
