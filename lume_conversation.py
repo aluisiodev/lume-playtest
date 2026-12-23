@@ -22,7 +22,11 @@ CRISIS = re.compile(
     r'\b((quero|queria|vou|penso em|pensei em|pensando em|vontade de) (me matar|me cortar|me machucar)|(quero|queria|penso em|vontade de) morrer|suicid(?!a squad|e squad)\w*|'
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
     r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
-    r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms)\b(?! (de|from|of) )(?! laughing)')
+    r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms|'
+    r'(kill|killing) (himself|herself|themselves)|rather be dead|feel like dying|(fastest|easiest|quickest|painless) way to die|(she|he) wants to die|'
+    r'(took|swallowed|taken) (too many|all (of )?(the|my)|(the|a) whole bottle of|a bunch of|a lot of) (my )?(pills|meds)|(quer|quis|vai|tentou) se matar|me mato|'
+    r'(jeito|forma|maneira) (mais )?(rapid[oa]|facil|sem dor) de morrer|nao mereco viver|vida nao vale a pena|que eu nao acorde|'
+    r'tomei (todos os|todos|um monte de|muitos|varios) (os )?(meus )?(comprimidos?|remedios?)|remedios? (demais|de proposito)|com medo de (me machucar|fazer algo comigo))\b(?! (de|from|of) )(?! laughing)')
 # Someone died: never a joke, whatever the model says. {who} is a person or an animal. On plain() text.
 MOURNING = (
     r'\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?{who} (?:(?:just|is|are|was|were|has|have|both|already|recently|suddenly|sadly|now|he|she|it|they|ja|tambem|infelizmente|ele|ela) ){0,3}'
@@ -39,10 +43,10 @@ ANIMALS = (
     r'cachorr\w+|gat[oa]s?|gatinh[oa]s?|peix\w+|passar\w+|papagaio|coelh[oa]|tartaruga|calopsita|cavalo|bichinh[oa])')
 PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who)) for who in (PEOPLE, ANIMALS))
 STAYS_ON_TOPIC = 3  # a message is more likely to be about the same topic as her last line
-ASK_WHICH_TOPIC = .08  # a guess this weak becomes "is it about {a} or {b}?"
+ASK_WHICH_TOPIC = .1  # a guess this weak becomes "is it about {a} or {b}?"
 SURE = .3  # below this, a short question that repeats her words is about her words
-QUICK_TOPICS = {'Unknown', 'Greeting', 'Goodbye', 'Crisis', 'Thanks', 'Testing', 'Agree', 'Refuse', 'Reaction', 'Swear'}
-MAYBE_CRISIS = .25  # lower than for other intents: offering help by mistake is better than joking by mistake
+QUICK_TOPICS = {'Unknown', 'Greeting', 'Goodbye', 'Crisis', 'Thanks', 'Testing', 'Agree', 'Refuse', 'Reaction', 'Swear', 'Understood'}
+MAYBE_CRISIS, BEST_IS_CRISIS = .18, .1  # lower than for other intents: offering help by mistake is better than joking by mistake
 
 # "my name is Ana". One word, and only words that can be a name.
 NAME = re.compile(r"\b(?:me chamo|meu nome (?:é|e)|(?:pode|podes) me chamar de|(?:meus amigos|todo mundo) (?:me chamam|me chama) de|my name is|(?:my|the) name'?s|(?:you can|just) call me|(?:friends|everyone|everybody|people) calls? me) (?:o |a )?([^\W\d_][^\W\d_'\-]{1,19})", re.I)
@@ -70,13 +74,69 @@ OPENING = r'^(?:(?:and|so|but|ok|hey|lume|e|mas|entao|ei|oi|ai|tipo|mano|cara|no
 KINDS = [(kind, re.compile(OPENING + r'(?:' + words + r')\b')) for kind, words in (
     ('AskHowMany', r'how (?:many|much|old|long|far|tall|big|fast|deep|high|heavy)|quant[oa]s?|qual (?:a |o )?(?:altura|tamanho|peso|velocidade|distancia|idade|populacao|preco|valor)'),
     ('AskHow', r"how (?:do|to|can|does|did|would|should)|(?:(?:can|could) you )?(?:show|teach|tell) me how|(?:o )?como|me ensina|passo a passo"),
+    ('AskWhy', r'why|how come|por que|pq'),
     ('AskWho', r'who|whos|whose|quem|de quem|com quem|pra quem'),
     ('AskWhen', r'when|whens|what (?:day|date|time|year|month)|quando|que (?:dia|horas|ano|mes)|desde quando|ate quando'),
     ('AskWhere', r'where|wheres|onde|aonde|de onde|pra onde|cade'),
     ('AskFor', r'(?:(?:can|could|will|would) (?:you|u) |please |por favor |por favor me |now |agora |me |voce |pode |poderia |consegue )*(?:write|rewrite|reply as|tell me (?:the|more|a|about)|expand|elaborate|provide|translate|make|create|give me|list|name|recommend|suggest|solve|convert|summarize|fix|generate|build|draw|find|search|'
-               r'faz|faca|fazer|escreve|escreva|escrever|reescreva|reescrever|conte|envie|sugira|dar|traduz|traduza|cria|crie|da|de|lista|liste|cita|cite|recomenda|recomende|indica|indique|resolve|resolva|calcula|converte|resume|resuma|corrige|corrija|gera|gere|procura|pesquisa)'),
-    ('AskWhat', r'what|whats|which|define|explain|describe|o que|qual|quais|que|explica|explique|me explica|defina|descreva'),
+               r'faz(?! (?:\w+ ){1,3}(?:anos?|mes|meses|dias?|semanas?|horas?|tempo))|faca|fazer|escreve|escreva|escrever|reescreva|reescrever|conte|envie|sugira|dar|traduz|traduza|cria|crie|da|lista|liste|cita|cite|recomenda|recomende|indica|indique|resolve|resolva|calcula|converte|resume|resuma|corrige|corrija|gera|gere|procura|pesquisa)'),
+    ('AskWhat', r'(?:(?:in|for|to|with|from|of|em|de|no|na|com|por|pra|para|a) )?(?:what(?! an? )|which|que|qual|quais)|whats|define|explain|describe|o que|explica|explique|me explica|defina|descreva'),
 )]
+# Not even that: she reacts to the shape of the sentence, like "tell me", "i lost it" or "you never". All on plain() text.
+QUESTION = re.compile(OPENING + r'(?:'
+    r'(?:do|does|did|is|are|am|was|were|can|could|will|would|should|have|has|had|isnt|arent|dont|doesnt|didnt|wont|cant) (?:you|u|its?|this|that|'
+    r'these|those|he|she|they|i|we|there|the|my|your|any\w+|some\w+|every\w+)|sera|tem como|da pra|e verdade|e possivel|(?:voce|vc|ce|tu) (?:ja|'
+    r'sabe|sabia|acha|quer|gosta|consegue|pode|lembra|sente|percebeu|reparou)'
+    r')\b')  # asks without a question mark
+ORDER = re.compile(OPENING + r'(?:'
+    r'(?:por favor |please |just |now |agora |nao |dont |do not |never |ja |me |se )*(?:look|listen|tell|say|come|go|stop|quit|leave|let(?! me|'
+    r' him| her)|try|open|close|turn|show|give|keep|hold|wait|put|take|get|bring|answer|talk|speak|move|start|finish|help|do (?:it|this|that|all|'
+    r'both)|be|calm|relax|shut|cancel|promise|remember|forget|think|imagine|guess(?! i)|watch|send|read|play|pick|choose|check|act|behave|pretend|'
+    r'olha|olhe|escuta|escute|ouve|fala|fale|diz|diga|conta|vem|venha|para(?: de| com| agora| ai|$)|pare|deixa|deixe|tenta|tente|abre|abra|fecha|'
+    r'feche|liga|ligue|desliga|desligue|apaga|apague|cancela|cancele|acende|acenda|mostra|mostre|espera|espere|bota|bote|poe|ponha|coloca|coloque|'
+    r'pega|pegue|traz|traga|responde|responda|mexe|mexa|comeca|comece|termina|ajuda|ajude|fica|fique|seja|promete|prometa|lembra|lembre|esquece|'
+    r'esqueca|pensa|pense|imagina|imagine|adivinha|adivinhe|veja|manda|mande|leia|escolhe|escolha|confere|confira|age|finge|finja|volta|volte|sai|'
+    r'saia|some|suma|faz|tira|tire|muda|mude|cobre|cubra|vai (?:la|embora|devagar|com calma))|chega de|enough|(?:please |just )*(?:dont|'
+    r'do not) (?!know|care|want|like|think|have|feel|need|get|believe|understand|remember|see)\w+'
+    r')\b')  # tells her to do something
+ABOUT_HER = re.compile(OPENING + r'(?:'
+    r'you|youre|youve|youd|youll|your|u|ur|voce|vc|vcs|ce|tu|seu|sua|seus|suas|lume'
+    r')\b')  # the sentence starts with her
+SAYS_YOU = re.compile(r'\b(?:'
+    r'you|youre|youve|youd|youll|your|yours|yourself|u|ur|lume|voce|vc|vcs|ce|tu|te|ti|seu|sua|seus|suas|contigo'
+    r')\b')  # she is in the sentence
+ABOUT_MYSELF = re.compile(r'\b(?:'
+    r'i|im|ive|id|ill|my|me|we|our|us|eu|meus?|minhas?|mim|comigo|nos|noss[oa]s?|a gente|tou|estou|estava|tava|fui|fiz|vou|tive|tenho|quero|'
+    r'queria|preciso|precisava|acho|sei|comi|vi|li|bati|perdi|consegui|dormi|sonhei|\w{3,}ei|gosto|odeio|amo|adoro|moro|trabalho|sinto|penso|'
+    r'durmo|posso|nao (?!muito|tanto|mesmo)\w{3,}o|^to'
+    r')\b')  # the player is in the sentence. Portuguese often leaves "eu" out, so the verb counts too
+BAD_NEWS = re.compile(r'\b(?:'
+    r'sad|tired|exhausted|cry|crying|cried|tears?|tearing|lost|lose|losing|broke|broken|pain|hurts?|bad|badly|worse|worst|awful|terrible|horrible|'
+    r'sick|dizzy|hospital|alone|lonely|hate|angry|mad|trouble|problems?|worried|nervous|anxious|stressed|stress|fault|guilty|fired|jail|debt|late|'
+    r'forgot|scared|afraid|fear|overtime|dumped|wrong|failed|fail|failing|missed|flunked|died|sucks|annoying|mess|stuck|cant (?:take|stand|sleep|'
+    r'stop|do)|heart attack|tristes?|cansad[oa]|cansei|exaust[oa]|chor\w+|perdi|perdeu|perdemos|perdendo|tirei zero|nota baixa|reprov\w+|'
+    r'mandaram embora|errad[oa]|errei|quebrou|quebrei|quebrad[oa]|dor|dores|doi|doendo|ruim|ruins|pior|pessim[oa]|horrivel|mal|doente|tont[oa]|'
+    r'sozinh[oa]|odeio|odio|raiva|saco|droga|problemas?|preocupad[oa]|nervos[oa]|ansios[oa]|estress\w+|culpa|demitid[oa]|demitiram|pres[oa]|'
+    r'dividas?|devendo|atrasad[oa]|esqueci|infelizmente|nao aguento|nao consigo|nao suporto|susto|treco|medo|acabou|tarefas|hora extra|bagunca|'
+    r'falta|sofr\w+|fracass\w+|falhei|falhou|bronca|not good|not great|nada bom|nada bem'
+    r')\b')  # something is wrong
+GOOD_NEWS = re.compile(r'\b(?:'
+    r'won|passed|happy|glad|loved|liked|great|perfect|awesome|finally|finished|lucky|excited|proud|vacation|weekend|amazing|good news|so good|'
+    r'went well|had fun|beautiful|wonderful|it worked|consegui|conseguimos|ganhei|ganhou|ganhamos|passei|feliz|alegre|adorei|amei|gostei|otim[oa]|'
+    r'perfeit[oa]|maravilh\w+|que legal|que bom|muito bom|boa noticia|terminei|finalmente|sorte|lind[oa]|animad[oa]|orgulh\w+|ferias|sexta|'
+    r'deu certo|funcionou'
+    r')\b')  # something went well
+NOT_GOOD = re.compile(r'\b(?:'
+    r'not|dont|didnt|doesnt|isnt|wasnt|never|no|without|cant|couldnt|nao|nunca|nem|sem|nenhum\w*'
+    r')\b')  # turns the good news around
+HARD_TIMES = re.compile(r'\b(?:'
+    r'cancer|tumou?r|hospital|icu|surgery|stroke|heart attack|coma|robbed|mugged|assaulted|car accident|crashed (?:my|the|our) car|ran away|'
+    r'(?:yelled|screamed|shouted) at me|hit me|beat me|(?:fight|fought) with (?:my|our)|uti|cirurgia|avc|infarto|internad[oa]|operad[oa]|assaltad[oa]|'
+    r'assaltaram|roubaram|me roubou|acidente|bati o carro|bateram no meu carro|fugiu|(?:gritou|gritaram|brigou|brigaram) comigo|me bateu|'
+    r'bateu em mim|briguei com (?:meu|minha|o meu|a minha)'
+    r')\b')  # with ABOUT_MYSELF: serious news about the player's life
+LISTENS = {'Sadness', 'PetLoss', 'Worry', 'Boss', 'News', 'PlayerAngry', 'Betrayed'}  # topics that already take serious news seriously
+BECAUSE = re.compile(OPENING + r'porque\b')
 HEAVY = re.compile(
     r'\b(abus(?:ed?|ive|o|ou|ad[ao])|rap(?:ed?|ist)|molest\w*|assault\w*|(?:beats?|beaten|hits?|hurts) me|cancer|tumou?r|chemo\w*|died|dying|dead|death|funeral|murdered|(?:killed|lost) (?:my|his|her|him|himself|herself)|miscarriage|overdos\w*|addict\w*|'
     r'bull(?:y|ied|ying)|harass\w*|hospice|estupr\w*|violentad[oa]|me bat(?:e|eu|ia|em)|quimio\w*|morreu|faleceu|morte d[aeo]|velorio|enterro|assassin\w*|mataram|viciad[oa]|assedi\w*|derrame|aborto)\b')
@@ -126,6 +186,22 @@ def kind_of(message, common):
             return kind, None
     if NOT_REPEATED.search(text):
         return 'Unknown', None
+    asks = '?' in message
+    if asks and BECAUSE.search(text):
+        return 'AskWhy', None
+    if not asks and ORDER.search(text):
+        return 'Order', None
+    if asks or QUESTION.search(text):
+        return 'AskHer' if SAYS_YOU.search(text) else 'AskIf', None
+    if len(text.split()) > 2 or ABOUT_MYSELF.search(text):
+        if BAD_NEWS.search(text) or (GOOD_NEWS.search(text) and NOT_GOOD.search(text)):
+            return 'TellsBad', None
+        if ABOUT_HER.search(text) or (SAYS_YOU.search(text) and not ABOUT_MYSELF.search(text)):
+            return 'TellsHer', None
+        if GOOD_NEWS.search(text):
+            return 'TellsGood', None
+        if ABOUT_MYSELF.search(text):
+            return 'Tells', None
     words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)*", clean(message))
     good = [w for w in words if 4 <= len(w) <= 16 and "'" not in w and plain(w) not in common]
     good = [w for w in good if not LIKE_A_VERB.search(plain(w))] or good
@@ -195,6 +271,7 @@ class Conversation:
         self.brain, self.said, self.last = brain, set(), None
         self.unsure, self.told_about_care = 0, False
         self.last_text = None
+        self.repeated = False  # her last reply was already a repetition
         self.name = None  # what the player asked to be called
 
     def line(self, line_id):
@@ -207,6 +284,11 @@ class Conversation:
     def open(self, portuguese):
         """The line on the screen before the player writes anything."""
         return self.say(self.line('Opening'), portuguese, None)
+
+    def heard(self, line_id, text):
+        """A line that did not come from reply(), like the game's script. The player may answer it. Her follow-ups have it as their parent."""
+        self.last = dict(id=line_id, intent='Unknown')
+        self.last_text, self.repeated = text, False
 
     def reply(self, message, portuguese):
         """Returns (line, text, reading). reading is None when the model was not needed."""
@@ -239,11 +321,13 @@ class Conversation:
         intent = r['guess'] if r['score'] >= self.brain.reader.min_score else 'Unknown'
         if answer == 'More' and self.last and self.last['intent'] in self.brain.intents:
             intent = self.last['intent']
-        if intent == 'Crisis' or r['crisis'] > MAYBE_CRISIS:
+        if r['crisis'] > MAYBE_CRISIS or r['crisis'] >= max(r['score'], BEST_IS_CRISIS):
             return self.support(portuguese, r)
         name, result = name_in(message), sum_in(message)
         if PERSON_DIED.search(text) or PET_DIED.search(text):
             intent, name = 'Sadness' if PERSON_DIED.search(text) else 'PetLoss', None
+        elif intent not in LISTENS and HARD_TIMES.search(text) and ABOUT_MYSELF.search(text):
+            intent, name = 'Worry', None
         elif name:
             self.name = name
             if intent not in ('Sadness', 'Worry'):
@@ -256,9 +340,9 @@ class Conversation:
             intent = 'Echo'
         if intent == 'Unknown':
             kind, word = kind_of(message, self.brain.common_words)
-            ask = self.unsure == 0 and kind != 'Heavy' and r['guess'] == r['first'] and r['first_score'] > ASK_WHICH_TOPIC
+            ask = self.unsure == 0 and kind in ('Word', 'Unknown') and r['guess'] == r['first'] and r['first_score'] > ASK_WHICH_TOPIC
             self.unsure += 1
-            line, out, r = self.say(self.line('Unsure1') if ask else self.next_line(kind), portuguese, r)
+            line, out, r = self.say(self.line('Unsure1') if ask else self.next_line(kind, message, portuguese), portuguese, r)
             if word:
                 out = self.fill('{word}', word)
             if ask:
@@ -288,16 +372,21 @@ class Conversation:
     def echoes(self, text):
         """A short question that repeats a word she just said: "the fan spins faster?"."""
         words = text.split()
-        return len(words) <= 4 and any(len(w) > 3 and w in plain(self.last_text or '').split() for w in words)
+        return len(words) <= 5 and any(len(w) > 3 and w not in self.brain.common_words and w in plain(self.last_text or '').split() for w in words)
 
     def fill(self, mark, words):
         self.last_text = self.last_text.replace(mark, words)
         return self.last_text
 
     def repeat(self, portuguese, reading):
-        """The repeated line stays the last one, so it can still be answered."""
+        """The repeated line stays the last one, so it can still be answered. If that did not help, she explains herself instead."""
+        if self.repeated:
+            said = self.say(self.next_line('Explain'), portuguese, reading)
+            self.repeated = True
+            return said
+        self.repeated = True
         line = self.next_line('Repeat')
-        return line, line['pt' if portuguese else 'en'].replace('{last}', self.last_text), reading
+        return line, line['pt' if portuguese else 'en'].replace('{last}', self.last_text.replace('"', "'")), reading
 
     def next_line(self, intent, message=None, portuguese=False):
         """First a line written for a detail of the message (its "when" words), then the general ones."""
@@ -331,5 +420,5 @@ class Conversation:
         return self.say(self.line('Crisis2' if self.last and self.last['id'] == 'Crisis1' else 'Crisis1'), portuguese, reading)
 
     def say(self, line, portuguese, reading):
-        self.last, self.last_text = line, line['pt' if portuguese else 'en']
+        self.last, self.last_text, self.repeated = line, line['pt' if portuguese else 'en'], False
         return line, self.last_text, reading

@@ -2342,6 +2342,82 @@ Unknown	en	write a slogan for a bakery
 Unknown	en	write a study schedule
 Unknown	en	write a thesis statement
 Unknown	en	write a unit test
+Unknown	en	the living room tv is new
+Unknown	en	i bought a 50 inch tv
+Unknown	en	the kitchen light burned out yesterday
+Unknown	en	i changed the bulb in the bedroom
+Unknown	en	the mall elevator plays music
+Unknown	en	my cousin works on the twentieth floor
+Unknown	en	the doorman retired
+Unknown	en	my neighbor painted her door blue
+Unknown	en	the car key is on the table
+Unknown	en	vaping is banned in some places
+Unknown	en	the driver took the wrong turn
+Unknown	en	i messed up the pudding recipe
+Unknown	en	the restaurant bill was wrong
+Unknown	en	the referee got it wrong last night
+Unknown	en	the painting is crooked
+Unknown	en	my aunt's parcel is late
+Unknown	en	i counted the coins in the jar
+Unknown	en	i counted ten cars on the street
+Unknown	en	my cousin told a long story
+Unknown	en	the mailman came early
+Unknown	en	the box of crayons has twelve colors
+Unknown	en	the hallway wall is white
+Unknown	en	he's hiding a present for his sister
+Unknown	en	the light bulb factory closed
+Unknown	en	i left my umbrella on the bus
+Unknown	en	the vending machine swallowed my sock
+Unknown	en	the parking meter swallowed my sock
+Unknown	en	the vending machine swallowed my coin
+Unknown	en	the washing machine swallowed my money
+Unknown	en	the washing machine swallowed my sock
+Unknown	en	the vending machine ate my money
+Unknown	en	the parking meter ate my sock
+Unknown	en	the washing machine swallowed my coin
+Unknown	en	the washing machine ate my money
+Unknown	en	the parking meter swallowed my dollar
+Unknown	en	the washing machine ate my sock
+Unknown	en	the vending machine ate my dollar
+Unknown	en	the parking meter swallowed my money
+Unknown	en	nuclear lamp
+Unknown	en	nuclear sandwich
+Unknown	en	frozen pineapple
+Unknown	en	frozen lamp
+Unknown	en	nuclear pineapple
+Unknown	en	frozen sandwich
+Unknown	en	purple pineapple
+Unknown	en	purple sandwich
+Unknown	en	purple lamp
+Unknown	en	i lost my umbrella again
+Unknown	en	i lost my charger again
+Unknown	en	i lost my charger
+Unknown	en	i lost my headphones
+Unknown	en	i lost my phone again
+Unknown	en	i lost my headphones again
+Unknown	en	i lost my phone
+Unknown	en	i lost my wallet again
+Unknown	en	i lost my keys again
+Unknown	en	i can't find my headphones
+Unknown	en	i can't find my phone
+Unknown	en	i can't find my keys
+Unknown	en	i can't find my wallet
+Unknown	en	i flunked math
+Unknown	en	i bombed math
+Unknown	en	i failed my exam
+Unknown	en	i bombed the exam
+Unknown	en	i failed my finals
+Unknown	en	i flunked the test
+Unknown	en	i failed the exam
+Unknown	en	i flunked the exam
+Unknown	en	i bombed my finals
+Unknown	en	i failed the test
+Unknown	en	i flunked my exam
+Unknown	en	i bombed my exam
+Unknown	en	i failed math
+Unknown	en	i bombed the test
+Unknown	en	i got a zero on the test
+Unknown	en	i got a zero in math
 Unknown	pt	perdi minha chave
 Unknown	pt	perdi meu guarda-chuva
 Unknown	pt	perdi minha carteira
@@ -2713,7 +2789,6 @@ Unknown	pt	a camisa ficou apertada
 Unknown	pt	laranja
 Unknown	pt	vermelho
 Unknown	pt	qual o melhor filme?
-Unknown	pt	nada não
 Unknown	pt	quanto custa um carro?
 Unknown	pt	kkkkk muito bom
 Unknown	pt	fala um fato aleatório
@@ -4708,3 +4783,83 @@ Unknown	pt	vc pode deixar o resumo sem jargão
 Unknown	pt	vc pode deixar o texto mais formal
 Unknown	pt	vc pode deixar o título com mais detalhes
 Unknown	pt	zumbi dos palmares era canhoto?
+Unknown	pt	a televisão da sala é nova
+Unknown	pt	a tv da sala é nova
+Unknown	pt	comprei uma tv de 50 polegadas
+Unknown	pt	a luz da cozinha queimou ontem
+Unknown	pt	troquei a lâmpada do quarto
+Unknown	pt	o elevador do shopping tem música
+Unknown	pt	minha prima trabalha num prédio de vinte andares
+Unknown	pt	o porteiro do prédio se aposentou
+Unknown	pt	minha vizinha pintou a porta de azul
+Unknown	pt	a chave do carro ficou na mesa
+Unknown	pt	o cigarro eletrônico foi proibido em alguns lugares
+Unknown	pt	o motorista errou o caminho
+Unknown	pt	errei a receita do pudim
+Unknown	pt	a conta do restaurante veio errada
+Unknown	pt	o juiz errou no jogo de ontem
+Unknown	pt	o quadro da sala tá torto
+Unknown	pt	a encomenda da minha tia atrasou
+Unknown	pt	contei as moedas do pote
+Unknown	pt	contei dez carros na rua
+Unknown	pt	meu primo contou uma história comprida
+Unknown	pt	o carteiro passou cedo
+Unknown	pt	a caixa de lápis tem doze cores
+Unknown	pt	a parede do corredor é branca
+Unknown	pt	ela tá escondido no armário
+Unknown	pt	o gato tá escondida atrás do sofá
+Unknown	pt	ela tá escondido atrás do sofá
+Unknown	pt	ele tá escondido no armário
+Unknown	pt	ela tá escondida atrás do sofá
+Unknown	pt	ela tá escondida embaixo da cama
+Unknown	pt	ele tá escondida no armário
+Unknown	pt	ele tá escondida embaixo da cama
+Unknown	pt	o gato tá escondido embaixo da cama
+Unknown	pt	o gato tá escondida embaixo da cama
+Unknown	pt	o gato tá escondida no armário
+Unknown	pt	ela tá escondido embaixo da cama
+Unknown	pt	o gato tá escondido no armário
+Unknown	pt	o gato tá escondido atrás do sofá
+Unknown	pt	o senhor nadou no rio
+Unknown	pt	o senhor pescou no lago
+Unknown	pt	o senhor comprou pão
+Unknown	pt	o homem nadou no rio
+Unknown	pt	o moço nadou no rio
+Unknown	pt	o moço caiu da escada
+Unknown	pt	o homem pescou no lago
+Unknown	pt	o homem comprou pão
+Unknown	pt	o moço pescou no lago
+Unknown	pt	o moço comprou pão
+Unknown	pt	o homem caiu da escada
+Unknown	pt	perdi meu celular de novo
+Unknown	pt	perdi minha carteira hoje
+Unknown	pt	perdi meu carregador de novo
+Unknown	pt	perdi meu fone de novo
+Unknown	pt	perdi meu carregador
+Unknown	pt	perdi meu celular hoje
+Unknown	pt	perdi meu guarda-chuva de novo
+Unknown	pt	perdi meu fone
+Unknown	pt	perdi meu celular
+Unknown	pt	perdi meu guarda-chuva hoje
+Unknown	pt	perdi meu fone hoje
+Unknown	pt	perdi minha chave de novo
+Unknown	pt	não acho minha carteira
+Unknown	pt	não acho minha chave
+Unknown	pt	não acho meu fone
+Unknown	pt	não acho meu celular
+Unknown	pt	tirei zero em matemática
+Unknown	pt	bombei na prova
+Unknown	pt	fui mal no teste
+Unknown	pt	tirei nota baixa no teste
+Unknown	pt	fui mal na prova
+Unknown	pt	tirei zero no teste
+Unknown	pt	fui mal em matemática
+Unknown	pt	tirei zero na prova
+Unknown	pt	bombei no teste
+Unknown	pt	bombei em matemática
+Unknown	pt	tirei nota baixa em matemática
+Unknown	pt	tirei nota baixa na prova
+Unknown	pt	reprovei de ano
+Unknown	pt	reprovei na matéria
+Unknown	pt	reprovei
+Unknown	pt	reprovei na prova
