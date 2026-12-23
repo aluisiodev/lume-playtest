@@ -19,7 +19,7 @@ from sklearn.linear_model import SGDClassifier
 
 from word_reader import BUCKETS, clean, features
 
-MIN_SCORE = 0.13  # below this the answer is Unknown
+MIN_SCORE = 0.18  # below this the answer is Unknown
 UNKNOWN_WEIGHT = 2  # it covers far more ground than any other intent
 BEFORE = {'pt': 'mano |cara |então |ei |lume |ah |tipo |pô |mas |nossa |puts |eita |oxe |amiga |mulher |gata |mds |senhor |pqp |krl |porra |caralho ',
           'en': 'hey |so |lol |um |lume |well |like |but |okay |yo |bro |bruh |dude |girl |omg |damn |shit |fuck |holy shit |wtf '}
