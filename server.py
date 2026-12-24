@@ -22,6 +22,12 @@ TYPES = {'html': 'text/html; charset=utf-8', 'png': 'image/png', 'woff2': 'font/
 MAX_BODY, MAX_TEXT, MAX_PLAYERS = 2000, 200, 2000
 LIMITS = {'GET': (120, 600), 'POST': (30, 60)}  # requests per visitor, in how many seconds
 SESSION = re.compile(r'[a-f0-9]{32}')
+SOURCE = re.compile(r'[a-z0-9-]{1,20}')  # ?from=reddit in the link
+VERSION = os.environ.get('RENDER_GIT_COMMIT', '')[:7] or None
+CAPITAL = r"[A-ZÀ-Ý][\w'’]*[a-zà-ÿ]"  # not in capitals from end to end, which is only shouting
+SURNAMES = rf"(?:\s+(?:d[aeo]s?\s+)?{CAPITAL})*"
+FULL_NAME = re.compile(rf"\b{CAPITAL}\s+d[aeo]s?\s+{CAPITAL}{SURNAMES}|(?<![\w@])@\w[\w.]{{2,}}")  # João da Silva, @someone
+INTRODUCED = re.compile(rf"\b((?i:my name is|call me|i['’]?m|i am|meu nome é|me chamo|me chama de|(?:eu )?sou [oa]|aqui é [oa])\s+){CAPITAL}{SURNAMES}")
 SALT = os.urandom(16)  # new at every start, so a visitor code never leads back to an address
 
 
@@ -79,10 +85,11 @@ def answer(session, message, language):
 
 
 def private(text, personal):
-    """What may be saved. She remembers names and the player's town during the conversation, but they are never saved."""
+    """What may be saved. She remembers names and the player's town during the conversation, but the ones found here are not saved."""
     for word in filter(None, personal):
-        text = re.sub(rf'\b{re.escape(word)}\b', '[private]', text, flags=re.I)
-    return mask(text)
+        text = re.sub(rf"\b(?i:{re.escape(word)})\b{SURNAMES}", '[private]', text)
+    text = INTRODUCED.sub(r'\1[private]', mask(text))
+    return FULL_NAME.sub('[private]', text)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -148,6 +155,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.message(data)
             elif self.path == '/api/rating':
                 self.rating(data)
+            elif self.path == '/api/delete':
+                self.change('delete from messages where session = %s', (data['session'],))
             else:
                 self.send_json(404, {'error': 'not found'})
         except (ValueError, KeyError, TypeError):
@@ -155,6 +164,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def message(self, data):
         text, language, share = data['text'], data['language'], data.get('share') is True
+        source = data.get('source') if SOURCE.fullmatch(str(data.get('source'))) else None
         if not isinstance(text, str) or language not in ('en', 'pt'):
             raise ValueError
         text = normal(text.replace('\0', '')).strip()[:MAX_TEXT]
@@ -167,8 +177,8 @@ class Handler(BaseHTTPRequestHandler):
         saved = None
         try:
             saved = database(
-                'insert into messages (session, language, text, intent, score, guess, line_id, reply, share) values (%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], private(reply, personal), share)).fetchone()[0]
+                'insert into messages (session, language, text, intent, score, guess, line_id, reply, share, version, source) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
+                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], private(reply, personal), share, VERSION, source)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression']})
@@ -176,8 +186,11 @@ class Handler(BaseHTTPRequestHandler):
     def rating(self, data):
         if type(data['id']) is not int or type(data['good']) is not bool:
             raise ValueError
+        self.change('update messages set good = %s where id = %s and session = %s', (data['good'], data['id'], data['session']))
+
+    def change(self, sql, values):
         try:
-            database('update messages set good = %s where id = %s and session = %s', (data['good'], data['id'], data['session']))
+            database(sql, values)
         except psycopg.Error:
             return self.send_json(503, {'error': 'not saved'})
         self.send_json(200, {'ok': True})
@@ -193,4 +206,5 @@ if __name__ == '__main__':
         score real, guess text, line_id text not null, reply text not null, good boolean)''')
     # True only when the player agreed to have the message published.
     database('alter table messages add column if not exists share boolean not null default false')
+    database('alter table messages add column if not exists version text, add column if not exists source text')
     ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', 8000))), Handler).serve_forever()

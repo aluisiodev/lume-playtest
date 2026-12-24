@@ -54,15 +54,14 @@ Every message is broken into words, pairs of words and pieces of words. Each one
 
 ## How good is it
 
-Measured on messages that were not used for training, with the version of December 22, 2026 (102 topics, 21,000 phrases):
+Measured on December 24, 2026, with this model (110 topics). Messages that are also in the training phrases were left out:
 
 | Test | English | Portuguese |
 |---|---|---|
-| Conversations with 40 invented players, right topic out of 102 | 63% | 64% |
-| Slang, swear words and words with two meanings, 162 messages | 70% | 87% |
-| 1,780 real messages about other subjects, noticed as Unknown | 77% | 89% |
+| Conversations with invented players | 70% (292 of 416) | 66% (256 of 386) |
+| Slang, swear words and words with two meanings | 81% (201 of 248) | 88% (121 of 138) |
 
-The invented players and the slang test were written by the same author as the phrases, so expect a little less with real people.
+A message can have more than one right topic. The messages are in the [Pocket NPC tests](https://github.com/aluisiodev/pocket-npc/tree/main/Tests~/data). They were written by the same author as the phrases, so expect less with real people. Negation is a known weak point: "i am not sad" is often read as sadness.
 
 ## Good to know
 
