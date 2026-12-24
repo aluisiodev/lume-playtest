@@ -35,6 +35,12 @@ class Privacy(unittest.TestCase):
                 ('my boss is named karen miller and she sucks', 'my boss is named [private] and she sucks'),
                 ('I play Elden Ring with Karen', 'I play Elden Ring with [private]'),
                 ('jogo com o Beltrano', 'jogo com o [private]'),
+                ('Maria me ligou', '[private] me ligou'),
+                ('karen is my boss', '[private] is my boss'),
+                ('falei com a mariana ontem', 'falei com a [private] ontem'),
+                ('ana kkkkk', '[private] kkkkk'),
+                ('Ana e Beatriz brigaram', '[private] e [private] brigaram'),
+                ('gosto de Beltrana Souza', 'gosto de [private]'),
                 ('Beltrana Souza me ignorou', '[private] me ignorou'),
                 ('Falei do João da Silva ontem', 'Falei do [private] ontem'),
                 ('Sou de Cidade Falsa', 'Sou de [private]')):
@@ -44,12 +50,13 @@ class Privacy(unittest.TestCase):
         self.assertEqual(server.private('meu amigo Fulano Inventado me ignorou', ['Fulano']), 'meu amigo [private] me ignorou')
 
     def test_games_bands_and_shows_stay(self):
-        for text in ('gosto de Radiohead', 'eu jogo Sekiro', 'I watch Bojack Horseman', 'Gosto de Radiohead e Pink Floyd', 'minha banda favorita é Linkin Park',
+        for text in ('gosto de Radiohead', 'curto muito Arctic Monkeys', 'ouço muito Linkin Park', 'I watch Jessica Jones', 'jogo Alan Wake e Max Payne', 'eu jogo Sekiro', 'I watch Bojack Horseman', 'Gosto de Radiohead e Pink Floyd', 'minha banda favorita é Linkin Park',
                      'o jogo se chama Hollow Knight', 'the game is called Hollow Knight', 'assisti Breaking Bad ontem', "I'm listening to Daft Punk"):
             self.assertEqual(server.private(text, []), text)
 
     def test_common_words_stay(self):
-        for text in ('i am Brazilian', "I'm American", 'Oi Lume, tudo bem?', 'ai Meu Deus', 'Tendi nada', 'moro no Brasil', 'I love Christmas',
+        for text in ('ave maria', 'moro em são paulo', 'o Kevin é a bolinha', 'will you help me', "i'm Lume", 'fala francês?',
+                     'i am Brazilian', "I'm American", 'Oi Lume, tudo bem?', 'ai Meu Deus', 'Tendi nada', 'moro no Brasil', 'I love Christmas',
                      'MEU DEUS QUE SACO', 'o ChatGPT é melhor que você', "I'm so tired. I Love You", 'jogo Minecraft', "I'M SO TIRED", 'como você se chama?', 'ela se chama assim mesmo',
                      'my name is not important', 'o nome dele é muito feio', 'Meu Deus do Céu', 'sou do Brasil'):
             self.assertEqual(server.private(text, []), text)
