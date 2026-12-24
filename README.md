@@ -30,10 +30,10 @@ python backup.py restore exports/messages.jsonl
 
 To copy the real database from your own computer:
 
-1. On Render, open the database and add your IP address under Networking (Inbound IP Restrictions).
+1. On Render, open the database and add your IP address to its [inbound IP rules](https://render.com/docs/inbound-ip-rules).
 2. Copy the External Database URL into `DATABASE_URL` and run `save`. Never commit that address: it has the password.
 3. Change `DATABASE_URL` to an empty test database and run `restore`. Both print the same number of messages.
-4. Take your IP address off the list.
+4. Take your IP address off the rules.
 
 `render.yaml` creates a free service and database on Render. The free database expires 30 days after it is created.
 
