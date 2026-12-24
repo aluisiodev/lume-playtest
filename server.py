@@ -14,8 +14,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import psycopg
 
 from lume_conversation import Brain, Conversation
-from lume_names import private
-from lume_privacy import normal
+from lume_names import private, without
+from lume_privacy import mask, normal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = HERE + '/static'
@@ -172,7 +172,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             saved = database(
                 'insert into messages (session, language, text, intent, score, guess, line_id, reply, share, version, source) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], private(reply, personal), share, VERSION, source)).fetchone()[0]
+                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], mask(without(reply, personal)), share, VERSION, source)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression'], 'saved': saved is not None})
