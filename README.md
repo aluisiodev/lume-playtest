@@ -10,13 +10,22 @@ A small web page where people chat with Lume, the AI of a game in development. L
 2. `nlp/word_reader.py` guesses the topic of the message in about a millisecond, on a normal processor.
 3. `lume_notes.py` keeps notes during the conversation: pets, names, work, likes, plans and who "he" or "she" is. The notes are only in memory.
 4. `lume_conversation.py` chooses a line that fits the message and the notes, and asks when it is not sure.
-5. `server.py` serves the page and stores the message, topic, reply, rating, consent, version of the code and source in Postgres. The source is what comes after `?from=` in the link, such as `?from=reddit`.
+5. `server.py` serves the page and stores the message, topic, reply, rating, reason, consent, version of the code and source in Postgres. The source is what comes after `?from=` in the link, such as `?from=reddit`. Without the database she still answers, and the page says that nothing was saved. `/healthz/database` tells if the database works.
 
 ## Run it
 
 ```
 pip install -r requirements.txt
 DATABASE_URL=postgresql://... python server.py
+```
+
+Tests, on an empty database: `python tests.py`. They also run on every pull request.
+
+A copy of all messages, and the way back into an empty database. Copies are private and stay out of git:
+
+```
+python backup.py save exports/messages.jsonl
+python backup.py restore exports/messages.jsonl
 ```
 
 `render.yaml` creates a free service and database on Render. The free database expires 30 days after it is created.

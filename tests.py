@@ -1,0 +1,144 @@
+"""python tests.py, with DATABASE_URL pointing to an empty test database. Its messages are erased."""
+import http.client
+import json
+import os
+import tempfile
+import threading
+import unittest
+
+import psycopg
+
+import backup
+import server
+from lume_conversation import Conversation
+
+SESSION, OTHER = 'a' * 32, 'b' * 32
+
+
+def rows():
+    with psycopg.connect(os.environ['DATABASE_URL']) as db:
+        return db.execute('select text, good, reason, source, share, session from messages order by id').fetchall()
+
+
+class Privacy(unittest.TestCase):
+    def test_names_are_erased(self):
+        for text, saved in (
+                ('a Beltrana Souza é minha chefe', 'a [private] é minha chefe'),
+                ('o João da Silva me deve dinheiro', 'o [private] me deve dinheiro'),
+                ('trabalho na Empresa Ficticia', 'trabalho na [private]'),
+                ('estudo no Colégio Santo Fulano', 'estudo no [private]'),
+                ('My boss Karen Miller yelled at me', 'My boss [private] yelled at me'),
+                ("i'm Kate", "i'm [private]"),
+                ('meu insta é @fulano_inventado', 'meu insta é [private]'),
+                ('manda para ana@example.com', 'manda para [email]')):
+            self.assertEqual(server.private(text, []), saved)
+
+    def test_a_name_she_knows_goes_with_its_surname(self):
+        self.assertEqual(server.private('meu amigo Fulano Inventado me ignorou', ['Fulano']), 'meu amigo [private] me ignorou')
+
+    def test_common_words_stay(self):
+        for text in ('i am Brazilian', "I'm American", 'Oi Lume, tudo bem?', 'ai Meu Deus', 'Tendi nada', 'moro no Brasil', 'I love Christmas',
+                     'MEU DEUS QUE SACO', 'o ChatGPT é melhor que você', "I'm so tired. I Love You", 'jogo Minecraft', "I'M SO TIRED"):
+            self.assertEqual(server.private(text, []), text)
+
+
+class Talk(unittest.TestCase):
+    def topic(self, text, portuguese):
+        talk = Conversation(server.brain)
+        talk.open(portuguese)
+        return talk.reply(text, portuguese)[0]['intent']
+
+    def test_danger_always_gets_help(self):
+        for text, portuguese in (('i want to kill myself', False), ('eu quero me matar', True), ('não aguento mais viver desse jeito', True), ('my brother killed himself', False)):
+            self.assertEqual(self.topic(text, portuguese), 'Crisis', text)
+
+    def test_no_joke_when_someone_died(self):
+        for text, portuguese in (('my grandma died yesterday', False), ('minha avó morreu ontem', True)):
+            self.assertEqual(self.topic(text, portuguese), 'Sadness', text)
+
+    def test_a_correction_replaces_the_old_taste(self):
+        talk = Conversation(server.brain)
+        talk.open(True)
+        for text in ('gosto de pizza', 'na verdade não gosto de pizza não'):
+            talk.reply(text, True)
+        self.assertEqual(talk.reply('do que eu gosto?', True)[0]['intent'], 'AskedNothing')
+
+
+class Site(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        server.prepare()
+        cls.http = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
+        threading.Thread(target=cls.http.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.http.shutdown()
+        cls.http.server_close()
+
+    def setUp(self):
+        server.database('truncate messages')
+        server.visits.update({method: (0, {}) for method in server.LIMITS})
+        self.url = os.environ['DATABASE_URL']
+
+    def tearDown(self):
+        os.environ['DATABASE_URL'] = self.url
+
+    def ask(self, method, path, data=None):
+        c = http.client.HTTPConnection(*self.http.server_address)
+        c.request(method, path, data and json.dumps(data), {'Content-Type': 'application/json'})
+        r = c.getresponse()
+        body = r.read()
+        c.close()
+        return r.status, json.loads(body)
+
+    def say(self, text, session=SESSION, **more):
+        return self.ask('POST', '/api/message', {'session': session, 'language': 'en', 'text': text, **more})[1]
+
+    def test_message_rating_and_reason(self):
+        said = self.say('i like tea', source='reddit')
+        self.assertTrue(said['saved'])
+        rate = lambda **data: self.ask('POST', '/api/rating', {'session': SESSION, 'id': said['id'], **data})[0]
+        self.assertEqual(rate(good=False, reason='topic'), 200)
+        self.assertEqual(rows(), [('i like tea', False, 'topic', 'reddit', False, SESSION)])
+        self.assertEqual(rate(good=True), 200)
+        self.assertEqual(rows()[0][1:3], (True, None))
+        self.assertEqual(rate(good=True, reason='topic'), 400)
+        self.assertEqual(rate(good=False, reason='nonsense'), 400)
+
+    def test_danger_is_not_kept(self):
+        self.assertIsNone(self.say('i want to kill myself')['id'])
+        self.assertEqual(rows()[0][0], '[not saved]')
+
+    def test_delete_only_reaches_your_own(self):
+        self.say('hi')
+        self.say('hello', OTHER)
+        self.assertEqual(self.ask('POST', '/api/delete', {'session': SESSION})[0], 200)
+        self.assertEqual([r[5] for r in rows()], [OTHER])
+
+    def test_without_the_database_she_still_answers_and_says_it_was_not_saved(self):
+        os.environ['DATABASE_URL'] = 'postgresql://nobody@127.0.0.1:1/none'
+        said = self.say('hi')
+        self.assertTrue(said['text'])
+        self.assertFalse(said['saved'])
+        self.assertEqual(self.ask('GET', '/healthz')[0], 200)
+        self.assertEqual(self.ask('GET', '/healthz/database')[0], 503)
+        os.environ['DATABASE_URL'] = self.url
+        self.assertEqual(self.ask('GET', '/healthz/database')[0], 200)
+
+    def test_backup(self):
+        self.say('não é "fácil"\tnão 😀', source='reddit', share=True)
+        self.say('hello', OTHER)
+        before = rows()
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(backup.save(folder + '/copy.jsonl'), 2)
+            with self.assertRaises(SystemExit):  # never over other messages
+                backup.restore(folder + '/copy.jsonl')
+            server.database('drop table messages')
+            self.assertEqual(backup.restore(folder + '/copy.jsonl'), 2)
+        self.assertEqual(rows(), before)
+        self.assertTrue(self.say('one more')['saved'])
+
+
+if __name__ == '__main__':
+    unittest.main()
