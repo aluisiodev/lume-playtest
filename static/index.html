@@ -12,15 +12,17 @@ main{width:100%;max-width:760px;flex:1;display:flex;flex-direction:column;gap:12
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font:400 32px/1.05 Workbench,monospace;margin:0}
 p{margin:0}
-.case{background:var(--case);border-radius:18px 18px 26px 26px;padding:18px;box-shadow:inset 0 3px #cfc6b2,inset 0 -8px #7d7566;flex:1;display:flex}
-.screen{flex:1;background:var(--screen);border-radius:14px;box-shadow:inset 0 0 0 3px #2a2721;padding:14px;display:flex;flex-direction:column;gap:10px;height:min(600px,calc(100dvh - 210px));min-height:380px}
+#top{height:calc(100dvh - 32px);min-height:560px;max-height:900px;display:flex;flex-direction:column;gap:12px}
+#intro{display:grid;gap:4px;font-size:16px;line-height:1.4}
+.case{background:var(--case);border-radius:18px 18px 26px 26px;padding:18px;box-shadow:inset 0 3px #cfc6b2,inset 0 -8px #7d7566;flex:1;min-height:0;display:flex}
+.screen{flex:1;background:var(--screen);border-radius:14px;box-shadow:inset 0 0 0 3px #2a2721;padding:14px;display:flex;flex-direction:column;gap:10px}
 .face{display:flex;gap:14px;align-items:center;border-bottom:2px solid #24345e;padding-bottom:10px}
 .face img{width:96px;height:96px;image-rendering:pixelated}
 .face b{font:400 32px/1 Workbench,monospace}
 #log{flex:1;overflow-y:auto;overflow-wrap:anywhere}
-#log div{margin-bottom:10px}
+#log>div{margin-bottom:10px}
 .me{color:var(--soft)}.me::before{content:"> "}
-.rate{display:flex;gap:6px;margin-top:4px}
+.rate{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 button{font:inherit;color:var(--ink);background:#24345e;border:2px solid #3b538c;border-radius:4px;min-height:44px;min-width:44px;padding:4px 12px;cursor:pointer}
 button:hover,button[aria-pressed=true]{background:#3b538c;border-color:var(--soft)}
 .rate button{font-size:14px;padding:0 10px;background:none}.rate button[aria-pressed=true]{background:#3b538c}
@@ -29,31 +31,46 @@ form input{flex:1;background:#16213f;color:var(--ink);border:2px solid #3b538c;b
 form button,form button:hover{background:var(--accent);border-color:var(--accent);color:#1b1206}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-small{color:var(--soft);font-size:15px}
+small,#about{color:var(--soft);font-size:15px;display:grid;gap:8px;justify-items:start}
+a{color:var(--accent)}
+.failed{color:var(--accent);font-size:14px;align-self:center}
 #consent{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
 #share{flex:none;width:24px;height:24px;margin:0;accent-color:var(--accent)}
-@media(max-width:480px){.case{padding:12px 12px 16px}.face img{width:72px;height:72px}}
+@media(max-width:480px){.case{padding:12px 12px 16px}.screen{padding:10px}.face{padding-bottom:6px}.face img{width:56px;height:56px}h1{font-size:26px}#intro{font-size:14px;line-height:1.35}}
 </style></head><body><main>
-<header><h1 id="title"></h1><div><button id="en" type="button">English</button> <button id="pt" type="button">Português</button></div></header>
-<p id="intro"></p>
+<div id="top"><header><h1 id="title"></h1><div><button id="en" type="button">English</button> <button id="pt" type="button">Português</button></div></header>
+<div id="intro"></div>
 <div class="case"><div class="screen">
 <div class="face"><img id="face" src="normal.png" alt=""><div><b>LUME</b><div id="state" role="status"></div></div></div>
 <div id="log" aria-live="polite"></div>
 <form id="form"><input id="text" autocomplete="off" maxlength="200"><button id="send"></button></form>
-</div></div>
+</div></div></div>
 <small id="notice"></small>
 <label id="consent"><input id="share" type="checkbox" autocomplete="off"><span id="consent-text"></span></label>
+<section id="about"><button id="delete" type="button"></button><span id="deleted" role="status"></span><a id="contact" href="https://github.com/aluisiodev/lume-playtest/issues"></a></section>
 </main>
 <script>{
 const $ = id => document.getElementById(id);
 const TEXT = {
-  en: {title: 'Talk to Lume', intro: 'Lume is the AI in a game still in development. It lives in an old computer with no internet, in your apartment. Write to it the way you normally would.', first: 'hi. is someone there?', hint: 'say something…', send: 'Send', awake: 'awake', thinking: 'thinking…', good: 'made sense', bad: 'made no sense', fail: 'Your message did not go through. Try again.', busy: 'Too many messages at once. Wait a minute.', notice: 'Relax: there is no sign-up, and your name, e-mail and location are never asked for or saved with your messages. The chat only helps make Lume smarter. E-mails and phone numbers are erased before saving when they are spotted.', consent: 'If you like, help other projects too: my messages can be published anonymously, after a check that nothing in them identifies me. (optional)'},
-  pt: {title: 'Converse com a Lume', intro: 'A Lume é a IA de um jogo em desenvolvimento. Ela vive num computador antigo e sem internet, no seu apartamento. Escreva do jeito que você escreveria normalmente.', first: 'oi. tem alguém aí?', hint: 'fala comigo…', send: 'Enviar', awake: 'acordada', thinking: 'pensando…', good: 'fez sentido', bad: 'não fez sentido', fail: 'Sua mensagem não foi enviada. Tente de novo.', busy: 'Muitas mensagens de uma vez. Espere um minuto.', notice: 'Pode ficar à vontade: não tem cadastro, e seu nome, e-mail e localização não são pedidos nem guardados com as mensagens. A conversa só ajuda a deixar a Lume mais esperta. E-mails e telefones são apagados antes de salvar quando são reconhecidos.', consent: 'Se quiser, ajude outros projetos também: minhas mensagens podem ser publicadas de forma anônima, depois de conferir que nada nelas me identifica. (opcional)'}
+  en: {title: 'Talk to Lume', first: 'hi. is someone there?', hint: 'say something…', send: 'Send', awake: 'awake', thinking: 'thinking…', waking: 'waking up. This can take a minute…', good: 'made sense', bad: 'made no sense', unrated: 'not saved, try again',
+    fail: 'Your message did not go through. Try again.', busy: 'Too many messages at once. Wait a minute.',
+    intro: ['This is a playtest. Lume is the AI of a game in development, stuck in an old computer with no internet.', 'It guesses the topic and answers with lines written by hand, so it will get things wrong. Use the buttons under each answer to show what to fix.'],
+    notice: 'Relax: there is no sign-up. The chat is saved to make Lume smarter, so please do not write real names. E-mails and phone numbers are erased before saving when they are spotted.',
+    consent: 'Optional: the messages I send from now on may also be published on GitHub, without my name, to help other projects. Personal details are checked by hand first.',
+    remove: 'Delete my messages', removed: 'Deleted.', kept: 'Could not delete. Try again.', contact: 'Questions? Write on GitHub'},
+  pt: {title: 'Converse com a Lume', first: 'oi. tem alguém aí?', hint: 'fala comigo…', send: 'Enviar', awake: 'acordada', thinking: 'pensando…', waking: 'acordando. Pode levar um minuto…', good: 'fez sentido', bad: 'não fez sentido', unrated: 'não salvou, tente de novo',
+    fail: 'Sua mensagem não foi enviada. Tente de novo.', busy: 'Muitas mensagens de uma vez. Espere um minuto.',
+    intro: ['Isto é um teste. A Lume é a IA de um jogo em desenvolvimento, presa num computador antigo e sem internet.', 'Ela adivinha o assunto e responde com falas escritas à mão, então vai errar. Use os botões embaixo de cada resposta para mostrar o que corrigir.'],
+    notice: 'Pode ficar à vontade: não tem cadastro. A conversa fica salva para deixar a Lume mais esperta, então não escreva nomes reais. E-mails e telefones são apagados antes de salvar quando são reconhecidos.',
+    consent: 'Opcional: as mensagens que eu enviar a partir de agora também podem ser publicadas no GitHub, sem o meu nome, para ajudar outros projetos. Antes, alguém confere se há dados pessoais.',
+    remove: 'Apagar minhas mensagens', removed: 'Apagadas.', kept: 'Não deu para apagar. Tente de novo.', contact: 'Dúvidas? Escreva no GitHub'}
 };
 const session = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+const source = new URLSearchParams(location.search).get('from');  // ?from=reddit
 let language = navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en', busy = false;
 
 const post = (url, data) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({session, ...data})});
+const paragraphs = (box, texts) => box.replaceChildren(...texts.map(text => Object.assign(document.createElement('p'), {textContent: text})));
 const add = (who, text) => {
   const row = document.createElement('div');
   row.className = who; row.textContent = text;
@@ -61,40 +78,49 @@ const add = (who, text) => {
   return row;
 };
 const addRating = (row, id) => {
-  const box = document.createElement('span'), t = TEXT[language];
-  box.className = 'rate';
+  const box = document.createElement('span'), failed = document.createElement('span'), t = TEXT[language];
+  box.className = 'rate'; failed.className = 'failed'; failed.role = 'status';
   for (const good of [true, false]) {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = good ? t.good : t.bad; b.ariaPressed = 'false';
     b.onclick = async () => {
       const r = await post('api/rating', {id, good}).catch(() => null);
-      if (r?.ok) for (const x of box.children) x.ariaPressed = String(x === b);
+      failed.textContent = r?.ok ? '' : t.unrated;
+      if (r?.ok) for (const x of box.querySelectorAll('button')) x.ariaPressed = String(x === b);
     };
     box.append(b);
   }
-  row.append(box); $('log').scrollTop = $('log').scrollHeight;
+  box.append(failed); row.append(box); $('log').scrollTop = $('log').scrollHeight;
 };
 const setLanguage = l => {
   language = l;
   const t = TEXT[l];
   document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
   document.title = $('title').textContent = t.title;
-  $('intro').textContent = t.intro; $('notice').textContent = t.notice; $('consent-text').textContent = t.consent; $('send').textContent = t.send;
+  paragraphs($('intro'), t.intro); $('notice').textContent = t.notice;
+  $('delete').textContent = t.remove; $('deleted').textContent = ''; $('contact').textContent = t.contact;
+  $('consent-text').textContent = t.consent; $('send').textContent = t.send;
   $('text').placeholder = $('text').ariaLabel = t.hint; $('state').textContent = busy ? t.thinking : t.awake;
   $('en').ariaPressed = String(l === 'en'); $('pt').ariaPressed = String(l === 'pt');
   if (!$('log').querySelector('.me')) { $('log').replaceChildren(); add('lume', t.first); }
 };
 $('en').onclick = () => setLanguage('en');
 $('pt').onclick = () => setLanguage('pt');
+$('delete').onclick = async () => {
+  const r = await post('api/delete', {}).catch(() => null);
+  $('deleted').textContent = r?.ok ? TEXT[language].removed : TEXT[language].kept;
+  if (r?.ok) for (const box of document.querySelectorAll('.rate')) box.remove();
+};
 $('form').onsubmit = async e => {
   e.preventDefault();
   const text = $('text').value.trim();
   if (!text || busy) return;
   busy = true; $('send').disabled = true; $('state').textContent = TEXT[language].thinking;
   const mine = add('me', text);
-  $('text').value = '';
+  $('text').value = ''; $('deleted').textContent = '';
+  const slow = setTimeout(() => { $('state').textContent = TEXT[language].waking; }, 5000);  // the free server sleeps
   try {
-    const r = await post('api/message', {text, language, share: $('share').checked});
+    const r = await post('api/message', {text, language, share: $('share').checked, source});
     if (!r.ok) throw r.status;
     const data = await r.json();
     $('face').src = data.expression + '.png';
@@ -105,7 +131,7 @@ $('form').onsubmit = async e => {
     mine.remove(); $('text').value = text;
     $('state').textContent = error === 429 ? TEXT[language].busy : TEXT[language].fail;
   }
-  busy = false; $('send').disabled = false;
+  clearTimeout(slow); busy = false; $('send').disabled = false;
 };
 setLanguage(language);
 }</script></body></html>
