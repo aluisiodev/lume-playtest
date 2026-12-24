@@ -91,10 +91,10 @@ def common_name(m, done):
 
 
 def without(text, personal):
-    """The names and the town that she remembers from the conversation."""
+    """personal: the names and the town from the conversation, and what private() took out of earlier messages."""
     for word in filter(None, personal):
         text = erase(text, re.compile(rf"\b{re.escape(word)}\b", re.I))
-    return text
+    return re.sub(r'\[private\](?: \[private\])+', '[private]', text)
 
 
 def private(text, personal=()):
@@ -104,3 +104,8 @@ def private(text, personal=()):
     text = INTRODUCED.sub(introduced, HANDLE.sub('[private]', text))
     text = FIRST_PART.sub(lambda m: m[0] if m[1].lower() in WORDS else '[private]', erase(text, WORD, common_name))
     return RUN.sub(unknown, text)
+
+
+def erased(message, saved):
+    """The names that private() took out of a message. Lume can say them back later, and her answers are saved too."""
+    return {w for w in map(str.lower, WORD.findall(message)) if len(w) > 1 and w not in WORDS} - set(WORD.findall(saved.lower()))
