@@ -25,9 +25,13 @@ SESSION = re.compile(r'[a-f0-9]{32}')
 SOURCE = re.compile(r'[a-z0-9-]{1,20}')  # ?from=reddit in the link
 VERSION = os.environ.get('RENDER_GIT_COMMIT', '')[:7] or None
 CAPITAL = r"[A-ZÀ-Ý][\w'’]*[a-zà-ÿ]"  # not in capitals from end to end, which is only shouting
+NAMES = re.compile(rf"\b{CAPITAL}(?:\s+(?:d[aeo]s?\s+)?{CAPITAL})*\b")
+PEOPLES = set('brazilian american canadian british english irish scottish australian indian mexican german french italian spanish portuguese polish '
+              'russian chinese japanese korean african european christian muslim jewish catholic buddhist'.split())  # "I'm Brazilian" has no name
 SURNAMES = rf"(?:\s+(?:d[aeo]s?\s+)?{CAPITAL})*"
 FULL_NAME = re.compile(rf"\b{CAPITAL}\s+d[aeo]s?\s+{CAPITAL}{SURNAMES}|(?<![\w@])@\w[\w.]{{2,}}")  # João da Silva, @someone
-INTRODUCED = re.compile(rf"\b((?i:my name is|call me|i['’]?m|i am|meu nome é|me chamo|me chama de|(?:eu )?sou [oa]|aqui é [oa])\s+){CAPITAL}{SURNAMES}")
+INTRODUCED = re.compile(rf"\b((?i:my name is|call me|i['’]?m|i am|meu nome é|me chamo|me chama de|(?:eu )?sou [oa]|aqui é [oa])\s+)({CAPITAL}){SURNAMES}")
+REASONS = ('topic', 'forgot', 'strange', 'other')  # why an answer made no sense
 SALT = os.urandom(16)  # new at every start, so a visitor code never leads back to an address
 
 
@@ -45,6 +49,8 @@ def policy():
 POLICY = policy()
 
 brain = Brain(HERE)
+with open(HERE + '/nlp/phrases/topics.tsv', encoding='utf8') as phrases:
+    WORDS = {w for w in re.findall(r"[\w'’]+", phrases.read()) if w.islower()} | PEOPLES | {'lume'}
 players = collections.OrderedDict()  # session -> Conversation
 lock = threading.Lock()
 visits = {method: (0, {}) for method in LIMITS}  # method -> (current period, visitor -> requests); memory only
@@ -68,7 +74,7 @@ def allowed(address, method):
 
 
 def database(sql, values=()):
-    with psycopg.connect(os.environ['DATABASE_URL'], connect_timeout=10) as db:
+    with psycopg.connect(os.environ['DATABASE_URL'], connect_timeout=5) as db:
         return db.execute(sql, values)
 
 
@@ -84,12 +90,20 @@ def answer(session, message, language):
         return line, reply, reading, [talk.name, *talk.notes.personal()]
 
 
+def unknown_name(m):
+    """A word with a capital letter that is in none of her phrases is probably a name. The first word of a sentence always has a capital."""
+    words = [w for w in re.findall(r"[\w'’]+", m[0]) if w[0].isupper()]
+    if len(words) == 1 and re.search(r'(^|[.!?…:\n]\s*)$', m.string[:m.start()]):
+        return m[0]
+    return m[0] if all(w.lower() in WORDS for w in words) else '[private]'
+
+
 def private(text, personal):
     """What may be saved. She remembers names and the player's town during the conversation, but the ones found here are not saved."""
     for word in filter(None, personal):
         text = re.sub(rf"\b(?i:{re.escape(word)})\b{SURNAMES}", '[private]', text)
-    text = INTRODUCED.sub(r'\1[private]', mask(text))
-    return FULL_NAME.sub('[private]', text)
+    text = INTRODUCED.sub(lambda m: m[0] if m[2].lower() in PEOPLES else m[1] + '[private]', mask(text))
+    return NAMES.sub(unknown_name, FULL_NAME.sub('[private]', text))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -126,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {'ok': True})
         if self.too_many('GET'):
             return
+        if path == '/healthz/database':  # apart, so the chat stays up when the database is down
+            return self.change('select 1 from messages limit 1')
         name = 'index.html' if path == '/' else path[1:]
         if name not in os.listdir(STATIC):
             return self.send_json(404, {'error': 'not found'})
@@ -181,14 +197,17 @@ class Handler(BaseHTTPRequestHandler):
                 (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], private(reply, personal), share, VERSION, source)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
-        self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression']})
+        self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression'], 'saved': saved is not None})
 
     def rating(self, data):
         if type(data['id']) is not int or type(data['good']) is not bool:
             raise ValueError
-        self.change('update messages set good = %s where id = %s and session = %s', (data['good'], data['id'], data['session']))
+        reason = data.get('reason')
+        if reason is not None and (data['good'] or reason not in REASONS):
+            raise ValueError
+        self.change('update messages set good = %s, reason = %s where id = %s and session = %s', (data['good'], reason, data['id'], data['session']))
 
-    def change(self, sql, values):
+    def change(self, sql, values=()):
         try:
             database(sql, values)
         except psycopg.Error:
@@ -199,12 +218,19 @@ class Handler(BaseHTTPRequestHandler):
         pass  # no visitor addresses in the logs
 
 
-if __name__ == '__main__':
+def prepare():
     database('''create table if not exists messages (
         id bigint generated always as identity primary key, at timestamptz not null default now(),
         session text not null, language text not null, text text not null, intent text not null,
         score real, guess text, line_id text not null, reply text not null, good boolean)''')
-    # True only when the player agreed to have the message published.
-    database('alter table messages add column if not exists share boolean not null default false')
-    database('alter table messages add column if not exists version text, add column if not exists source text')
+    # share is true only when the player agreed to have the message published.
+    database('''alter table messages add column if not exists share boolean not null default false,
+        add column if not exists version text, add column if not exists source text, add column if not exists reason text''')
+
+
+if __name__ == '__main__':
+    try:
+        prepare()
+    except psycopg.Error as e:  # people can still talk to her, and the page says that nothing is saved
+        print('could not prepare the database:', type(e).__name__, file=sys.stderr, flush=True)
     ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', 8000))), Handler).serve_forever()
