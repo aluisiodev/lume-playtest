@@ -23,7 +23,7 @@ DATABASE_URL=postgresql://... python server.py
 
 ## Privacy
 
-There are no accounts, and the app does not store network addresses. Names and towns that Lume recognizes are erased before a message is saved, but some can slip through, so the page asks people not to write any. People can delete their messages while the page is open. To stop abuse it counts requests per visitor, only in memory, under a scrambled code that changes at every start. Messages are not in this repository. Messages are kept until June 30, 2027 at the latest, and their words are not copied into the phrases. Only messages from people who agreed (`share`) may ever be published, after a manual check for personal details.
+There are no accounts, and the app does not store network addresses. Names and towns that Lume recognizes are erased before a message is saved, but some can slip through, so the page asks people not to write any. People can delete their messages while the page is open. To stop abuse it counts requests per visitor, only in memory, under a scrambled code that changes at every start. Messages are not in this repository. The words in them are not copied into the phrases. Only messages from people who agreed (`share`) may ever be published, after a manual check for personal details.
 
 ## License
 
