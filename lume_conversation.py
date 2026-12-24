@@ -24,21 +24,22 @@ CRISIS = re.compile(
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
     r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
     r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms|'
-    r'(kill|killing|killed) (himself|herself|themselves)|(end|ended|take|took|taken|taking) (his|her|their) own life|(hanged|hung|shot) (himself|herself|themselves)|se enforcou|se matou|se suicid\w+|(tirou|tirar) a propria vida|'
-    r'i (just |really |honestly )?(cant|cannot|can not) go on( like this| anymore| any more| any longer| living|$)|dont want to (exist|be alive|live anymore|live any more|wake up anymore)|(no reason|nothing) (left )?to live( for)?|point (in|of) living|end it all|(sentido|vontade) (em|de) viver|(everyone|everybody|they|family|friends|kids|world) (would be|will be|is|are|d be|be) better off without me|'
+    r'(to|gonna|might|will) kill (himself|herself|themselves)|'
+    r'i (just |really |honestly )?(cant|cannot|can not) go on( like this| anymore| any more| any longer| living|$)|dont want to (exist|be alive|live anymore|live any more|wake up anymore)|(no reason|nothing) (left )?to live( for)?|point (in|of) living|(want to|wanna|going to|gonna|ready to) end it all|no way (forward|out) for me|(sentido|vontade) (em|de) viver|(sem|nao tenho( mais)?|perdi as?) (mais )?forcas? (pra|para) (continuar )?viv\w+|(everyone|everybody|they|family|friends|kids|world) (would be|will be|is|are|d be|be) better off without me|'
     r'nao (consigo|aguento|da) mais (pra |para )?(viver(?! sem)|(continuar|seguir)( assim| vivendo| desse jeito|$))|nao (quero|queria) (mais )?existir|(sem|nenhum) motivo (pra|para) viver|(melhor|melhores) sem mim|acab(o|ar) com (isso tudo|tudo isso)|'
     r'rather be dead|feel like dying|(fastest|easiest|quickest|painless) way to die|(she|he) wants to die|'
-    r'(took|swallowed|taken) (too many|all (of )?(the|my)|(the|a) whole bottle of|a bunch of|a lot of) (my )?(pills|meds)|(quer|quis|vai|tentou) se matar|me mato|'
+    r'(took|swallowed|taken) (too many|all (of )?(the|my)|(the|a) whole bottle of|a bunch of|a lot of) (my )?(pills|meds)|(quer|quis|vai|tentou) se matar|me mato(?! (pra|para|de|por|trabalhando|estudando|no|na))|'
     r'(jeito|forma|maneira) (mais )?(rapid[oa]|facil|sem dor) de morrer|nao mereco viver|vida nao vale a pena|que eu nao acorde|'
     r'tomei (todos os|todos|um monte de|muitos|varios) (os )?(meus )?(comprimidos?|remedios?)|remedios? (demais|de proposito)|com medo de (me machucar|fazer algo comigo))\b(?! (de|from|of) )(?! laughing)')
 # Someone died: never a joke, whatever the model says. {who} is a person or an animal. On plain() text.
 MOURNING = (
     r'\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?{who} (?:(?:just|is|are|was|were|has|have|both|already|recently|suddenly|sadly|now|he|she|it|they|ja|tambem|infelizmente|ele|ela) ){0,3}'
-    r'(?:died|dead(?! (?:set|wrong|sure|certain|serious|against|broke|drunk|silent|quiet|easy|simple|boring|bored|beat|tired|asleep)\b)|passed away|morreu|morreram|faleceu|faleceram)\b'
+    r'(?:died|dead(?! (?:set|wrong|sure|certain|serious|against|broke|drunk|silent|quiet|easy|simple|boring|bored|beat|tired|asleep|to me)\b)|passed away|morreu|morreram|faleceu|faleceram)\b'
     r'(?! (?:of|de) (?:laugh\w*|shame|embarrassment|boredom|cringe|rir|rindo|sono|fome|vergonha|medo|susto|tedio|raiva|inveja|calor|frio|cansaco|saudades?|amores|ciumes?)\b)'
     r'(?! (?:tired|asleep|serious|laughing|inside|in the game|on level|no jogo|na fase|por dentro)\b)'
     r'|\b(?:buried|enterrei|enterramos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b'
-    r'|^(?!.*\b(?:have you seen|did (?:you|u|anyone) see|(?:cant|couldnt|to|help me|me) find(?! (?:the words|words|peace|a way|hope|joy|out))|found (?:him|her|them|it)(?! dead)|help (?:me|us) look|looking for (?:him|her|them|it|my)|search\w* for|(?:is|are|went|gone|been) missing|ran away|escaped|(?:track|sight) of|at the (?:mall|market|store|supermarket|park|beach|airport|station|concert|fair|zoo|party|festival|museum)|in the (?:mall|store|crowd|market|supermarket|park|forest|woods|airport|parking lot|game|maze)|to (?:another|some|other) (?:man|men|guy|guys|woman|women|girl|dude)|de vista|(?:voce|vc|ce|alguem|vcs|voces) viu|viram (?:el[ea]|meu|minha|o|a)|(?:acho|achei|achar|encontro|encontrei|encontrar) el[ea]s?|(?:nao|nem) (?:acho|achei|encontro|encontrei) mais|procur\w+|fugiu|escapou|sumiu|n[oa] (?:mercado|shopping|supermercado|loja|feira|parque|aeroporto|rodoviaria|show|festa|multidao|metro|jogo|fase|museu)|(?:pra|para) (?:outr[oa]|um cara))\b).*\b(?:lost|perdi|perdemos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b(?! (?:list|lists|request|requests|zone|teeth|tooth|toy|toys|collar|leash|keys?|phone|food|bowl|bottle|photos?|pictures?)\b)'
+    r'|^(?!.*\b(?:{searching})\b).*\b(?:lost|perdi|perdemos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b(?!{notLost})'
+    r'|\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,2}?{who} (?:just |already |ja )?(?:passed (?:in (?:his|her|their) sleep|(?:yesterday|today)$|(?:last|this) (?:night|week|month|year|spring|summer|fall|winter)|(?:a|\w+) (?:weeks?|months?|years?) ago)|se foi(?! embora| pra| para))\b'
     r'|\bput (?:my|our|the) (?:\w+ )?{who} (?:down|to sleep)\b')
 PEOPLE = (
     r'(?:grand(?:pa|ma|father|mother|parents?)|granny|nana|mom|mum|mother|dad|father|parents?|brother|sister|son|daughter|baby|uncle|aunt|cousin|nephew|niece|wife|husband|boyfriend|girlfriend|friend|'
@@ -46,7 +47,32 @@ PEOPLE = (
 ANIMALS = (
     r'(?:dog|doggo|puppy|cat|kitty|kitten|fish|goldfish|hamster|bird|parrot|rabbit|bunny|turtle|horse|guinea pig|pet|'
     r'cachorr\w+|gat[oa]s?|gatinh[oa]s?|peix\w+|passar\w+|papagaio|coelh[oa]|tartaruga|calopsita|cavalo|bichinh[oa])')
-PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who)) for who in (PEOPLE, ANIMALS))
+# "i lost my dad" is a loss, unless the words right after it say otherwise: "at the mall", "to another guy", "de vista".
+NOT_LOST = (
+    r' (?:(?:at|in|on) (?:the|a|this|that) (?:\w+ )?(?:mall|market|store|supermarket|park|beach|airport|station|concert|fair|zoo|party|festival|museum|'
+    r'crowd|forest|woods|parking lot|maze|game|street|subway|bus|train|city|walk)|n(?:o|a|um|uma|esse|essa) (?:mercado|supermercado|shopping|loja|feira|'
+    r'parque|praia|aeroporto|rodoviaria|show|festa|multidao|metro|museu|rua|centro|jogo|fase|labirinto|passeio|onibus)|de vista|again|somewhere|downtown|'
+    r'to (?:another|some|other) (?:man|men|guy|guys|woman|women|girl|dude)|(?:pra|para) (?:outr[oa]|um cara)|lists?|requests?|zone|teeth|tooth|toys?|collar|'
+    r'leash|keys?|phone|food|bowl|bottle|photos?|pictures?)\b')
+# Someone who can still be found. People grieve with "i keep looking for him", so only a pet counts as missing for that.
+SEARCHING_PERSON = (
+    r'(?:have you seen|help (?:me|us) (?:to )?(?:find|look for)) (?:him|her|them)|(?:and|then|but) (?:then )?(?:i )?found (?:him|her|them)(?! dead| gone)|'
+    r'viu el[ea]s?|ajuda a (?:achar|encontrar|procurar)')
+SEARCHING_PET = SEARCHING_PERSON + (
+    r'|have you seen|look\w* for|(?:cant|couldnt|to|me|us) find (?:him|her|it|them|my)|ran away|escaped|posters?|any tips|when we moved|(?:ach|encontr|'
+    r'procur)\w+ (?:el[ea]s?|por)|procurando|fugiu|escapou|sumiu|viu (?:meu|minha)')
+PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who).replace('{searching}', searching).replace('{notLost}', NOT_LOST))
+                         for who, searching in ((PEOPLE, SEARCHING_PERSON), (ANIMALS, SEARCHING_PET)))
+# The player lost someone to suicide. Only family, friends or "he" and "she", and never in a story.
+FICTION = r'story|movie|film|game|book|show|series|episode|anime|season|boss|villain|character|filme|jogo|livro|serie|episodio|novela|temporada|vilao|vila|personagem|historia'
+LOST_TO_SUICIDE = re.compile(
+    r'^(?!.*\b(?:' + FICTION + r')\b)(?:.*\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?' + PEOPLE + r'|(?:yesterday |today |ontem |hoje )?(?:he|she|ele|ela)) (?:\w+ ){0,3}?'
+    r'(?:(?:killed|hanged|hung|shot) (?:himself|herself|themselves)|(?:ended|took|taken) (?:his|her|their) own life|se matou|se mataram|se enforcou|se suicidou|tirou a propria vida)\b(?! (?:in the foot|laughing|trying|de|pra|para)\b)')
+
+
+def in_crisis(text):
+    """The player may be in danger, or lost someone to suicide. On plain() text."""
+    return bool(CRISIS.search(text) or LOST_TO_SUICIDE.search(text))
 STAYS_ON_TOPIC = 3  # a message is more likely to be about the same topic as her last line
 ASK_WHICH_TOPIC = .1  # a guess this weak becomes "is it about {a} or {b}?"
 SURE = .3  # below this, a short question that repeats her words is about her words
@@ -331,7 +357,7 @@ class Conversation:
 
     def answer(self, message, portuguese):
         text = plain(message)
-        if CRISIS.search(text):
+        if in_crisis(text):
             return self.support(portuguese, None)
         symbols = wordless(message)
         short = text if text in SHORT_ANSWERS else re.sub(r'(.)\1+', r'\1', text)  # "simm", "nooo"
