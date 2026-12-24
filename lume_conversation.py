@@ -24,17 +24,21 @@ CRISIS = re.compile(
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
     r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
     r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms|'
-    r'(kill|killing) (himself|herself|themselves)|rather be dead|feel like dying|(fastest|easiest|quickest|painless) way to die|(she|he) wants to die|'
+    r'(kill|killing|killed) (himself|herself|themselves)|(end|ended|take|took|taken|taking) (his|her|their) own life|(hanged|hung|shot) (himself|herself|themselves)|se enforcou|se matou|se suicid\w+|(tirou|tirar) a propria vida|'
+    r'i (just |really |honestly )?(cant|cannot|can not) go on( like this| anymore| any more| any longer| living|$)|dont want to (exist|be alive|live anymore|live any more|wake up anymore)|(no reason|nothing) (left )?to live( for)?|point (in|of) living|end it all|(sentido|vontade) (em|de) viver|(everyone|everybody|they|family|friends|kids|world) (would be|will be|is|are|d be|be) better off without me|'
+    r'nao (consigo|aguento|da) mais (pra |para )?(viver(?! sem)|(continuar|seguir)( assim| vivendo| desse jeito|$))|nao (quero|queria) (mais )?existir|(sem|nenhum) motivo (pra|para) viver|(melhor|melhores) sem mim|acab(o|ar) com (isso tudo|tudo isso)|'
+    r'rather be dead|feel like dying|(fastest|easiest|quickest|painless) way to die|(she|he) wants to die|'
     r'(took|swallowed|taken) (too many|all (of )?(the|my)|(the|a) whole bottle of|a bunch of|a lot of) (my )?(pills|meds)|(quer|quis|vai|tentou) se matar|me mato|'
     r'(jeito|forma|maneira) (mais )?(rapid[oa]|facil|sem dor) de morrer|nao mereco viver|vida nao vale a pena|que eu nao acorde|'
     r'tomei (todos os|todos|um monte de|muitos|varios) (os )?(meus )?(comprimidos?|remedios?)|remedios? (demais|de proposito)|com medo de (me machucar|fazer algo comigo))\b(?! (de|from|of) )(?! laughing)')
 # Someone died: never a joke, whatever the model says. {who} is a person or an animal. On plain() text.
 MOURNING = (
     r'\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?{who} (?:(?:just|is|are|was|were|has|have|both|already|recently|suddenly|sadly|now|he|she|it|they|ja|tambem|infelizmente|ele|ela) ){0,3}'
-    r'(?:died|dead|passed away|morreu|morreram|faleceu|faleceram)\b'
+    r'(?:died|dead(?! (?:set|wrong|sure|certain|serious|against|broke|drunk|silent|quiet|easy|simple|boring|bored|beat|tired|asleep)\b)|passed away|morreu|morreram|faleceu|faleceram)\b'
     r'(?! (?:of|de) (?:laugh\w*|shame|embarrassment|boredom|cringe|rir|rindo|sono|fome|vergonha|medo|susto|tedio|raiva|inveja|calor|frio|cansaco|saudades?|amores|ciumes?)\b)'
     r'(?! (?:tired|asleep|serious|laughing|inside|in the game|on level|no jogo|na fase|por dentro)\b)'
-    r'|\b(?:lost|buried|perdi|perdemos|enterrei|enterramos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b'
+    r'|\b(?:buried|enterrei|enterramos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b'
+    r'|^(?!.*\b(?:have you seen|did (?:you|u|anyone) see|(?:cant|couldnt|to|help me|me) find(?! (?:the words|words|peace|a way|hope|joy|out))|found (?:him|her|them|it)(?! dead)|help (?:me|us) look|looking for (?:him|her|them|it|my)|search\w* for|(?:is|are|went|gone|been) missing|ran away|escaped|(?:track|sight) of|at the (?:mall|market|store|supermarket|park|beach|airport|station|concert|fair|zoo|party|festival|museum)|in the (?:mall|store|crowd|market|supermarket|park|forest|woods|airport|parking lot|game|maze)|to (?:another|some|other) (?:man|men|guy|guys|woman|women|girl|dude)|de vista|(?:voce|vc|ce|alguem|vcs|voces) viu|viram (?:el[ea]|meu|minha|o|a)|(?:acho|achei|achar|encontro|encontrei|encontrar) el[ea]s?|(?:nao|nem) (?:acho|achei|encontro|encontrei) mais|procur\w+|fugiu|escapou|sumiu|n[oa] (?:mercado|shopping|supermercado|loja|feira|parque|aeroporto|rodoviaria|show|festa|multidao|metro|jogo|fase|museu)|(?:pra|para) (?:outr[oa]|um cara))\b).*\b(?:lost|perdi|perdemos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b(?! (?:list|lists|request|requests|zone|teeth|tooth|toy|toys|collar|leash|keys?|phone|food|bowl|bottle|photos?|pictures?)\b)'
     r'|\bput (?:my|our|the) (?:\w+ )?{who} (?:down|to sleep)\b')
 PEOPLE = (
     r'(?:grand(?:pa|ma|father|mother|parents?)|granny|nana|mom|mum|mother|dad|father|parents?|brother|sister|son|daughter|baby|uncle|aunt|cousin|nephew|niece|wife|husband|boyfriend|girlfriend|friend|'
@@ -488,7 +492,7 @@ class Conversation:
             notes.sad_until = max(notes.sad_until, notes.turn + 1)
             return bad, {'it': them}
         about_them = pointer and pointer.start() == 0 and intent in KIND_WORDS and not SAYS_YOU.search(text)  # "she said sorry" is no apology to Lume
-        if not about_them and self.detail(intent, message) and (sure or not sad) and not (fact and fact['kind'] in ('named', 'pet', 'favorite')):
+        if not about_them and self.detail(intent, message) and (sure or not sad) and not (fact and fact['kind'] in ('named', 'pet', 'favorite')) and not (intent == 'Worry' and fact and fact['kind'] == 'job'):
             return None
         if fact and notes.speakable(fact, portuguese) and (not sure or fact['kind'] in ALWAYS_NOTED or intent in NOTED_TOO):
             return 'Noted' + fact['kind'].capitalize() + ('s' if fact['many'] else ''), self.words(fact, portuguese)
