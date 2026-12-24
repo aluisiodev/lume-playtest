@@ -18,7 +18,7 @@ HANDLE = re.compile(r"(?<![\w@])@\w[\w.]{2,}")  # @someone
 # "my name is Kate", "I'm from Springfield"
 INTRODUCED = re.compile(rf"\b((?i:my name is|call me|i['’]?m|i am|meu nome é|me chamo|me chama de|sou [oa]|aqui é [oa]|sou d[aeo]|moro em|(?:i['’]?m|i am) from|i live in)\s+)({CAPITAL}){MORE}")
 # "meu chefe se chama joão da silva", also without capitals
-CALLED = re.compile(r"\b((?:se chama|(?:is|are) (?:called|named)|name is|name['’]s|nome é|nome del[ea] é|chamad[oa])\s+)([^\W\d_][\w'’-]*)((?:\s+d[aeo]s?\s+[^\W\d_][\w'’-]*|\s+[^\W\d_][\w'’-]*){0,3})", re.I)
+CALLED = re.compile(r"\b((?:se chama|(?:is|are) (?:called|named)|name is|name['’]s|nome é|nome del[ea] é|chamad[oa])\s+)([^\W\d_][\w'’-]*)", re.I)
 THING = r"(?:banda|m[uú]sica|jogo|s[eé]rie|filme|anime|livro|[aá]lbum|desenho|canal|band|song|games?|show|movie|series|book|album|cartoon|channel)"
 IS_A_THING = re.compile(rf"\b{THING}\b[^.!?]*$", re.I)
 # "gosto de Radiohead", "I watch Bojack Horseman", "jogo Hades e Sekiro"
@@ -31,15 +31,24 @@ def introduced(m):
     return m[0] if m[2].lower() in PLACES else m[1] + '[private]'
 
 
-def called(m):
-    if m[2].lower() in WORDS or IS_A_THING.search(m.string[:m.start()]):
-        return m[0]
-    rest = m[3]
-    while True:  # the surnames go too: "da silva", "souza", but not "e é chato"
-        surname = re.match(r"\s+(?:d[aeo]s?\s+)?([\w'’-]+)", rest)
+def without_surnames(text):
+    """What comes after a first name, without "da silva" or "souza", but with "e é chato"."""
+    while True:
+        surname = re.match(r"\s+(?:d[aeo]s?\s+)?([^\W\d_][\w'’-]*)", text)
         if not surname or surname[1].lower() in WORDS:
-            return m[1] + '[private]' + rest
-        rest = rest[surname.end():]
+            return text
+        text = text[surname.end():]
+
+
+def erase(text, name, is_name=lambda m, done: True):
+    """Every match of name becomes [private], with its surnames. The first group, if there is one, stays."""
+    done = ''
+    while m := name.search(text):
+        if is_name(m, done):
+            done, text = done + text[:m.start()] + (m[1] if name.groups else '') + '[private]', without_surnames(text[m.end():])
+        else:
+            done, text = done + text[:m.end()], text[m.end():]
+    return done + text
 
 
 def unknown(m):
@@ -60,6 +69,7 @@ def private(text, personal=()):
     """What may be saved. personal: the names and the town that she remembers from the conversation."""
     text = mask(text)
     for word in filter(None, personal):
-        text = re.sub(rf"\b(?i:{re.escape(word)})\b{MORE}", '[private]', text)
-    text = CALLED.sub(called, INTRODUCED.sub(introduced, HANDLE.sub('[private]', text)))
+        text = erase(text, re.compile(rf"\b{re.escape(word)}\b", re.I))
+    text = erase(text, CALLED, lambda m, done: m[2].lower() not in WORDS and not IS_A_THING.search(done + m.string[:m.start()]))
+    text = INTRODUCED.sub(introduced, HANDLE.sub('[private]', text))
     return RUN.sub(unknown, text)

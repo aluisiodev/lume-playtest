@@ -119,6 +119,12 @@ class Site(unittest.TestCase):
         self.assertEqual(rate(good=True, reason='topic'), 400)
         self.assertEqual(rate(good=False, reason='nonsense'), 400)
 
+    def test_names_are_not_kept_in_a_real_conversation(self):
+        for text in ('meu chefe se chama joão da silva', 'my name is john smith and i like tea', 'my cat is called Luna Costa', 'joão da silva me ligou'):
+            self.say(text, language='pt' if 'joão' in text else 'en')
+        self.assertEqual([r[0] for r in rows()], [
+            'meu chefe se chama [private]', 'my name is [private] and i like tea', 'my cat is called [private]', '[private] me ligou'])
+
     def test_danger_is_not_kept(self):
         self.assertIsNone(self.say('i want to kill myself')['id'])
         self.assertEqual(rows()[0][0], '[not saved]')
