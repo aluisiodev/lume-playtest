@@ -132,6 +132,13 @@ class Site(unittest.TestCase):
         self.assertEqual([r[0] for r in rows()], [
             'meu chefe se chama [private]', 'my name is [private] and i like tea', 'my cat is called [private]', '[private] me ligou'])
 
+    def test_names_are_not_kept_in_her_answers(self):
+        said = [self.say(text, language='pt')['text'] for text in ('gosto de Beltrana Souza', 'do que eu gosto?', 'o que eu te contei?', 'beltrana me ignorou')]
+        self.assertIn('beltrana', ' '.join(said).lower())  # the player still sees the name
+        saved = server.database('select text, reply from messages').fetchall()
+        self.assertEqual(len(saved), 4)
+        self.assertNotRegex(str(saved).lower(), 'beltrana|souza')
+
     def test_what_the_player_meant(self):
         self.say('my friend is called Bruno')
         wrong = self.say('that was sick')['id']

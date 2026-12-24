@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import psycopg
 
 from lume_conversation import Brain, Conversation
-from lume_names import private, without
+from lume_names import erased, private, without
 from lume_privacy import mask, normal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +43,7 @@ def policy():
 POLICY = policy()
 
 brain = Brain(HERE)
-players = collections.OrderedDict()  # session -> Conversation
+players = collections.OrderedDict()  # session -> (Conversation, names erased from the messages)
 lock = threading.Lock()
 visits = {method: (0, {}) for method in LIMITS}  # method -> (current period, visitor -> requests); memory only
 visits_lock = threading.Lock()
@@ -72,14 +72,16 @@ def database(sql, values=()):
 
 def answer(session, message, language):
     with lock:
-        talk = players.pop(session, None) or Conversation(brain)
+        talk, names = players.pop(session, None) or (Conversation(brain), set())
         if talk.last is None:
             talk.open(language == 'pt')  # static/index.html shows the same line
-        players[session] = talk
+        players[session] = talk, names
         while len(players) > MAX_PLAYERS:
             players.popitem(last=False)
         line, reply, reading = talk.reply(message, language == 'pt')
-        return line, reply, reading, [talk.name, *talk.notes.personal()]
+        saved = private(message, [talk.name, *talk.notes.personal(), *names])
+        names |= erased(message, saved)
+        return line, reply, reading, saved, mask(without(reply, [talk.name, *talk.notes.personal(), *names]))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -164,15 +166,15 @@ class Handler(BaseHTTPRequestHandler):
         text = normal(text.replace('\0', '')).strip()[:MAX_TEXT]
         if not text:
             raise ValueError
-        line, reply, reading, personal = answer(data['session'], text, language)
+        line, reply, reading, text, saved_reply = answer(data['session'], text, language)
         reading = reading or {}
         crisis = line['intent'] == 'Crisis'  # someone may be in danger: the words are not kept and no rating is asked
-        text = '[not saved]' if crisis else private(text, personal)
+        text = '[not saved]' if crisis else text
         saved = None
         try:
             saved = database(
                 'insert into messages (session, language, text, intent, score, guess, line_id, reply, share, version, source) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], mask(without(reply, personal)), share, VERSION, source)).fetchone()[0]
+                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], saved_reply, share, VERSION, source)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression'], 'saved': saved is not None})
@@ -195,9 +197,10 @@ class Handler(BaseHTTPRequestHandler):
         if not text:
             raise ValueError
         with lock:
-            talk, alone = players.get(data['session']), Conversation(brain)
+            talk, names = players.get(data['session'], (None, ()))
+            alone = Conversation(brain)
             line, reply, _ = alone.reply(text, language == 'pt')
-            personal = [name for t in (talk, alone) if t for name in (t.name, *t.notes.personal())]
+            personal = [*names, *(name for t in (talk, alone) if t for name in (t.name, *t.notes.personal()))]
         crisis = line['intent'] == 'Crisis'
         self.change('update messages set meant = %s where id = %s and session = %s',
                     ('[not saved]' if crisis else private(text, personal), data['id'], data['session']), help=reply if crisis else None)
