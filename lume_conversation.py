@@ -22,7 +22,7 @@ PLAIN_YES_OR_NO = set('yes y yeah yep yup sim s ss aham uhum no n nope nah nao n
 CRISIS = re.compile(
     r'\b((quero|queria|vou|penso em|pensei em|pensando em|vontade de) (me matar|me cortar|me machucar)|(quero|queria|penso em|vontade de) morrer|suicid(?!a squad|e squad)\w*|'
     r'(tirar|acabar com|dar fim n?a) (a )?(minha )?(propria )?vida|nao quero mais viver|queria estar mort[oa]|'
-    r'(kill|killing) myself|(end|take|ending|taking) my (own )?life|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
+    r'(kill|killing) myself|(end|take|ending|taking) my (own )?life(?! insurance)|(?<!you )(want to|wanna) (die|hurt myself|cut myself)|'
     r'(hurting|cutting) myself|(cut|cutting) my (arms?|wrists?|thighs?)|cort(o|ei|ar|ando) (o meu |os meus |meus? |os? )?(bracos?|pulsos?)|wish i (was|were) dead|better off dead|self harm|(?<!\d )kms|'
     r'(to|gonna|might|will) kill (himself|herself|themselves)|'
     r'i (just |really |honestly )?(cant|cannot|can not) go on( like this| anymore| any more| any longer| living|$)|dont want to (exist|be alive|live anymore|live any more|wake up anymore)|(no reason|nothing) (left )?to live( for)?|point (in|of) living|(want to|wanna|going to|gonna|ready to) end it all|no way (forward|out) for me|(sentido|vontade) (em|de) viver|(sem|nao tenho( mais)?|perdi as?) (mais )?forcas? (pra|para) (continuar )?viv\w+|(everyone|everybody|they|family|friends|kids|world) (would be|will be|is|are|d be|be) better off without me|'
@@ -41,9 +41,33 @@ MOURNING = (
     r'|^(?!.*\b(?:{searching})\b).*\b(?:lost|perdi|perdemos) (?:my|our|o |a |meu|minha|nosso|nossa) ?(?:\w+ ){0,2}?{who}\b(?!{notLost})'
     r'|\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,2}?{who} (?:just |already |ja )?(?:passed (?:in (?:his|her|their) sleep|(?:yesterday|today)$|(?:last|this) (?:night|week|month|year|spring|summer|fall|winter)|(?:a|\w+) (?:weeks?|months?|years?) ago)|se foi(?! embora| pra| para))\b'
     r'|\bput (?:my|our|the) (?:\w+ )?{who} (?:down|to sleep)\b')
+# The same without the word "died": "minha irmã partiu ontem", "my dog didn't make it". Goes after MOURNING.
+MOURNING += (
+    r'|\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,2}?{who} (?:(?:just|already|recently|sadly|finally|is|was|has|ja|tambem|infelizmente|finalmente|que|who|acabou|ta|esta|foi|isnt|not|no|nao) ){0,3}(?:'
+    r'passed (?:on (?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|christmas|new years|thanksgiving|easter)\b(?! (?:\w*unch|dinner|school|mass|night|his|her))|(?:about |almost |over )?(?:a |an )?(?:couple of |couple |few |\w+ )?(?:days?|weeks?|months?|years?) ago|in (?:january|february|march|april|may|june|july|august|september|october|november|december|\d{4})|when i was|before i (?:was|could|got)|from (?:cancer|covid|\w+ cancer|an? )|peacefully|so suddenly|suddenly)'  # passed on sunday, passed from cancer
+    r'|(?:didnt|did not|couldnt) (?:make it(?! (?:to(?! the hospital)|into|past|in time|on time|home|back|work|here|there|this|last|today|tonight|yesterday|for|up|on|at|out of|because|cause|again|either|easy|look|through (?:the|this|that) (?:level|round|raid|game|movie))\b)|pull through|survive(?:$| (?:it|and)\b| (?:the|his|her|their|a) (?:\w+ )?(?:surgery|operation|crash|accident|cancer|stroke|treatment|chemo|infection|illness|birth|attack|fire|trip|fall|night|winter)\b))'  # didn't make it, didn't survive
+    r'|lost (?:his|her|their) (?:(?:long |brave )?(?:battle|fight) (?:with|to|against) (?:\w+ )?(?:cancer|illness|disease|covid|addiction|depression|leukemia|als|alzheimers|dementia|it$)|life(?! (?:savings|insurance|bar|points|in (?:the|this|that|a) (?:game|level|match|first)|on level)))'  # lost her battle with cancer, lost his life
+    r'|killed (?:in (?:a|an|the) (?:\w+ )?(?:accident|crash|shooting|fire|war|attack|robbery|explosion)|by (?:a|an|the) (?:\w+ )?(?:driver|car|truck|bus|train|drunk|cop|robber))\b'  # was killed by a drunk driver
+    r'|with us (?:any ?more|any longer)|longer with us|with (?:god|jesus|the lord|the angels)\b|in heaven(?! (?:when|whenever|every|right now|eating|because|with (?:this|these|that|his|her)))|crossed the rainbow bridge|got (?:his|her|their) wings'  # in heaven, crossed the rainbow bridge
+    r'|partiu(?: num acidente\b| em um acidente\b|$| (?:ontem|hoje|(?:muito |tao |bem )?(?:cedo|nov[oa]|novinh[oa]|jovem)|de repente|sem se despedir|dess[ae]|dest[ae]|(?:faz|tem|ha) \w+|(?:ess|ness|n)[ea] (?:semana|mes|ano|manha|noite|madrugada)|semana passada|mes passado|ano passado|em (?:janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|\d{4})|e (?:eu|a gente)|quando eu|antes de)\b(?! (?:de (?:onibus|carro|aviao|trem|moto|viagem)|(?:pra|para|pro)(?! melhor| outra))))'  # partiu ontem, partiu dessa pra melhor. Not: partiu pra cima, partiu o bolo
+    r'|nao resistiu(?:$| (?:ontem|hoje|e (?:eu|a gente|morreu|faleceu|partiu|se foi|nos deixou)|(?:a|ao|aos) (?:\w+ )?(?:ferimentos?|cancer|tratamento|infarto|avc|parto|covid|virus|acidente|doenca|cirurgia|operacao|infeccao|pneumonia|queda|idade|tumor)|eu|a gente|to|estou|nem|foi|faz|tem|ha)\b)'  # nao resistiu, nao resistiu a cirurgia. Not: nao resistiu ao bolo
+    r'|descansou(?:$| (?:(?:ontem|hoje)(?! (?:porque|pra|para|o dia|a tarde|bastante|bem|um|no|na)\b)|em paz|(?:n[ao]|n?ess[ae]) (?:madrugada|manha|noite)|de vez|(?:\w+ ){0,5}(?:sofr\w+|cancer|doenca))\b)'  # descansou ontem. Not: descansou o dia todo
+    r'|vir(?:ou|aram) (?:um |uma )?(?:estrelinhas?|(?:anjinh[oa]s?|anjos?)(?! (?:de|da|do|pra|para|n[ao] (?!ceu)))|estrela (?:no|la no) ceu|estrela$)|(?:morar |para |pra |junto )?(?:com|de) (?:deus|papai do ceu)|(?:pro|para o) ceu\b(?! (?:de|quando (?!eu (?:tinha|era))|com ess[ea]))|mais (?:entre nos|com a gente(?! n[ao] ))|no ceu(?! (?:quando|da|de|comendo|azul|com (?!deus|jesus|os anjos|meu|minha)))'  # virou estrelinha, foi morar com Deus, ta no ceu
+    r'|nos deixou(?:$| (?:ontem|hoje|cedo|semana passada|mes passado|ano passado|ness[ae]|ha|faz|em \d{4})\b(?! n[ao] ))'  # nos deixou ontem. Not: nos deixou esperando
+    r'|perdeu a (?:(?:luta|batalha) (?:contra|pra|pro|para) (?:o |a |um |uma )?(?:cancer|doenca|covid|depressao|leucemia|vicio)|vida(?! (?:n[ao] (?!acidente|hospital|guerra|transito|estrada|rua|mar|enchente|pandemia)|extra)))\b'  # perdeu a luta contra o cancer, perdeu a vida
+    r')'
+    r'|\b(?:my|our) (?:\w+ ){0,2}?{who}s? (?:funeral|wake|ashes|memorial service)\b|\b(?:velorio|enterro|cremacao|cinzas|missa de setimo dia) d[oae] (?:meu|minha|noss[oa]) (?:\w+ )?{who}\b'  # grandpa's funeral, velorio do meu avo
+    r'|\b(?:lost|losing) (?:him|her|them|my (?:\w+ )?{who}) (?:to (?:\w+ )?(?:cancer|covid|illness|suicide|leukemia|addiction|overdose)|in (?:a|an) (?:\w+ )?(?:accident|crash|fire))\b|\bperd(?:i|emos|eu) (?:ele|ela|(?:o |a )?(?:meu |minha )?{who}) (?:(?:num|em um|n[oa]|pr[oa]|para [oa]) )(?:acidente|cancer|covid|incendio|doenca|parto|depressao)\b|\b(?:cancer|covid|leukemia|alzheimers|aids|leucemia|infarto|avc) (?:took|killed|claimed|levou|matou) (?:o |a )?(?:my|our|meu|minha|noss[oa]) (?:\w+ )?{who}\b'  # lost her to cancer, perdi ele num acidente
+)
+PUT_TO_REST = (
+    r'|\b(?:say goodbye to|sacrificar|eutanasiar) (?:a |o )?(?:my|our|meu|minha|noss[oa]) (?:\w+ )?{who}(?! (?:at the airport|at school))\b'  # a pet at the vet
+)
+LOST_PREGNANCY = (
+    r'\b(?:i|we|she|{who}) (?:\w+ )?(?:(?:had|have had|having|suffered|went through) (?:a|an|another|two|three|my|our) (?:\w+ )?(?:miscarriages?|stillbirth)(?! of)|miscarried)\b|\b(?:my|our) miscarriages?\b|\b(?:since|after) the miscarriage\b|\b(?:meu|depois do|desde o) aborto\b|\bstillborn\b|\blost (?:the|my|our) (?:baby|pregnancy)\b(?! (?:weight|fat|monitor|shower|photos?|teeth|tooth|name|bottle|blanket|fever))|\b(?:tive|teve|tivemos|sofri|sofreu|sofremos) (?:um |outro )?aborto\b|\bperd(?:i|eu|emos) (?:o |a |meu |minha |noss[oa] )?(?:nenem|gravidez|gestacao)\b'  # a pregnancy that ended. Not: miscarriage of justice, the baby weight
+)
 PEOPLE = (
-    r'(?:grand(?:pa|ma|father|mother|parents?)|granny|nana|mom|mum|mother|dad|father|parents?|brother|sister|son|daughter|baby|uncle|aunt|cousin|nephew|niece|wife|husband|boyfriend|girlfriend|friend|'
-    r'avos?|vos?|vovos?|mae|pai|pais|irmaos?|irmas?|filh[oa]s?|ti[oa]s?|prim[oa]s?|esposa|marido|namorad[oa]|amig[oa]s?|sogr[oa]|padrasto|madrasta|sobrinh[oa]|bebe)')
+    r'(?:grand(?:pa|ma|father|mother|parents?|son|daughter)|step(?:dad|father|mom|mother|brother|sister|son|daughter)|neighbou?r|roommate|classmate|coworker|colleague|teacher|partner|granny|nana|mom|mum|mother|dad|father|parents?|brother|sister|son|daughter|baby|uncle|aunt|cousin|nephew|niece|wife|husband|boyfriend|girlfriend|friend|'
+    r'avos?|vos?|vovos?|mae|pai|pais|irmaos?|irmas?|filh[oa]s?|ti[oa]s?|prim[oa]s?|esposa|marido|namorad[oa]|amig[oa]s?|sogr[oa]|padrasto|madrasta|sobrinh[oa]|bebe|avozinh[oa]|vizinh[oa]|colega|professora?|cunhad[oa]|net[oa]|padrinho|madrinha)')
 ANIMALS = (
     r'(?:dog|doggo|puppy|cat|kitty|kitten|fish|goldfish|hamster|bird|parrot|rabbit|bunny|turtle|horse|guinea pig|pet|'
     r'cachorr\w+|gat[oa]s?|gatinh[oa]s?|peix\w+|passar\w+|papagaio|coelh[oa]|tartaruga|calopsita|cavalo|bichinh[oa])')
@@ -61,8 +85,8 @@ SEARCHING_PERSON = (
 SEARCHING_PET = SEARCHING_PERSON + (
     r'|have you seen|look\w* for|(?:cant|couldnt|to|me|us) find (?:him|her|it|them|my)|ran away|escaped|posters?|(?:on|for) finding|(?:ach|encontr|'
     r'procur)\w+ (?:el[ea]s?|por)|procurando|fugiu|escapou|sumiu|viu (?:meu|minha)')
-PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who).replace('{searching}', searching).replace('{notLost}', NOT_LOST))
-                         for who, searching in ((PEOPLE, SEARCHING_PERSON), (ANIMALS, SEARCHING_PET)))
+PERSON_DIED, PET_DIED = (re.compile((MOURNING + more).replace('{who}', who).replace('{searching}', searching).replace('{notLost}', NOT_LOST))
+                         for who, searching, more in ((PEOPLE, SEARCHING_PERSON, '|' + LOST_PREGNANCY), (ANIMALS, SEARCHING_PET, PUT_TO_REST)))
 # The player lost someone to suicide. Words like "movie" only rule out "he" and "she": for family and friends, when in doubt, help.
 FICTION = r'story|movie|film|game|book|show|series|episode|anime|season|boss|villain|character|filme|jogo|livro|serie|episodio|novela|temporada|vilao|vila|personagem|historia'
 LOST_TO_SUICIDE = re.compile(
