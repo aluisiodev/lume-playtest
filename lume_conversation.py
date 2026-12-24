@@ -59,14 +59,14 @@ SEARCHING_PERSON = (
     r'(?:have you seen|help (?:me|us) (?:to )?(?:find|look for)) (?:him|her|them)|(?:and|then|but) (?:then )?(?:i )?found (?:him|her|them)(?! dead| gone)|'
     r'viu el[ea]s?|ajuda a (?:achar|encontrar|procurar)')
 SEARCHING_PET = SEARCHING_PERSON + (
-    r'|have you seen|look\w* for|(?:cant|couldnt|to|me|us) find (?:him|her|it|them|my)|ran away|escaped|posters?|any tips|when we moved|(?:ach|encontr|'
+    r'|have you seen|look\w* for|(?:cant|couldnt|to|me|us) find (?:him|her|it|them|my)|ran away|escaped|posters?|(?:on|for) finding|(?:ach|encontr|'
     r'procur)\w+ (?:el[ea]s?|por)|procurando|fugiu|escapou|sumiu|viu (?:meu|minha)')
 PERSON_DIED, PET_DIED = (re.compile(MOURNING.replace('{who}', who).replace('{searching}', searching).replace('{notLost}', NOT_LOST))
                          for who, searching in ((PEOPLE, SEARCHING_PERSON), (ANIMALS, SEARCHING_PET)))
-# The player lost someone to suicide. Only family, friends or "he" and "she", and never in a story.
+# The player lost someone to suicide. Words like "movie" only rule out "he" and "she": for family and friends, when in doubt, help.
 FICTION = r'story|movie|film|game|book|show|series|episode|anime|season|boss|villain|character|filme|jogo|livro|serie|episodio|novela|temporada|vilao|vila|personagem|historia'
 LOST_TO_SUICIDE = re.compile(
-    r'^(?!.*\b(?:' + FICTION + r')\b)(?:.*\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?' + PEOPLE + r'|(?:yesterday |today |ontem |hoje )?(?:he|she|ele|ela)) (?:\w+ ){0,3}?'
+    r'^(?:.*\b(?:my|our|meus?|minhas?|noss[oa]s?) (?:\w+ ){0,3}?' + PEOPLE + r'|(?!.*\b(?:' + FICTION + r')\b)(?:yesterday |today |ontem |hoje )?(?:he|she|ele|ela)) (?:\w+ ){0,3}?'
     r'(?:(?:killed|hanged|hung|shot) (?:himself|herself|themselves)|(?:ended|took|taken) (?:his|her|their) own life|se matou|se mataram|se enforcou|se suicidou|tirou a propria vida)\b(?! (?:in the foot|laughing|trying|de|pra|para)\b)')
 
 
