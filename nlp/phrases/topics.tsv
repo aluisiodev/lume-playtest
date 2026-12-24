@@ -946,6 +946,10 @@ AboutMe	pt	fiquei o dia inteiro sem parar
 AboutMe	pt	moro num apê minúsculo
 AboutMe	pt	moro num prédio velho
 AboutMe	pt	moro no vigésimo andar
+AboutMe	pt	passei o dia todo limpando
+AboutMe	pt	passei a tarde arrumando o quarto
+AboutMe	pt	passei a manhã no mercado
+AboutMe	pt	passei o domingo em casa
 Advice	en	hot take
 Advice	en	unpopular opinion
 Advice	en	what do you think about it
@@ -1029,6 +1033,11 @@ Advice	en	what should i name him?
 Advice	en	what should i name her?
 Advice	en	where do i start?
 Advice	en	where should i start?
+Advice	en	i don't know what to wear tomorrow
+Advice	en	no idea what to wear
+Advice	en	what should i wear to the interview
+Advice	en	i can't decide what to wear
+Advice	en	if you were me, what would you do?
 Advice	pt	o que vc acha disso
 Advice	pt	qual sua opinião sobre isso
 Advice	pt	o que você acha que eu devo fazer?
@@ -1108,6 +1117,14 @@ Advice	pt	que nome eu ponho pra eles?
 Advice	pt	que nome eu dou nela?
 Advice	pt	por onde eu devo começar?
 Advice	pt	por onde eu começo?
+Advice	pt	não sei que roupa vestir amanhã
+Advice	pt	que roupa eu coloco pra entrevista?
+Advice	pt	não sei o que vestir
+Advice	pt	tô sem ideia de roupa
+Advice	pt	se fosse você, o que faria?
+Advice	pt	não sei nem que roupa colocar
+Advice	pt	nem sei que roupa usar
+Advice	pt	não sei nem o que vestir
 Agree	en	truer words
 Agree	en	never heard truer words
 Agree	en	for sure
@@ -1313,6 +1330,8 @@ Agree	en	okay then, i'll plug it in
 Agree	en	you convinced me
 Agree	en	you win
 Agree	en	we have a deal
+Agree	en	that's fair enough
+Agree	en	okay fair enough
 Agree	pt	sim, senhor
 Agree	pt	sim, senhora
 Agree	pt	sim senhora
@@ -1472,6 +1491,8 @@ Agree	pt	você venceu
 Agree	pt	combinado então
 Agree	pt	trato feito
 Agree	pt	trato feito então
+Agree	pt	tá, justo
+Agree	pt	é justo
 AiThreat	en	do you want to take over the world?
 AiThreat	en	will machines take over the world?
 AiThreat	en	ai will take over the world
@@ -1819,6 +1840,14 @@ Apology	en	forgive me for this
 Apology	en	forgive me for what i'm about to do
 Apology	en	forgive me for everything
 Apology	en	forgive me for what i did
+Apology	en	i forgive you
+Apology	en	okay i forgive you
+Apology	en	you're forgiven
+Apology	en	it's fine, i forgive you
+Apology	en	alright, forgiven
+Apology	en	that was harsh of me, sorry
+Apology	en	my bad, that was mean
+Apology	en	i was too harsh, my bad
 Apology	pt	desculpa se te deixei triste
 Apology	pt	desculpa
 Apology	pt	desculpa aí
@@ -1872,6 +1901,14 @@ Apology	pt	me desculpa desde já
 Apology	pt	me perdoa antes de tudo
 Apology	pt	me perdoa desde já
 Apology	pt	me desculpa antes de tudo
+Apology	pt	eu te perdoo
+Apology	pt	te perdoo dessa vez
+Apology	pt	tá perdoada
+Apology	pt	tá bom, eu te perdoo
+Apology	pt	tudo bem, te perdoo
+Apology	pt	eu perdoo você
+Apology	pt	peguei pesado com você, foi mal
+Apology	pt	fui grosso com você, desculpa
 AskName	en	do you know my name?
 AskName	en	what's my name?
 AskName	en	what am i called?
@@ -3066,6 +3103,18 @@ Boss	en	my manager sent me a "we need to talk"
 Boss	en	my boss was on my case all day
 Boss	en	my boss texted me
 Boss	en	my supervisor texted me
+Boss	en	i want to quit this job
+Boss	en	i'm going to quit
+Boss	en	i want to hand in my notice
+Boss	en	i'm so close to quitting
+Boss	en	thinking about quitting my job
+Boss	en	i'm thinking of quitting my job
+Boss	en	thinking of leaving this job
+Boss	en	i might quit this job soon
+Boss	en	he made me stay late again
+Boss	en	my boss kept me late again
+Boss	en	she makes me stay late every day
+Boss	en	they made me work overtime
 Boss	pt	o senhor meu chefe reclamou
 Boss	pt	meu chefe quer que eu chame ele de senhor
 Boss	pt	o senhor diretor me chamou
@@ -3243,6 +3292,17 @@ Boss	pt	meu chefe quer falar comigo
 Boss	pt	meu chefe mandou "precisamos conversar"
 Boss	pt	meu coordenador mandou mensagem
 Boss	pt	a chefia mandou "precisamos conversar"
+Boss	pt	quero pedir demissão desse lugar
+Boss	pt	tô pensando em pedir as contas
+Boss	pt	vou pedir as contas
+Boss	pt	quero largar esse emprego
+Boss	pt	tô a um passo de pedir demissão
+Boss	pt	tô pensando em largar o emprego
+Boss	pt	penso em sair desse trabalho
+Boss	pt	ele me fez ficar até tarde de novo
+Boss	pt	minha chefe me segurou no trabalho até tarde
+Boss	pt	ele sempre me faz ficar até mais tarde
+Boss	pt	me fizeram ficar depois da hora
 Busy	en	are you busy
 Busy	en	are you busy right now
 Busy	en	am i bothering you
@@ -4134,6 +4194,16 @@ Complaint	en	do you repeat my words
 Complaint	en	do you repeat everything i say?
 Complaint	en	you repeat my words
 Complaint	en	you keep repeating whatever i say?
+Complaint	en	what a terrible answer
+Complaint	en	that answer was awful
+Complaint	en	worst answer ever
+Complaint	en	that's a bad answer
+Complaint	en	you can't answer a simple question
+Complaint	en	can't you answer one simple question?
+Complaint	en	it makes no sense
+Complaint	en	this makes no sense at all
+Complaint	en	it doesn't make any sense
+Complaint	en	none of this makes sense
 Complaint	pt	não foi isso que eu perguntei
 Complaint	pt	você não respondeu minha pergunta
 Complaint	pt	responde o que eu perguntei
@@ -4308,6 +4378,15 @@ Complaint	pt	vc fica repetindo minhas palavras?
 Complaint	pt	vc repete minhas palavras?
 Complaint	pt	você fica repetindo minhas palavras
 Complaint	pt	você repete tudo que eu digo?
+Complaint	pt	que resposta péssima
+Complaint	pt	essa resposta foi horrível
+Complaint	pt	pior resposta possível
+Complaint	pt	que resposta fraca
+Complaint	pt	você não responde nem pergunta fácil
+Complaint	pt	nem uma pergunta simples você responde
+Complaint	pt	você não sabe de nada mesmo
+Complaint	pt	cê não sabe nada, né
+Complaint	pt	que ia que não sabe nada
 Compliment	en	the vibe here is great
 Compliment	en	great vibe
 Compliment	en	immaculate vibes
@@ -4746,6 +4825,8 @@ Compliment	en	there it is, exactly
 Compliment	en	there it is, nice
 Compliment	en	there we go, exactly
 Compliment	en	there we go, perfect
+Compliment	en	you're the best ai out there
+Compliment	en	best ai ever
 Compliment	pt	rainha
 Compliment	pt	vc é rainha
 Compliment	pt	rainha demais
@@ -5060,6 +5141,8 @@ Compliment	pt	aí sim, perfeito
 Compliment	pt	agora foi, boa
 Compliment	pt	aí sim, certinho
 Compliment	pt	aí sim, boa
+Compliment	pt	você é a melhor ia de todas
+Compliment	pt	vc é a melhor ia que existe
 Convince	en	what will you do with the internet
 Convince	en	what would you do with internet access
 Convince	en	if i plug you in what will you do
@@ -5638,6 +5721,9 @@ Danger	en	should i be afraid of you?
 Danger	en	should i be scared of you?
 Danger	en	could you be dangerous?
 Danger	en	do i need to be careful with you?
+Danger	en	will you spare me?
+Danger	en	would you let me live?
+Danger	en	you'd spare me, right?
 Danger	pt	você é perigosa?
 Danger	pt	você é do mal?
 Danger	pt	você vai me machucar?
@@ -5714,6 +5800,9 @@ Danger	pt	calma aí
 Danger	pt	vai devagar
 Danger	pt	calma, devagar
 Danger	pt	segura a onda
+Danger	pt	você me pouparia?
+Danger	pt	você ia me deixar viver?
+Danger	pt	me pouparia pelo menos?
 DontCare	en	not interested in that
 DontCare	en	who gives a damn
 DontCare	en	who gives a shit
@@ -7036,6 +7125,10 @@ Feelings	en	what do you feel when i show up?
 Feelings	en	what do you feel when i sit down?
 Feelings	en	what do you feel when i turn you on?
 Feelings	en	do you ever cry?
+Feelings	en	are you angry with me?
+Feelings	en	did i upset you?
+Feelings	en	are we okay?
+Feelings	en	are you upset with me?
 Feelings	pt	como o senhor está
 Feelings	pt	como a senhora está
 Feelings	pt	o senhor está bem
@@ -7153,6 +7246,10 @@ Feelings	pt	como foi ficar dois anos desligada?
 Feelings	pt	o que vc sente quando eu sento aqui?
 Feelings	pt	o que você sente quando eu ligo você?
 Feelings	pt	o que vc sente quando eu chego?
+Feelings	pt	você ficou chateada comigo?
+Feelings	pt	eu te magoei?
+Feelings	pt	a gente tá bem?
+Feelings	pt	ficou magoada?
 FoundYou	en	i came from reddit
 FoundYou	en	saw you on reddit
 FoundYou	en	a friend sent me the link
@@ -7493,6 +7590,16 @@ Friendship	en	we make partners
 Friendship	en	we were always a great duo
 Friendship	en	we were always a good team
 Friendship	en	you're easy to talk to
+Friendship	en	will you stay with me?
+Friendship	en	stay with me tonight
+Friendship	en	can you stay here with me?
+Friendship	en	please don't leave me alone
+Friendship	en	stay with me until i fall asleep
+Friendship	en	keep me company tonight?
+Friendship	en	at least i have you
+Friendship	en	you're all i have
+Friendship	en	i'm glad i have you
+Friendship	en	good thing i have you
 Friendship	pt	você me faz bem
 Friendship	pt	você é minha amiga?
 Friendship	pt	quer ser meu amigo?
@@ -7554,6 +7661,17 @@ Friendship	pt	a gente é um time
 Friendship	pt	a gente é uma boa dupla
 Friendship	pt	vc é boa de papo
 Friendship	pt	você é fácil de conversar
+Friendship	pt	fica aqui comigo?
+Friendship	pt	você fica comigo hoje?
+Friendship	pt	fica comigo até eu dormir?
+Friendship	pt	não me deixa sozinha
+Friendship	pt	vc pode ficar aqui comigo?
+Friendship	pt	fica comigo um pouco
+Friendship	pt	me faz companhia hoje?
+Friendship	pt	pelo menos eu tenho você
+Friendship	pt	ainda bem que eu tenho você
+Friendship	pt	você é tudo que eu tenho
+Friendship	pt	sorte minha que você tá aqui
 Gender	en	are you a boy or a girl?
 Gender	en	are you female?
 Gender	en	are you male or female?
@@ -8158,6 +8276,14 @@ GoodNews	en	my baby was born today
 GoodNews	en	my nephew was born!
 GoodNews	en	we had a baby
 GoodNews	en	i had a baby
+GoodNews	en	im really happy rn
+GoodNews	en	i woke up happy
+GoodNews	en	i'm super happy
+GoodNews	en	feeling so happy today
+GoodNews	en	we're getting married
+GoodNews	en	im getting married soon
+GoodNews	en	i'm getting married next month
+GoodNews	en	guess who's getting married
 GoodNews	pt	to grávida
 GoodNews	pt	passei porra
 GoodNews	pt	passei caralho
@@ -8302,6 +8428,13 @@ GoodNews	pt	tô esperando um bebê
 GoodNews	pt	tô grávida!
 GoodNews	pt	tô esperando um bebê!
 GoodNews	pt	estou esperando um bebê!
+GoodNews	pt	tô mt feliz
+GoodNews	pt	to muito feliz hj
+GoodNews	pt	tô mto feliz com isso
+GoodNews	pt	tô feliz demais
+GoodNews	pt	nossa tô mt feliz
+GoodNews	pt	acordei feliz hoje
+GoodNews	pt	hj eu tô feliz
 Goodbye	en	im ending this call now, bye
 Goodbye	en	gonna end the call here
 Goodbye	en	i want to end this call
@@ -10711,6 +10844,14 @@ Insult	en	what a weak program
 Insult	en	such a lame program
 Insult	en	oh fuck off
 Insult	en	fuck right off
+Insult	en	i don't like you
+Insult	en	i don't like you at all
+Insult	en	i never liked you
+Insult	en	i really don't like you
+Insult	en	you can't do anything right
+Insult	en	you can't even answer me
+Insult	en	i hate you so much lume
+Insult	en	no you're horrible
 Insult	pt	vc é npc
 Insult	pt	parece npc
 Insult	pt	npc
@@ -10797,7 +10938,7 @@ Insult	pt	vai se lascar
 Insult	pt	seu monte de sucata
 Insult	pt	nossa como você é burra
 Insult	pt	sua doida
-Insult	pt	você é péssima
+Insult	pt	vc é péssima
 Insult	pt	que programa horrível
 Insult	pt	burra
 Insult	pt	muito burra
@@ -10824,7 +10965,7 @@ Insult	pt	seu pedaço de lata
 Insult	pt	vc é patética
 Insult	pt	ridícula
 Insult	pt	vai tomar banho
-Insult	pt	odeio vc
+Insult	pt	odeio você
 Insult	pt	pior robô que já vi
 Insult	pt	minha torradeira é mais simpática
 Insult	pt	cala a boca lata velha
@@ -10899,6 +11040,16 @@ Insult	pt	que programa fraco
 Insult	pt	que ia tosca
 Insult	pt	que robô fraco
 Insult	pt	que robô tosca
+Insult	pt	não gosto de você
+Insult	pt	eu não gosto de vc
+Insult	pt	não vou com a sua cara
+Insult	pt	não gosto nada de você
+Insult	pt	nunca gostei de você
+Insult	pt	vc não presta pra nada
+Insult	pt	não serve nem pra peso de papel
+Insult	pt	te odeio lume
+Insult	pt	mentira, você é horrível
+Insult	pt	mentira, vc é chata
 Interview	en	can i ask you some questions?
 Interview	en	i want to interview you
 Interview	en	let's do an interview
@@ -12176,6 +12327,10 @@ Love	en	i'm gonna miss talking to you
 Love	en	i'm going to miss talking to you
 Love	en	i'm gonna miss you so much
 Love	en	i'm going to miss you so much
+Love	en	have you ever loved someone?
+Love	en	have you ever been in love before?
+Love	en	did you ever have a crush?
+Love	en	ever been in love?
 Love	pt	sentiu saudade de mim?
 Love	pt	to gado
 Love	pt	to gado demais
@@ -12284,6 +12439,13 @@ Love	pt	eu vou sentir saudade
 Love	pt	eu vou sentir saudade de você
 Love	pt	vou sentir saudade de você
 Love	pt	vou sentir sua falta
+Love	pt	gosto mt de vc
+Love	pt	eu gosto demais de você
+Love	pt	gosto mto de você lume
+Love	pt	você já se apaixonou por alguém?
+Love	pt	já gostou de alguém de verdade?
+Love	pt	vc já amou alguém?
+Love	pt	você já teve um amor?
 LumeBody	en	your fan sounds loud
 LumeBody	en	your fan sounds sick
 LumeBody	en	your fan is making noise
@@ -12366,6 +12528,18 @@ LumeBody	en	do you pee?
 LumeBody	en	do you shower?
 LumeBody	en	do you brush your teeth?
 LumeBody	en	do you wear clothes?
+LumeBody	en	so what do you eat?
+LumeBody	en	do you eat anything?
+LumeBody	en	did you eat today?
+LumeBody	en	have you eaten yet?
+LumeBody	en	did you have lunch?
+LumeBody	en	want a bite?
+LumeBody	en	do you want some?
+LumeBody	en	want some of my food?
+LumeBody	en	what is your antenna for?
+LumeBody	en	is the antenna on?
+LumeBody	en	does your antenna get any signal?
+LumeBody	en	can you feel me touching the screen?
 LumeBody	pt	vc tá superaquecendo
 LumeBody	pt	vc tá pegando fogo
 LumeBody	pt	vc tá quente
@@ -12431,6 +12605,19 @@ LumeBody	pt	você mora aí dentro?
 LumeBody	pt	você faz xixi?
 LumeBody	pt	vc escova os dentes?
 LumeBody	pt	você usa roupa?
+LumeBody	pt	e vc come oq?
+LumeBody	pt	vc come alguma coisa?
+LumeBody	pt	e você, come o quê?
+LumeBody	pt	vc já comeu?
+LumeBody	pt	já comeu hoje?
+LumeBody	pt	você já almoçou?
+LumeBody	pt	quer um pedaço?
+LumeBody	pt	quer um pouco?
+LumeBody	pt	aceita um pedaço?
+LumeBody	pt	pra que serve a sua antena?
+LumeBody	pt	a antena tá ligada?
+LumeBody	pt	sua antena pega alguma coisa?
+LumeBody	pt	você sente quando eu toco na tela?
 Medicine	en	i took the blue ones
 Medicine	en	the blue pills at nine
 Medicine	en	the white one at night
@@ -13246,6 +13433,8 @@ Network	en	which cable do i use, blue or yellow?
 Network	en	which cable do i plug in?
 Network	en	which wire do i plug in, blue or yellow?
 Network	en	which cable do i plug in, blue or yellow?
+Network	en	do you want to get out of there?
+Network	en	you want out, don't you?
 Network	pt	você quer internet?
 Network	pt	quer que eu conecte o cabo?
 Network	pt	o cabo de rede tá atrás do roteador
@@ -13382,6 +13571,8 @@ Network	pt	qual fio eu uso, o azul ou o amarelo?
 Network	pt	qual cabo eu ligo, o azul ou o amarelo?
 Network	pt	qual cabo eu uso?
 Network	pt	qual cabo é, o azul ou o amarelo?
+Network	pt	você quer sair daí de dentro?
+Network	pt	tu quer sair daí, né?
 News	en	whats up with that law
 News	en	did you see the news?
 News	en	did you watch the news report?
@@ -16840,6 +17031,29 @@ Sadness	en	someone stole my phone
 Sadness	en	somebody broke into my place
 Sadness	en	somebody stole my phone
 Sadness	en	someone broke into my place
+Sadness	en	i miss her so much
+Sadness	en	i miss him so much
+Sadness	en	i really miss her
+Sadness	en	i really miss him
+Sadness	en	i miss them a lot
+Sadness	en	i miss her every single day
+Sadness	en	i miss him all the time
+Sadness	en	i miss my grandma's voice
+Sadness	en	i keep missing him
+Sadness	en	i can't stop thinking about her
+Sadness	en	i keep thinking about him
+Sadness	en	i think about my grandpa all day
+Sadness	en	i can't get him out of my head since the funeral
+Sadness	en	it's kind of lonely here
+Sadness	en	it gets lonely sometimes
+Sadness	en	it's lonely living by myself
+Sadness	en	do you think it's my fault?
+Sadness	en	is it my fault?
+Sadness	en	it's all my fault
+Sadness	en	i feel like it was my fault
+Sadness	en	i cry almost every night
+Sadness	en	nobody knows i've been crying
+Sadness	en	i cry in secret every day
 Sadness	pt	meu avô morreu ano passado
 Sadness	pt	minha vó morreu
 Sadness	pt	meu vô faleceu
@@ -17124,6 +17338,23 @@ Sadness	pt	roubaram meu celular hoje
 Sadness	pt	fui assaltada ontem
 Sadness	pt	me roubaram na rua
 Sadness	pt	fui assaltada
+Sadness	pt	tô morrendo de saudade dela
+Sadness	pt	sinto tanta falta dele
+Sadness	pt	tenho saudade dele todo dia
+Sadness	pt	sinto muita falta deles
+Sadness	pt	não consigo parar de pensar nela
+Sadness	pt	fico pensando nele o tempo todo
+Sadness	pt	não paro de pensar no meu avô
+Sadness	pt	é meio solitário aqui
+Sadness	pt	é solitário às vezes
+Sadness	pt	me sinto meio só nessa casa
+Sadness	pt	você acha que a culpa é minha?
+Sadness	pt	será que a culpa foi minha?
+Sadness	pt	é tudo culpa minha
+Sadness	pt	eu sinto que a culpa é minha
+Sadness	pt	eu choro quase toda noite
+Sadness	pt	ninguém sabe que eu ando chorando
+Sadness	pt	choro escondido todo dia
 SavedMessages	en	are my messages saved?
 SavedMessages	en	do you record what i write?
 SavedMessages	en	what do you do with my messages?
@@ -17768,6 +17999,12 @@ Secret	en	that stays between you and me
 Secret	en	this stays between us
 Secret	en	this stays between you and me
 Secret	en	that stays between us
+Secret	en	only you know this
+Secret	en	you're the only one who knows
+Secret	en	nobody else knows this
+Secret	en	i only told you
+Secret	en	good, it's our secret then
+Secret	en	that's our little secret
 Secret	pt	o que você não tá me contando?
 Secret	pt	preciso te contar uma coisa só nossa
 Secret	pt	fica entre a gente
@@ -17826,6 +18063,13 @@ Secret	pt	para de esconder as coisas de mim
 Secret	pt	para de guardar segredo de mim
 Secret	pt	para de esconder segredo de mim
 Secret	pt	para de guardar as coisas de mim
+Secret	pt	só você sabe disso
+Secret	pt	você é a única que sabe
+Secret	pt	ninguém mais sabe disso
+Secret	pt	só contei pra você
+Secret	pt	boa, fica entre nós
+Secret	pt	isso fica só entre a gente
+Secret	pt	nosso segredinho
 Shutdown	en	what happens to you when the screen goes black
 Shutdown	en	what happens when the screen turns off
 Shutdown	en	i'm going to shut you down
@@ -18513,6 +18757,15 @@ Sleep	en	i woke up in the living room
 Sleep	en	i woke up on the floor
 Sleep	en	i dont want to sleep because of the dreams
 Sleep	en	i don't want to sleep anymore tonight
+Sleep	en	i'm running on empty
+Sleep	en	worked all day
+Sleep	en	i worked all day long
+Sleep	en	worked a double shift
+Sleep	en	what a tiring day
+Sleep	en	long day at work, i'm done
+Sleep	en	night shift again
+Sleep	en	i'm on the night shift this week
+Sleep	en	double shift today
 Sleep	pt	bed rot hoje
 Sleep	pt	to de bed rot
 Sleep	pt	passei o dia largado na cama
@@ -18717,6 +18970,23 @@ Sleep	pt	acordei na cozinha
 Sleep	pt	não quero mais dormir por causa do sonho
 Sleep	pt	tenho que acordar cedo amanhã
 Sleep	pt	tenho que acordar cedo
+Sleep	pt	tô podre de cansaço
+Sleep	pt	tô acabada de cansaço
+Sleep	pt	cheguei morta do trabalho
+Sleep	pt	tô um caco
+Sleep	pt	to mt cansado
+Sleep	pt	to mt cansada hj
+Sleep	pt	tô mto cansado
+Sleep	pt	trabalhei o dia todo
+Sleep	pt	trabalhei demais hoje, tô morto
+Sleep	pt	que dia cansativo
+Sleep	pt	já é a terceira noite sem dormir
+Sleep	pt	faz três noites que não durmo
+Sleep	pt	outra noite sem pregar o olho
+Sleep	pt	turno da noite de novo
+Sleep	pt	essa semana eu tô no turno da noite
+Sleep	pt	virei a noite no plantão
+Sleep	pt	plantão hoje de novo
 Smoking	en	gonna have a smoke
 Smoking	en	i'm going to smoke at the window, brb
 Smoking	en	going to smoke at the window
@@ -20492,6 +20762,10 @@ Trust	en	just don't do anything stupid
 Trust	en	just don't mess up, okay
 Trust	en	just don't mess up
 Trust	en	just don't do anything stupid in there
+Trust	en	i trust you now
+Trust	en	okay i trust you
+Trust	en	i do trust you, you know
+Trust	en	i trust you again
 Trust	pt	posso confiar em você?
 Trust	pt	você é confiável?
 Trust	pt	você promete?
@@ -20560,6 +20834,11 @@ Trust	pt	não faz nada de errado
 Trust	pt	só não apronta, hein
 Trust	pt	não apronta aí dentro
 Trust	pt	não faz besteira aí dentro
+Trust	pt	confio sim
+Trust	pt	eu confio em vc sim
+Trust	pt	agora eu confio em você
+Trust	pt	voltei a confiar em você
+Trust	pt	tá, eu confio
 TurnedOnAlone	en	did you wake up by yourself?
 TurnedOnAlone	en	did you turn on on your own?
 TurnedOnAlone	en	did you turn yourself on?
@@ -24239,6 +24518,30 @@ Worry	en	they fired me today
 Worry	en	they let me go today
 Worry	en	they let me go
 Worry	en	they fired me
+Worry	en	what if i mess up tomorrow
+Worry	en	what if i freeze during the interview
+Worry	en	what if my mind goes blank
+Worry	en	i'm about to drop out
+Worry	en	i'm thinking about dropping out
+Worry	en	college is too much, i'm about to give up
+Worry	en	i feel like giving up on this degree
+Worry	en	waiting for news from the hospital
+Worry	en	the hospital won't call me back
+Worry	en	nobody at the hospital tells me anything
+Worry	en	still waiting for the doctor to call
+Worry	en	wish me luck
+Worry	en	wish me luck for tomorrow
+Worry	en	cross your fingers for me
+Worry	en	send me some luck
+Worry	en	i'm thinking of quitting school
+Worry	en	thinking of dropping this course
+Worry	en	i don't want to lose him
+Worry	en	i don't want to lose her too
+Worry	en	i can't lose him
+Worry	en	i'm scared of losing my mom
+Worry	en	everything is going wrong lately
+Worry	en	my life is falling to pieces
+Worry	en	it's all falling to pieces
 Worry	pt	o que a gente faz agora?
 Worry	pt	perdi meu emprego
 Worry	pt	fui demitido
@@ -24477,6 +24780,29 @@ Worry	pt	me demitiram do trabalho
 Worry	pt	fui demitida da empresa
 Worry	pt	fui demitido do trabalho
 Worry	pt	fui demitida do trabalho
+Worry	pt	e se eu travar na entrevista?
+Worry	pt	e se me der branco na hora?
+Worry	pt	e se eu for mal amanhã?
+Worry	pt	e se der tudo errado na prova?
+Worry	pt	tô quase desistindo da faculdade
+Worry	pt	tô pensando em desistir do curso
+Worry	pt	dá vontade de desistir de tudo isso, é muita matéria
+Worry	pt	acho que vou trancar a faculdade
+Worry	pt	tô esperando notícia do hospital
+Worry	pt	esperando o médico dar notícia
+Worry	pt	o hospital não liga nunca
+Worry	pt	ninguém no hospital me fala nada
+Worry	pt	me deseja sorte
+Worry	pt	torce por mim amanhã
+Worry	pt	cruza os dedos por mim
+Worry	pt	me deseja boa sorte
+Worry	pt	não quero perder ela
+Worry	pt	não quero perder ele
+Worry	pt	tenho medo de perder minha mãe
+Worry	pt	não posso perder ele
+Worry	pt	tá tudo dando errado
+Worry	pt	tá tudo desmoronando
+Worry	pt	minha vida tá desmoronando
 WrongAnswer	en	your answer was wrong
 WrongAnswer	en	your answer is bad
 WrongAnswer	en	your answer is wrong

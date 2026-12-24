@@ -75,12 +75,14 @@ def answer(session, message, language):
         while len(players) > MAX_PLAYERS:
             players.popitem(last=False)
         line, reply, reading = talk.reply(message, language == 'pt')
-        return line, reply, reading, talk.name
+        return line, reply, reading, [talk.name, *talk.notes.personal()]
 
 
-def without_name(text, name):
-    """She may call the player by name, but the name is never saved."""
-    return re.sub(rf'\b{re.escape(name)}\b', '[name]', text, flags=re.I) if name else text
+def private(text, personal):
+    """What may be saved. She remembers names and the player's town during the conversation, but they are never saved."""
+    for word in filter(None, personal):
+        text = re.sub(rf'\b{re.escape(word)}\b', '[private]', text, flags=re.I)
+    return mask(text)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -158,15 +160,15 @@ class Handler(BaseHTTPRequestHandler):
         text = normal(text.replace('\0', '')).strip()[:MAX_TEXT]
         if not text:
             raise ValueError
-        line, reply, reading, name = answer(data['session'], text, language)
+        line, reply, reading, personal = answer(data['session'], text, language)
         reading = reading or {}
         crisis = line['intent'] == 'Crisis'  # someone may be in danger: the words are not kept and no rating is asked
-        text = '[not saved]' if crisis else without_name(mask(text), name)
+        text = '[not saved]' if crisis else private(text, personal)
         saved = None
         try:
             saved = database(
                 'insert into messages (session, language, text, intent, score, guess, line_id, reply, share) values (%s,%s,%s,%s,%s,%s,%s,%s,%s) returning id',
-                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], without_name(reply, name), share)).fetchone()[0]
+                (data['session'], language, text, line['intent'], reading.get('score'), reading.get('guess'), line['id'], private(reply, personal), share)).fetchone()[0]
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression']})

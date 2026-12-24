@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 from nlp.word_reader import WordReader, clean, no_accents
+from lume_notes import NoteRules, Notes, fold
 from lume_privacy import mask
 
 SHORT_ANSWERS = {word: answer for answer, words in {
@@ -46,6 +47,23 @@ STAYS_ON_TOPIC = 3  # a message is more likely to be about the same topic as her
 ASK_WHICH_TOPIC = .1  # a guess this weak becomes "is it about {a} or {b}?"
 SURE = .3  # below this, a short question that repeats her words is about her words
 QUICK_TOPICS = {'Unknown', 'Greeting', 'Goodbye', 'Crisis', 'Thanks', 'Testing', 'Agree', 'Refuse', 'Reaction', 'Swear', 'Understood'}
+GREETINGS_ARE_OVER = 3  # messages. After these, "boa noite" is a goodbye
+GOOD_NIGHT = re.compile(r'\bboa noite(?: lume)?$')
+STILL_SAD = 3  # messages after a loss without jokes. Fewer after other sad things
+KIND_WORDS = {'Thanks', 'Love', 'Hug', 'Friendship', 'Compliment', 'CareForLume', 'Goodbye', 'Sleep', 'Greeting', 'Understood', 'Agree', 'Refuse', 'Laugh', 'Apology'}  # these keep their own answers on a sad day
+LAUGHS = re.compile(r'\b(k{3,}|(ha|he|hua|rs){2,}\w*|lo+l|lmao|lmfao|rofl|zueira|zuera|zoeira|brincadeira|brinks|jk|kidding)\b')
+SURE_ABOUT_THEM = .6  # below this, "he is so messy" is about him, whatever the model says
+SURE_ON_A_SAD_DAY = .5
+SAME_QUESTION = .6  # how alike two questions are when they are the same one
+ASKED_TOO_OFTEN = 2  # times before this one
+ASKED_AGAIN_ON_PURPOSE = {'Joke', 'Perform', 'Math', 'Repeat'}
+BRINGS_UP_EVERY = 5  # messages between two notes she brings up by herself
+AGAIN_AFTER = 3  # messages before "you told me that before"
+LONGEST_QUOTE = 70
+NOT_JUST_A_NAME = .6  # "luna" is the pet's name, "goodbye" is not
+ALWAYS_NOTED = {'named', 'favorite', 'pet', 'home', 'job', 'study', 'plan'}
+NOTED_TOO = {'Likes', 'Pets', 'Family', 'Boss', 'Jobs', 'WorkHelp', 'Interview'}  # the new fact says more than her general lines about these
+TALKS = {'Tells', 'TellsBad', 'TellsGood', 'TellsHer', 'Word', 'Unknown'}  # not a question or an order
 MAYBE_CRISIS, BEST_IS_CRISIS = .18, .1  # lower than for other intents: offering help by mistake is better than joking by mistake
 
 # "my name is Ana". One word, and only words that can be a name.
@@ -96,7 +114,7 @@ ORDER = re.compile(OPENING + r'(?:'
     r'feche|liga|ligue|desliga|desligue|apaga|apague|cancela|cancele|acende|acenda|mostra|mostre|espera|espere|bota|bote|poe|ponha|coloca|coloque|'
     r'pega|pegue|traz|traga|responde|responda|mexe|mexa|comeca|comece|termina|ajuda|ajude|fica|fique|seja|promete|prometa|lembra|lembre|esquece|'
     r'esqueca|pensa|pense|imagina|imagine|adivinha|adivinhe|veja|manda|mande|leia|escolhe|escolha|confere|confira|age|finge|finja|volta|volte|sai|'
-    r'saia|some|suma|faz|tira|tire|muda|mude|cobre|cubra|vai (?:la|embora|devagar|com calma))|chega de|enough|(?:please |just )*(?:dont|'
+    r'saia|some|suma|faz(?! (?:\w+ ){1,3}(?:anos?|mes|meses|dias?|semanas?|horas?|tempo))|tira|tire|muda|mude|cobre|cubra|vai (?:la|embora|devagar|com calma))|chega de|enough|(?:please |just )*(?:dont|'
     r'do not) (?!know|care|want|like|think|have|feel|need|get|believe|understand|remember|see)\w+'
     r')\b')  # tells her to do something
 ABOUT_HER = re.compile(OPENING + r'(?:'
@@ -118,7 +136,7 @@ BAD_NEWS = re.compile(r'\b(?:'
     r'mandaram embora|errad[oa]|errei|quebrou|quebrei|quebrad[oa]|dor|dores|doi|doendo|ruim|ruins|pior|pessim[oa]|horrivel|mal|doente|tont[oa]|'
     r'sozinh[oa]|odeio|odio|raiva|saco|droga|problemas?|preocupad[oa]|nervos[oa]|ansios[oa]|estress\w+|culpa|demitid[oa]|demitiram|pres[oa]|'
     r'dividas?|devendo|atrasad[oa]|esqueci|infelizmente|nao aguento|nao consigo|nao suporto|susto|treco|medo|acabou|tarefas|hora extra|bagunca|'
-    r'falta|sofr\w+|fracass\w+|falhei|falhou|bronca|not good|not great|nada bom|nada bem'
+    r'falta|sofr\w+|fracass\w+|falhei|falhou|bronca|brig(?:a|as|am|ou|aram|amos|ando)|(?:always|keep|they|were) (?:fight|fighting|fought|arguing)|(?:fought|argued|arguing|had a fight) with|not good|not great|nada bom|nada bem'
     r')\b')  # something is wrong
 GOOD_NEWS = re.compile(r'\b(?:'
     r'won|passed|happy|glad|loved|liked|great|perfect|awesome|finally|finished|lucky|excited|proud|vacation|weekend|amazing|good news|so good|'
@@ -131,7 +149,7 @@ NOT_GOOD = re.compile(r'\b(?:'
     r')\b')  # turns the good news around
 HARD_TIMES = re.compile(r'\b(?:'
     r'cancer|tumou?r|hospital|icu|surgery|stroke|heart attack|coma|robbed|mugged|assaulted|car accident|crashed (?:my|the|our) car|ran away|'
-    r'(?:yelled|screamed|shouted) at me|hit me|beat me|(?:fight|fought) with (?:my|our)|uti|cirurgia|avc|infarto|internad[oa]|operad[oa]|assaltad[oa]|'
+    r'(?:yelled|screamed|shouted) at me|hit me(?! with| up)|beat me(?! at| in| to)|(?:fight|fought) with (?:my|our)|uti|cirurgia|avc|infarto|internad[oa]|operad[oa]|assaltad[oa]|'
     r'assaltaram|roubaram|me roubou|acidente|bati o carro|bateram no meu carro|fugiu|(?:gritou|gritaram|brigou|brigaram) comigo|me bateu|'
     r'bateu em mim|briguei com (?:meu|minha|o meu|a minha)'
     r')\b')  # with ABOUT_MYSELF: serious news about the player's life
@@ -233,6 +251,11 @@ def foreign(message):
     return 2 * sum(not 'a' <= c <= 'z' for c in letters) > len(letters)
 
 
+def alike(a, b):
+    """How many words two texts share, from 0 to 1."""
+    return sum(value * b.get(k, 0) for k, value in a.items())
+
+
 class Brain:
     """The parts every player shares: the word reader and the lines."""
 
@@ -241,10 +264,11 @@ class Brain:
         self.intents = self.reader.intents
         with open(folder + '/lume_lines.json', encoding='utf8') as f:
             lines = json.load(f)
-        self.lines = lines['lines']
+        self.lines = [dict(l, after=l['after'].split('|') if l.get('after') else []) for l in lines['lines']]
         self.common_words = set(lines['commonWords'].split())
         self.topics = {t['intent']: t for t in lines['topics']}  # the ones she can ask about: "is it about {a} or {b}?"
         self.vectors = {}
+        self.note_rules = NoteRules(folder + '/lume_notes.json')
 
     def vector(self, line, language):
         key = line['id'], language
@@ -273,6 +297,9 @@ class Conversation:
         self.last_text = None
         self.repeated = False  # her last reply was already a repetition
         self.name = None  # what the player asked to be called
+        self.notes = Notes(brain.note_rules)  # what the player told her in this conversation
+        self.questions = []  # (topic, message), the last ones
+        self.brought_up = 0  # the message in which she last brought up a note
 
     def line(self, line_id):
         return next(l for l in self.brain.lines if l['id'] == line_id)
@@ -292,6 +319,13 @@ class Conversation:
 
     def reply(self, message, portuguese):
         """Returns (line, text, reading). reading is None when the model was not needed."""
+        self.notes.turn += 1
+        line, out, reading = self.answer(message, portuguese)
+        if line['intent'] not in ('Private', 'Crisis'):
+            self.notes.write(message, line['intent'])
+        return line, out, reading
+
+    def answer(self, message, portuguese):
         text = plain(message)
         if CRISIS.search(text):
             return self.support(portuguese, None)
@@ -317,29 +351,51 @@ class Conversation:
             self.unsure = 0
             return self.say(self.next_line('Private'), portuguese, None)
 
-        r = self.brain.classify(message, self.last['intent'] if self.last else None)
+        r = self.brain.classify(message, self.talking_about(message))
         intent = r['guess'] if r['score'] >= self.brain.reader.min_score else 'Unknown'
         if answer == 'More' and self.last and self.last['intent'] in self.brain.intents:
             intent = self.last['intent']
         if r['crisis'] > MAYBE_CRISIS or r['crisis'] >= max(r['score'], BEST_IS_CRISIS):
             return self.support(portuguese, r)
+        fact = self.notes.hear(message)
         name, result = name_in(message), sum_in(message)
-        if PERSON_DIED.search(text) or PET_DIED.search(text):
+        works_there = fact and fact['kind'] == 'job'  # "i work at a hospital" is no bad news
+        asked = self.notes.asked(message)
+        in_context = asked and self.remember(*asked, portuguese)
+        if in_context:
+            pass
+        elif PERSON_DIED.search(text) or PET_DIED.search(text):
             intent, name = 'Sadness' if PERSON_DIED.search(text) else 'PetLoss', None
-        elif intent not in LISTENS and HARD_TIMES.search(text) and ABOUT_MYSELF.search(text):
+            self.notes.mourn()
+            self.notes.sad_until = self.notes.turn + STILL_SAD
+        elif intent not in LISTENS and HARD_TIMES.search(text) and ABOUT_MYSELF.search(text) and not works_there:
             intent, name = 'Worry', None
+            self.notes.sad_until = self.notes.turn + STILL_SAD - 1
         elif name:
             self.name = name
             if intent not in ('Sadness', 'Worry'):
                 intent = 'MyName'
         elif result:
             intent = 'MathZero' if result == 'zero' else 'Math'
-        elif intent == 'AskName' or (intent == 'Memory' and self.last and self.last['intent'] == 'MyName'):  # "will you remember it?"
+        elif intent in ('Greeting', 'Unknown') and GOOD_NIGHT.search(text) and (self.notes.turn > GREETINGS_ARE_OVER or len(text.split()) > 4):
+            intent = 'Sleep'
+        elif intent == 'AskName' and not (self.notes.pointer and '?' not in message) or (intent == 'Memory' and self.last and self.last['intent'] == 'MyName'):  # "will you remember it?"
             intent = 'AskName' if self.name else 'NoName'
-        elif (intent == 'Unknown' or r['score'] < SURE) and '?' in message and self.echoes(text):
-            intent = 'Echo'
+        else:
+            in_context = self.in_context(message, intent, r['score'], fact, portuguese)
+            if not in_context and (intent == 'Unknown' or r['score'] < SURE) and '?' in message and self.echoes(text):
+                intent = 'Echo'
+        if in_context:
+            self.unsure = 0
+            topic, words, about = (*in_context, message)[:3]
+            self.say(self.next_line(topic, about, portuguese), portuguese, r)
+            for mark, word in words.items():
+                self.fill('{' + mark + '}', word)
+            return self.last, self.last_text, r
         if intent == 'Unknown':
             kind, word = kind_of(message, self.brain.common_words)
+            if kind == 'Heavy':
+                self.notes.sad_until = self.notes.turn + STILL_SAD
             ask = self.unsure == 0 and kind in ('Word', 'Unknown') and r['guess'] == r['first'] and r['first_score'] > ASK_WHICH_TOPIC
             self.unsure += 1
             line, out, r = self.say(self.line('Unsure1') if ask else self.next_line(kind, message, portuguese), portuguese, r)
@@ -369,10 +425,152 @@ class Conversation:
         self.fill('{result}', (result or '').replace('.', ',' if portuguese else '.'))
         return self.last, self.fill('{name}', self.name or ''), r
 
+    def talking_about(self, message):
+        """The topic of her last line. When that line had none and the player says "it", the one before."""
+        if self.last and self.last['intent'] in self.brain.intents:
+            return self.last['intent']
+        return self.notes.last_topic(self.brain.intents, 2) if self.brain.note_rules.pointers.search(fold(message)[0]) else None
+
+    def in_context(self, message, intent, score, fact, portuguese):
+        """(topic, words that go in the line) when the answer is in what the player said before, or None."""
+        notes, rules, search = self.notes, self.brain.note_rules, fold(message)[0].strip()
+        text = plain(message)
+        if LAUGHS.search(text) or intent == 'GoodNews' and not NOT_GOOD.search(text):
+            notes.sad_until = 0
+        sad = notes.turn <= notes.sad_until
+        sure = intent != 'Unknown' and score >= (SURE_ON_A_SAD_DAY if sad and '?' not in message else SURE)
+        if intent == 'Sadness':
+            notes.sad_until = max(notes.sad_until, notes.turn + (STILL_SAD - 1 if score >= SURE else 1))
+        if rules.and_you.search(fold(message.replace('é ', 'eh '))[0].strip()):
+            if notes.last_topic(('NotedFavorite', 'Likes'), 1) and self.detail('Likes', notes.said[-1][1]):  # "my favorite color is green" "and yours?"
+                return 'Likes', {}, notes.said[-1][1]
+            return 'AndYou', {}
+        if rules.your_favorite.search(search):
+            said = next((text for _, text, _ in reversed(notes.said[-3:]) if self.detail('Likes', text)), None)
+            if said:
+                return 'Likes', {}, said
+        if self.asked_before(message, intent):
+            return 'Again', {}
+        if intent == 'GoodNews' and sad:  # "i couldn't even eat"
+            return 'StillSad', {}
+        if intent == 'Greeting' and not notes.last_topic(('Goodbye', 'Greeting'), 5):
+            plan = notes.to_bring_up(portuguese, 'plan')
+            if plan:
+                return 'RecallPlan', self.words(plan, portuguese)
+        someone, pointer = notes.someone(), notes.pointer
+        them = someone and notes.it(someone, portuguese)
+        known = someone and someone['turn'] == notes.turn  # this message is about them
+        if fact and fact['kind'] == 'named' and fact['who'] in notes.gone:
+            return 'AskedGone', self.words(fact, portuguese)
+        if known and pointer and someone['who'] in notes.gone and (intent != 'Sadness' or score < SURE_ABOUT_THEM and not BAD_NEWS.search(text)):
+            if '?' in message or QUESTION.search(text):
+                return ('AskGone', {'it': them}) if them else ('StillSad', {})
+            return 'StillSad' if BAD_NEWS.search(text) or intent in LISTENS else 'AboutGone', {}
+        if known and them and pointer and rules.and_them.search(search) and not someone['many']:  # "what do you think of her?"
+            return 'AskThem', {'it': them}
+        if intent in LISTENS and not (intent == 'Worry' and fact and fact['kind'] == 'job'):
+            return None
+        asks = '?' in message
+        if self.last and self.last['intent'] == 'NotedPet' and not asks and score < NOT_JUST_A_NAME:
+            name = notes.just_a_name(message)
+            if name and not NOT_A_NAME.fullmatch(plain(name['value'])):
+                fact = notes.keep(name)
+        if known and them and someone['well']:
+            return 'AboutThemWell', {'it': them}
+        if known and them and someone['sick'] and not someone['many'] and not fact:
+            notes.sad_until = max(notes.sad_until, notes.turn + 1)
+            return 'AboutThemSick', {'it': them}
+        if known and them and rules.proud.search(search) and not NOT_GOOD.search(text) and (pointer or fact is None):
+            return 'AboutThemGood', {'it': them}
+        mean = known and not someone['animal'] and rules.unkind.search(search)
+        bad = 'AboutThemMean' if mean else 'AboutThemBad' if BAD_NEWS.search(text) else None
+        if bad and known and them and not asks and not someone['many'] and intent in NOTED_TOO and not fact and not SAYS_YOU.search(text) and not LAUGHS.search(text):
+            notes.sad_until = max(notes.sad_until, notes.turn + 1)
+            return bad, {'it': them}
+        about_them = pointer and pointer.start() == 0 and intent in KIND_WORDS and not SAYS_YOU.search(text)  # "she said sorry" is no apology to Lume
+        if not about_them and self.detail(intent, message) and (sure or not sad) and not (fact and fact['kind'] in ('named', 'pet', 'favorite')):
+            return None
+        if fact and notes.speakable(fact, portuguese) and (not sure or fact['kind'] in ALWAYS_NOTED or intent in NOTED_TOO):
+            return 'Noted' + fact['kind'].capitalize() + ('s' if fact['many'] else ''), self.words(fact, portuguese)
+        kind = kind_of(message, self.brain.common_words)[0]
+        if intent in (QUICK_TOPICS | KIND_WORDS) - {'Unknown'} and not (pointer and pointer.start() == 0) or intent != 'Unknown' and (SAYS_YOU.search(text) and not asks or intent not in NOTED_TOO and notes.last_topic((intent,), 1)):
+            them = None  # "she thinks you're funny" is about Lume, "do you think she's right?" is not
+        starts = pointer and pointer.start() == 0 or known and notes.find('named', someone['who'])
+        if them and known and someone['who'] not in notes.gone and kind != 'Heavy' and (not sure or about_them or score < SURE_ABOUT_THEM and (starts or asks)):
+            if asks or kind[:3] == 'Ask':
+                return ('AskThem', {'it': them}) if pointer and kind in ('AskHer', 'AskIf') and not someone['many'] else None
+            if kind == 'Order':
+                return None
+            if someone['many']:
+                return ('AboutPets', {}) if someone['animal'] else None
+            if bad:
+                notes.sad_until = max(notes.sad_until, notes.turn + 1)
+                return bad, {'it': them}
+            return 'AboutPet' if someone['animal'] else 'AboutPerson', {'it': them}
+        if sure or kind not in TALKS:
+            return None
+        if sad and kind not in ('TellsGood', 'TellsHer') and intent not in KIND_WORDS:
+            return 'StillSad', {}
+        if notes.last_topic(('Left',), 1):
+            return 'Stayed', {}
+        topic = notes.last_topic(self.brain.intents, 1)
+        if topic and intent == 'Unknown' and topic not in QUICK_TOPICS and notes.said and rules.pointers.search(fold(message.replace('é ', 'eh '))[0].strip()):
+            both = self.brain.classify(notes.said[-1][1] + ' ' + message, topic)
+            if both['guess'] == topic and both['score'] >= SURE:
+                return topic, {}
+        note = kind in ('Tells', 'Word', 'Unknown') and notes.turn - self.brought_up >= BRINGS_UP_EVERY and notes.to_bring_up(portuguese)
+        if note:
+            self.brought_up = notes.turn
+            return 'Recall' + note['kind'].capitalize(), self.words(note, portuguese)
+        return None
+
+    def detail(self, intent, message):
+        """She has a new line about something in this message."""
+        text = plain(clean(message))
+        return any(l['when'] and l['id'] not in self.said and re.search(rf"\b(?:{l['when']})\b", text) for l in self.brain.lines if l['intent'] == intent and not l['parent'])
+
+    def words(self, fact, portuguese):
+        fact['used'] = True
+        return {'x': fact['value'], 'who': self.notes.who(fact, portuguese)}
+
+    def remember(self, kind, who, portuguese):
+        """The answer to "what's my cat's name?" or "what do you know about me?"."""
+        notes = self.notes
+        if kind == 'all':
+            facts = [notes.tell(f, portuguese) for f in notes.facts if notes.speakable(f, portuguese) and not notes.owners(f) & notes.gone]
+            if self.name:
+                facts.append(notes.rules.say['name']['pt' if portuguese else 'en'].replace('{x}', self.name))
+            return ('AskedAll', {'facts': '. '.join(facts[-3:])}) if facts else None
+        if who in notes.gone and kind != 'named':
+            return 'StillSad', {}
+        if kind in ('justSaid', 'told'):
+            said = notes.message_about(who) if kind == 'told' else notes.said[-1][1] if notes.said else None
+            if not said or NOT_REPEATED.search(plain(said)) or HEAVY.search(plain(said)):
+                return 'AskedNothing', {}
+            said = ' '.join(said.split())
+            if len(said) > LONGEST_QUOTE:
+                said = said[:LONGEST_QUOTE].rsplit(' ', 1)[0] + '...'
+            person = notes.person(who) if who else None
+            return 'AskedTold' if who else 'AskedJustSaid', {'said': said.rstrip('.'), 'it': person and notes.it(person, portuguese) or '', 'who': person and notes.who(person, portuguese) or ''}
+        fact = notes.find(kind, who or None) or kind == 'like' and notes.find('favorite')
+        if not fact or not notes.speakable(fact, portuguese):
+            return 'AskedNothing', {}
+        return 'AskedGone' if who in notes.gone else 'Asked' + fact['kind'].capitalize(), self.words(fact, portuguese)
+
+    def asked_before(self, message, intent):
+        """The player keeps asking the same thing."""
+        if '?' not in message or intent in QUICK_TOPICS | ASKED_AGAIN_ON_PURPOSE and intent != 'Unknown':
+            return False
+        question = self.brain.reader.vector(message)
+        times = sum(topic == intent and alike(question, self.brain.reader.vector(q)) >= SAME_QUESTION for topic, q in self.questions)
+        self.questions = (self.questions + [(intent, message)])[-20:]
+        return times >= ASKED_TOO_OFTEN
+
     def echoes(self, text):
         """A short question that repeats a word she just said: "the fan spins faster?"."""
-        words = text.split()
-        return len(words) <= 5 and any(len(w) > 3 and w not in self.brain.common_words and w in plain(self.last_text or '').split() for w in words)
+        words, before = text.split(), plain(self.notes.said[-1][1]).split() if self.notes.said else []
+        words = [w for w in words if w not in before]  # the player said it first
+        return len(text.split()) <= 5 and any(len(w) > 3 and w not in self.brain.common_words and w in plain(self.last_text or '').split() for w in words)
 
     def fill(self, mark, words):
         self.last_text = self.last_text.replace(mark, words)
@@ -393,11 +591,19 @@ class Conversation:
         options = [l for l in self.brain.lines if l['intent'] == intent and not l['parent'] and l['id'] != 'Unsure1']
         if message:
             text = plain(clean(message))
-            detail = [l for l in options if l['when'] and l['id'] not in self.said and re.search(rf"\b(?:{l['when']})\b", text)]
-            if detail:
-                return self.next_of(detail, message, portuguese)
+            new = [l for l in options if l['id'] not in self.said]
+            detail = [l for l in new if l['when'] and re.search(rf"\b(?:{l['when']})\b", text)]
+            changed, again = ([l for l in new if l['after'] and (intent in l['after']) == same and self.follows(l, same)] for same in (False, True))
+            if changed or detail or again:
+                return self.next_of(changed or detail or again, message, portuguese)
         in_order = intent in ('Sadness', 'MyName', 'Math')  # sad messages always get "i'm sorry" first
-        return self.next_of([l for l in options if not l['when']], None if in_order else message, portuguese)
+        return self.next_of([l for l in options if not l['when'] and not l['after']], None if in_order else message, portuguese)
+
+    def follows(self, line, same):
+        """This line was written for after certain topics: "earlier you were nice to me"."""
+        if line['intent'] == 'AndYou':
+            return self.notes.last_topic(line['after'], 2)
+        return self.notes.had(line['after'], AGAIN_AFTER if same else 1)
 
     def next_of(self, options, message=None, portuguese=False):
         """The line not said yet that shares the most words with the message, or simply the next one."""
@@ -407,10 +613,7 @@ class Conversation:
         line = options[0]
         if message:
             said = self.brain.reader.vector(message)
-            def shared(option):
-                hers = self.brain.vector(option, 'pt' if portuguese else 'en')
-                return sum(value * hers.get(k, 0) for k, value in said.items())
-            line = max(options, key=shared)
+            line = max(options, key=lambda option: alike(said, self.brain.vector(option, 'pt' if portuguese else 'en')))
         self.said.add(line['id'])
         return line
 

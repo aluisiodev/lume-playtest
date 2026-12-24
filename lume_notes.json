@@ -1,0 +1,1417 @@
+{
+ "animals": "(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)",
+ "relatives": "(?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)",
+ "women": "(?:mom|sister|daughter|wife|girlfriend|grandma|aunt)",
+ "men": "(?:dad|brother|son|husband|boyfriend|grandpa|uncle)",
+ "same": [
+  {
+   "word": "kitten",
+   "becomes": "cat"
+  },
+  {
+   "word": "kitty",
+   "becomes": "cat"
+  },
+  {
+   "word": "doggo",
+   "becomes": "dog"
+  },
+  {
+   "word": "puppy",
+   "becomes": "dog"
+  },
+  {
+   "word": "goldfish",
+   "becomes": "fish"
+  },
+  {
+   "word": "bunny",
+   "becomes": "rabbit"
+  },
+  {
+   "word": "mum",
+   "becomes": "mom"
+  },
+  {
+   "word": "mother",
+   "becomes": "mom"
+  },
+  {
+   "word": "father",
+   "becomes": "dad"
+  },
+  {
+   "word": "grandmother",
+   "becomes": "grandma"
+  },
+  {
+   "word": "grandfather",
+   "becomes": "grandpa"
+  },
+  {
+   "word": "best friend",
+   "becomes": "friend"
+  },
+  {
+   "word": "gatinho",
+   "becomes": "gato"
+  },
+  {
+   "word": "gatinha",
+   "becomes": "gata"
+  },
+  {
+   "word": "cachorrinho",
+   "becomes": "cachorro"
+  },
+  {
+   "word": "cachorrinha",
+   "becomes": "cachorra"
+  },
+  {
+   "word": "vo",
+   "becomes": "avo"
+  },
+  {
+   "word": "melhor amigo",
+   "becomes": "amigo"
+  },
+  {
+   "word": "melhor amiga",
+   "becomes": "amiga"
+  }
+ ],
+ "inPortuguese": "(?:cachorr\\w+|gat\\w+|papagaio|peixe|coelh\\w|tartaruga|calopsita|passarinho|cavalo|melhor amig\\w|mae|pai|irmao|irma|filh\\w|bebe|esposa|marido|namorad\\w|noiv\\w|amig\\w|chefe|vizinh\\w|professora?|avo|vo|primo|prima|tio|tia|mulher)",
+ "facts": [
+  {
+   "kind": "named",
+   "text": "\\bmy ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))(?:s name (?:is|was)| is called| is named|,? called|,? named|s called| goes by) ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\bi (?:have|got|adopted) an? (?:\\w+ )?((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))(?: thats| who is| whos)? (?:called|named) ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? (?:que )?(?:se )?(?:chama(?:va)?|chamad[oa])(?: de)? ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\bnome d[oa] (?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)) (?:e|eh) ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:his|her|their) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))(?:s name (?:is|was)| is called| is named|,? called|,? named|s called| goes by) ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b[oa] ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)) del[ea],? (?:que )?(?:se )?(?:chama|chamad[oa])(?: de)? ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:his|her|their) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": true,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\b[oa] ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)) del[ea],? (?:(?:a|o) )?([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": true,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:tenho|adotei|ganhei) uma? ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? (?:que )?(?:se )?(?:chama|chamad[oa]|de nome) ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:(?:his|her|its|their|the) name (?:is|was)|(?:he|she|it)s (?:called|named)|(?:he|she|it) is (?:called|named)) ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:ele|ela|esse|essa) (?:se )?chama(?:va)? ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\bo nome del[ea] (?:e|eh) ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:tem|tenho|temos|adotei|ganhei) uma? ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))(?: (?:mais )?\\w+)?,? (?:(?:a|o) )?([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\bi(?: have|ve got| got| adopted) an? (?:\\w+ )?((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? (?:(?:a|o) )?([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": true,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\bmy ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)),? ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": true,
+   "capital": true
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:vou chamar|batizei|batizamos|resolvi chamar|decidi chamar)(?: el[ea])?(?: de)? ([a-z][\\w-]{1,15})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:named|naming|calling|(?:ll|will|going to|gonna) call) (?:him|her|it) ([a-z][\\w-]{1,15})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:gave|got|bought) me an? (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\bme (?:deu|deram|trouxe) um (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "um ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\bme (?:deu|deram|trouxe) uma (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "uma ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:(?:i|we) (?:just |recently |finally |also )?(?:have|got|adopted|bought|rescued)|(?:ive|weve) (?:just )?(?:got|adopted)) (?:an?|one) (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:tenho|temos|adotei|adotamos|ganhei|ganhamos|comprei|resgatei|a gente (?:tem|adotou)|acab(?:ei|amos) de (?:adotar|ganhar|comprar|resgatar)) um (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "um ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:tenho|temos|adotei|adotamos|ganhei|ganhamos|comprei|resgatei|a gente (?:tem|adotou)|acab(?:ei|amos) de (?:adotar|ganhar|comprar|resgatar)) uma (?:\\w+ )?((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "uma ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:(?:i|we) (?:just |recently |finally |also )?(?:have|got|adopted|bought|rescued)|(?:ive|weve) (?:just )?(?:got|adopted)) ((?:two|three|four|five|six|a lot of|many|some|\\d+) (?:\\w+ )?(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)s?(?: and (?:an?|one|(?:two|three|four|five|six|a lot of|many|some|\\d+)) (?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)s?)?)\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": true,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:tenho|temos|adotei|adotamos|ganhei|ganhamos|comprei|resgatei|a gente (?:tem|adotou)|acab(?:ei|amos) de (?:adotar|ganhar|comprar|resgatar)) ((?:dois|duas|tres|quatro|cinco|seis|varios|varias|muitos|muitas|uns|umas|\\d+) (?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)s?(?: e (?:uma?|(?:dois|duas|tres|quatro|cinco|seis|varios|varias|muitos|muitas|uns|umas|\\d+)) (?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)s?)?)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": true,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "home",
+   "text": "\\b(?:i live|i am living|im living) (in|near|at|on) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "home",
+   "text": "\\b(?:eu )?moro (em|no|na|nos|nas|num|numa|perto) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "age",
+   "text": "\\bi(?:m| am) (\\d\\d)(?: years old| yo)\\b|\\bi(?:m| am) (?:only )?(\\d\\d)$",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": " years old",
+   "many": false,
+   "quiet": true,
+   "capital": false
+  },
+  {
+   "kind": "age",
+   "text": "\\b(?:eu )?tenho (\\d\\d) anos\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": " anos",
+   "many": false,
+   "quiet": true,
+   "capital": false
+  },
+  {
+   "kind": "job",
+   "text": "\\bi work (?:\\w+ )?(as|in|at|with|for) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "job",
+   "text": "\\bim an? (?:(?!retired|former|ex\\b)\\w+ )?((?:teacher|nurse|programmer|developer|doctor|lawyer|student|designer|driver|cook|chef|salesperson|engineer|cop|dentist|psychologist|artist|musician|singer|writer|journalist|accountant|architect|cashier|waiter|waitress|barista|secretary|electrician|mechanic|streamer|firefighter|barber|hairdresser|pharmacist|vet|analyst|manager|photographer|translator|illustrator|freelancer|librarian|plumber|carpenter|scientist))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "as a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "job",
+   "text": "\\bi am an? (?:(?!retired|former|ex\\b)\\w+ )?((?:teacher|nurse|programmer|developer|doctor|lawyer|student|designer|driver|cook|chef|salesperson|engineer|cop|dentist|psychologist|artist|musician|singer|writer|journalist|accountant|architect|cashier|waiter|waitress|barista|secretary|electrician|mechanic|streamer|firefighter|barber|hairdresser|pharmacist|vet|analyst|manager|photographer|translator|illustrator|freelancer|librarian|plumber|carpenter|scientist))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "as a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "job",
+   "text": "(?<!\\bmeu )(?<!\\bo )(?<!\\bdo )(?<!\\bno )(?<!\\bum )(?<!\\bde )(?<!\\bao )\\btrabalho (com|como|de|em|no|na|num|numa) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "job",
+   "text": "\\b(?:eu )?sou ((?:professora?|enfermeir[oa]|programadora?|desenvolvedora?|medic[oa]|advogad[oa]|estudante|designer|motorista|cozinheir[oa]|vendedora?|engenheir[oa]|policial|dentista|psicolog[oa]|artista|music[oa]|cantora?|escritora?|jornalista|contadora?|arquitet[oa]|atendente|garcom|garconete|secretari[oa]|pedreiro|eletricista|mecanic[oa]|streamer|bombeir[oa]|barbeir[oa]|cabeleireir[oa]|farmaceutic[oa]|veterinari[oa]|analista|gerente|entregador|fotograf[oa]|tradutora?|ilustradora?|autonom[oa]))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "como ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "study",
+   "text": "\\bi(?:m| am)? (?:study|studying|majoring in) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "study",
+   "text": "(?:\\beu estudo|^ ?estudo|\\bfaco faculdade de|to estudando|tou estudando|estou estudando|to cursando|curso faculdade de) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "study",
+   "text": "\\b(?:eu )?(?:faco|curso|to fazendo|to cursando) (?:faculdade de |curso de )?((?:engenharia|direito|medicina|administracao|psicologia|letras|historia|geografia|biologia|quimica|fisica|matematica|enfermagem|arquitetura|design|jornalismo|publicidade|pedagogia|contabeis|economia|nutricao|farmacia|odonto\\w*|veterinaria|fisioterapia|filosofia|sociologia|computacao|ti|ads|sistemas de informacao|ciencia da computacao|cinema|musica|moda|gastronomia|marketing|artes|teatro|educacao fisica))\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "favorite",
+   "text": "\\bmy favou?rite (\\w+) (?:is|are) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "favorite",
+   "text": "\\b(?:meu|minha) (\\w+) (?:favorit[oa]|preferid[oa]) (?:e|eh) (?:o |a )?((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 1,
+   "before": 0,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "(?<!\\bwould )(?<!\\bdo )(?<!\\bdid )\\bi (?:really |just |also |do |absolutely |kinda )?(?:like|love|enjoy|adore) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "\\b(?:im|i am) (?:really |very |so )?(?:into|a (?:big |huge )?fan of|obsessed with) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "(?<!\\bnao )(?<!\\bque )\\b(?:gosto|curto)(?: muito| demais| bastante| tanto)? (de|do|da|dos|das) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "(?<!\\bnao )(?<!\\bque )\\bcurto (?:muito |demais |bastante )?(?!muito|demais|bastante|de |do |da |dos |das )((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "de ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "\\bsou (?:muito )?(?:fa|viciad[oa]) (?:de|em|no|na) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "de ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "like",
+   "text": "(?<!\\bnao )(?<!\\bque )\\b(?:adoro|amo) (?:(o|a|os|as) )?((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "hate",
+   "text": "\\bi (?:really |just |also )?(?:hate|cant stand|dislike) ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "hate",
+   "text": "\\bi (?:really )?(?:dont|do not) (?:really )?like ((?:[\\w-]+ ?){1,6})",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "hate",
+   "text": "(?<!\\bque )\\b(?:odeio|detesto|nao suporto) (?:(o|a|os|as) )?((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "hate",
+   "text": "\\bnao (?:gosto|curto)(?: muito| nada)? (de|do|da|dos|das) ((?:[\\w-]+ ?){1,6})",
+   "pt": true,
+   "who": 0,
+   "before": 1,
+   "value": 2,
+   "start": "",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:i have|ive got|i got|theres|has) (?:an?|my|this|our) (?:\\w+ )?(exam|test|interview|appointment|meeting|trip|date|concert|presentation|party|wedding|flight|audition|surgery|deadline|recital|show|gig|job interview|doctors appointment)\\b(?=.*\\b(?:tomorrow|tonight|later|next week|next month|this weekend|this week|soon|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (?:an hour|\\w+ (?:hours|days|weeks)))\\b)",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "the ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:tomorrow|tonight|later|next week|next month|this weekend|this week|soon|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (?:an hour|\\w+ (?:hours|days|weeks))),? (?:i have|ive got|i got|is|its) (?:an?|my|this) (?:\\w+ )?(exam|test|interview|appointment|meeting|trip|date|concert|presentation|party|wedding|flight|audition|surgery|deadline|recital|show|gig|job interview|doctors appointment)\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "the ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\bmy (exam|test|interview|appointment|meeting|trip|date|concert|presentation|party|wedding|flight|audition|surgery|deadline|recital|show|gig|job interview|doctors appointment) is (?:tomorrow|tonight|later|next week|next month|this weekend|this week|soon|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (?:an hour|\\w+ (?:hours|days|weeks)))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "the ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:tenho|vou ter|vai ter|e|eh) (?:uma |minha |a )?(?:\\w+ de )?(prova|entrevista|consulta|reuniao|viagem|festa|apresentacao|aula|cirurgia|mudanca|formatura|audiencia)\\b(?=.*\\b(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b)",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:tenho|vou ter|vai ter|e|eh) (?:um |meu |o )?(teste|exame|encontro|show|casamento|voo|concurso|vestibular|jogo|campeonato|date)\\b(?=.*\\b(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b)",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "o ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco),? (?:eu )?(?:tenho|vou ter|vai ter|tem|e|eh) (?:uma |minha |a )?(prova|entrevista|consulta|reuniao|viagem|festa|apresentacao|aula|cirurgia|mudanca|formatura|audiencia)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco),? (?:eu )?(?:tenho|vou ter|vai ter|tem|e|eh) (?:um |meu |o )?(teste|exame|encontro|show|casamento|voo|concurso|vestibular|jogo|campeonato|date)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "o ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\bminha (prova|entrevista|consulta|reuniao|viagem|festa|apresentacao|aula|cirurgia|mudanca|formatura|audiencia) e (?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:pra|para a) (?:minha )?(prova|entrevista|consulta|reuniao|viagem|festa|apresentacao|aula|cirurgia|mudanca|formatura|audiencia) (?:d[aeo] )?(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "a ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:pro|para o) (?:meu )?(teste|exame|encontro|show|casamento|voo|concurso|vestibular|jogo|campeonato|date) (?:d[aeo] )?(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b",
+   "pt": true,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "o ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  },
+  {
+   "kind": "plan",
+   "text": "\\bfor (?:my|the|an?|tomorrows) (?:\\w+ )?(exam|test|interview|appointment|meeting|trip|date|concert|presentation|party|wedding|flight|audition|surgery|deadline|recital|show|gig|job interview|doctors appointment)(?: thats| which is)? (?:tomorrow|tonight|later|next week|next month|this weekend|this week|soon|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (?:an hour|\\w+ (?:hours|days|weeks)))\\b",
+   "pt": false,
+   "who": 0,
+   "before": 0,
+   "value": 1,
+   "start": "the ",
+   "end": "",
+   "many": false,
+   "quiet": false,
+   "capital": false
+  }
+ ],
+ "asks": [
+  {
+   "kind": "justSaid",
+   "text": "\\bwhat (?:were|was|are) we (?:just )?talking about\\b|\\bwhere were we\\b|\\b(?:sobre o que|do que) (?:e que )?a gente (?:tava|estava|ta) falando\\b|\\bonde (?:e que )?a gente (?:parou|tava)\\b",
+   "who": 0
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:whats|what is|what was|remember|know|guess|tell me|say) (?:his|her|their|its) names?\\b|\\b(?:qual|quais|lembra|sabe|diz|fala|adivinha)\\b.{0,20}\\bnomes? del[ea]s?\\b|\\bcomo (?:e que )?(?:o |a )?el[ea] (?:se )?chama",
+   "who": -1
+  },
+  {
+   "kind": "hate",
+   "text": "\\bwhat (?:did i say|do i say) i (?:hate|cant stand|dont like|dislike)\\b|\\bwhat cant i stand\\b|\\b(?:do )?que (?:foi que )?eu (?:disse|falei|contei) que (?:eu )?(?:nao gosto|odeio|detesto|nao suporto)\\b",
+   "who": 0
+  },
+  {
+   "kind": "like",
+   "text": "\\bwhat am i (?:really )?into\\b|\\bwhat (?:did i say|do i say) i (?:like|love|enjoy)\\b|\\b(?:do )?que (?:foi que )?eu (?:disse|falei|contei) que (?:eu )?(?:gosto|adoro|amo|curto)\\b",
+   "who": 0
+  },
+  {
+   "kind": "plan",
+   "text": "\\bwhat (?:do|did) i (?:say i )?have (?:tomorrow|tonight|later|next week|next month|this weekend|this week|soon|on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|in (?:an hour|\\w+ (?:hours|days|weeks)))\\b|\\b(?:o )?que (?:e que )?eu (?:tenho|vou fazer|vou ter) (?:no |na )?(?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b|\\b(?:o )?que (?:e que )?(?:tem|vai ter) (?:amanha|depois de amanha|semana que vem|mes que vem|hoje a noite|hoje a tarde|mais tarde|segunda|terca|quarta|quinta|sexta|sabado|domingo|no fim de semana|dia \\d+|daqui a pouco)\\b",
+   "who": 0
+  },
+  {
+   "kind": "home",
+   "text": "\\bwhere (?:do )?i live\\b|\\bonde (?:e que )?(?:eu )?moro\\b|\\bem que cidade (?:eu )?moro\\b",
+   "who": 0
+  },
+  {
+   "kind": "age",
+   "text": "\\bhow old (?:am i|i am)\\b|\\bwhats my age\\b|\\bquantos anos (?:e que )?eu tenho\\b|\\bqual (?:e )?(?:a )?minha idade\\b",
+   "who": 0
+  },
+  {
+   "kind": "plan",
+   "text": "\\b(?:remember|know) what i (?:have|had|got) (?:tomorrow|tonight|next week|this week|coming up)\\b|\\bwhen(?:s| is) my (?:exam|test|interview|appointment|trip|meeting)\\b|\\bquando (?:e )?(?:a )?minha (?:prova|entrevista|consulta|viagem|reuniao)\\b",
+   "who": 0
+  },
+  {
+   "kind": "all",
+   "text": "\\b(?:everything|all|what|things) (?:that )?(?:you|u) (?:already )?(?:know|remember|learned|saved|wrote) about me\\b|\\b(?:tudo|o|coisas) que (?:voce|vc|ce|tu) (?:ja )?(?:sabe|lembra|aprendeu|anotou|guardou) (?:sobre|de) mim\\b",
+   "who": 0
+  },
+  {
+   "kind": "justSaid",
+   "text": "\\bwhat (?:did i|have i) just (?:say|said|write|written|type|typed|tell you)\\b|\\bwhat was the last thing i said\\b|\\b(?:o )?que (?:foi que )?eu (?:acabei de|acabo de) (?:falar|dizer|escrever|digitar|te falar|te contar)\\b|\\brepete o que eu (?:falei|disse|escrevi)\\b|\\bqual foi a ultima coisa que eu (?:falei|disse|escrevi)\\b",
+   "who": 0
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:whats|what is|what was|remember|know|guess|tell me|say) (?:the name of )?my ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))(?:s name| called| is called| named)\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\bname of my ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\bhow is my ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)) called\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:qual|quale|como|lembra|sabe|diz|fala|adivinha|esqueceu)\\b.{0,25}\\bnome d[oa] (?:(?:meu|minha|nosso|nossa) )?((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\b(?:whats|what is|what was|remember) the ((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))s name\\b|\\bname of the ((?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\bcomo (?:e que )?(?:(?:o|a) )?(?:se )?(?:(?:meu|minha|nosso|nossa) )?(?:se )?chama(?:va)? (?:o |a )?(?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "\\bcomo (?:e que )?(?:o |a )?(?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo)) (?:se )?chama",
+   "who": 1
+  },
+  {
+   "kind": "told",
+   "text": "\\bwhat (?:did|have) i (?:say|said|tell you|told you|tell|told) about my ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "told",
+   "text": "\\b(?:do you )?remember (?:what i (?:said|told you) about )?my ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))$",
+   "who": 1
+  },
+  {
+   "kind": "told",
+   "text": "\\b(?:o )?que (?:foi que )?eu (?:ja )?(?:te )?(?:falei|disse|contei)(?: pra (?:voce|vc|ti))? (?:d[oa]|sobre) (?:o |a )?(?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))\\b",
+   "who": 1
+  },
+  {
+   "kind": "told",
+   "text": "\\b(?:voce |vc |ce |tu )?(?:se )?lembra d[oa] (?:meu|minha|nosso|nossa) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))$",
+   "who": 1
+  },
+  {
+   "kind": "favorite",
+   "text": "^(?:and )?my favou?rite (\\w+)$|^(?:e )?(?:a |o )?(?:minha|meu) (\\w+) (?:favorit|preferid)[oa]$",
+   "who": 1
+  },
+  {
+   "kind": "named",
+   "text": "^(?:and|e) (?:the name of |o nome d[oa] )?(?:o |a )?(?:my|(?:meu|minha|nosso|nossa)) ((?:best friend|mom|mum|mother|dad|father|brother|sister|son|daughter|baby|wife|husband|boyfriend|girlfriend|friend|boss|manager|neighbor|teacher|grandma|grandpa|grandmother|grandfather|cousin|uncle|aunt|roommate|melhor amig[oa]|mae|pai|irmao|irma|filh[oa]|bebe|esposa|marido|namorad[oa]|noiv[oa]|amig[oa]|chefe|vizinh[oa]|professora?|avo|vo|primo|prima|tio|tia|mulher)|(?:dog|doggo|puppy|cat|kitten|kitty|hamster|parrot|bird|fish|goldfish|rabbit|bunny|turtle|horse|cachorr[oa]|cachorrinh[oa]|gat[oa]|gatinh[oa]|papagaio|peixe|coelh[oa]|tartaruga|calopsita|passarinho|cavalo))$",
+   "who": 1
+  },
+  {
+   "kind": "job",
+   "text": "\\bwhere did i say i work\\b",
+   "who": 0
+  },
+  {
+   "kind": "home",
+   "text": "\\bwhere did i say i live\\b",
+   "who": 0
+  },
+  {
+   "kind": "favorite",
+   "text": "\\bwhats my favou?rite (\\w+)\\b|\\bwhat is my favou?rite (\\w+)\\b",
+   "who": 1
+  },
+  {
+   "kind": "favorite",
+   "text": "\\b(?:qual|lembra|sabe)\\b.{0,15}\\b(?:meu|minha) (\\w+) (?:favorit|preferid)",
+   "who": 1
+  },
+  {
+   "kind": "hate",
+   "text": "\\bwhat (?:do|did) i (?:say i )?(?:hate|not like|dislike)\\b|\\b(?:remember|know|guess) what i (?:hate|dont like|dislike)\\b|\\bwhat dont i like\\b|\\b(?:do|o) que (?:e que )?eu (?:mais )?(?:odeio|detesto|nao gosto)\\b",
+   "who": 0
+  },
+  {
+   "kind": "like",
+   "text": "\\bwhat (?:do|did) i (?:say i )?(?:like|love|enjoy)\\b|\\b(?:remember|know|guess) what i (?:like|love|enjoy)\\b|\\b(?:do|o) que (?:e que )?eu (?:mais )?(?:gosto|curto|amo|adoro)\\b|\\bquais (?:sao )?(?:os )?meus gostos\\b",
+   "who": 0
+  },
+  {
+   "kind": "job",
+   "text": "\\b(?:whats|what is|remember|know|guess) my job\\b|\\bwhat do i do (?:for (?:a living|work)|for work)\\b|\\bwhere do i work\\b|\\bwhat i do for (?:a living|work)\\b|\\b(?:com o que|com que|onde|em que|no que|de que|do que) (?:e que )?(?:eu )?trabalho\\b|\\b(?:onde|com o que|no que) eu trabalho\\b|\\bqual (?:e )?(?:a )?minha profissao\\b|\\bqual (?:e )?(?:o )?meu (?:trabalho|emprego)\\b|\\bo que eu faco da vida\\b",
+   "who": 0
+  },
+  {
+   "kind": "study",
+   "text": "\\bwhat do i study\\b|\\bwhat am i studying\\b|\\bwhats my major\\b|\\b(?:o )?que (?:e que )?eu (?:estudo|to estudando)\\b|\\bqual (?:e )?(?:a |o )?(?:minha faculdade|meu curso)\\b|\\bo que (?:e que )?eu faco (?:de|na) faculdade\\b|\\bque (?:curso|faculdade) (?:e que )?eu faco\\b",
+   "who": 0
+  },
+  {
+   "kind": "pet",
+   "text": "\\b(?:what|which) pets? do i have\\b|\\bdo i have (?:a |any )?pets?\\b|\\b(?:que|qual|quais) (?:os )?(?:bichos?|animal|animais|pets?) (?:e que )?eu tenho\\b|\\bquantos (?:bichos|animais|pets|gatos|cachorros) eu tenho\\b|\\bhow many (?:pets|cats|dogs|animals) do i have\\b|\\beu tenho (?:algum )?(?:bicho|animal|pet)\\b",
+   "who": 0
+  },
+  {
+   "kind": "plan",
+   "text": "\\bwhat (?:do|did) i (?:say i )?have (?:tomorrow|tonight|next week|this week|coming up)\\b|\\bwhat am i doing (?:tomorrow|tonight)\\b|\\bo que (?:e que )?eu (?:tenho|vou fazer|vou ter) (?:amanha|semana que vem|hoje a noite)\\b",
+   "who": 0
+  },
+  {
+   "kind": "all",
+   "text": "\\bwhat (?:do|did) you (?:already |even |actually )?(?:know|remember|learn|learned|write down|save) about me\\b|\\bwhat (?:do|can) you remember\\b|\\bwhat (?:did|have) i (?:already )?(?:say|said|tell|told)(?: to)?(?: you)?(?: so far| today| before| earlier)?$|\\b(?:do|did) you (?:even |still |actually )?(?:remember|listen to|hear) (?:what i (?:said|told you)|anything i (?:said|told you)|me at all|everything i said)\\b|\\btell me (?:what you know |something )about me\\b|\\bwhat have you learned about me\\b|\\bo que (?:e que )?(?:voce|vc|ce|tu) (?:ja )?(?:sabe|sabes|lembra|aprendeu|anotou|guardou|descobriu) (?:sobre mim|de mim|da gente|do que eu falei)\\b|\\b(?:voce|vc|ce|tu) (?:ainda |se |realmente )*(?:lembra|lembras) (?:do que eu (?:te )?(?:falei|disse|contei)|o que eu (?:te )?(?:falei|disse|contei)|de tudo que eu (?:falei|disse|contei))(?: antes| ate agora| hoje)?$|\\b(?:o )?que (?:foi que )?eu (?:ja )?(?:te )?(?:falei|disse|contei)(?: pra (?:voce|vc))?(?: antes| ate agora| hoje| de mim)?$|\\blembra do que eu (?:te )?(?:falei|disse|contei)(?: antes| ate agora| hoje)?$|\\bme fala o que (?:voce|vc) sabe (?:sobre|de) mim\\b",
+   "who": 0
+  }
+ ],
+ "justName": "(?:(?:(?:ele|ela|o nome|o nome del[ea]|seria) (?:e|eh) [oa] |(?:e|eh|o nome (?:e|eh)|o nome del[ea] (?:e|eh)|nome|(?:ele |ela )?(?:se )?chama|its|(?:his|her|its|the) name(?: is)?|name is|(?:he|she|it) is called|hes called|shes called) )?(?:[oa] )?)(?!(?:cinza|pret|branc|marrom|laranja|amarel|caramelo|malhad|pequen|grande|fof|lind|novinh|nov|velh|gord|magr|filhote|brav|mans|chat|macho|femea|gr[ae]y|black|white|brown|orange|small|tiny|big|cute|old|new|young|fat|fluffy|male|female|adorable|sweet|crazy|lazy)[oa]?\\b)([a-z][\\w-]{1,15})[ .!]*",
+ "cut": [
+  "and",
+  "but",
+  "because",
+  "so",
+  "when",
+  "if",
+  "that",
+  "which",
+  "while",
+  "cause",
+  "cuz",
+  "though",
+  "then",
+  "than",
+  "who",
+  "where",
+  "how",
+  "why",
+  "what",
+  "e",
+  "mas",
+  "porque",
+  "pq",
+  "que",
+  "quando",
+  "se",
+  "entao",
+  "enquanto",
+  "so",
+  "tambem",
+  "too",
+  "also",
+  "very",
+  "muito",
+  "demais",
+  "bastante",
+  "mesmo",
+  "hoje",
+  "today",
+  "now",
+  "agora",
+  "ontem",
+  "amanha",
+  "tomorrow",
+  "tonight",
+  "lume",
+  "lol",
+  "haha",
+  "kkk",
+  "kkkk",
+  "ne",
+  "ta",
+  "viu",
+  "right",
+  "lately",
+  "ultimamente",
+  "sabia",
+  "mais",
+  "more",
+  "most",
+  "way",
+  "really",
+  "just",
+  "only",
+  "sometimes",
+  "as",
+  "vezes",
+  "desde",
+  "since",
+  "until",
+  "ate",
+  "every",
+  "todo",
+  "toda",
+  "todos",
+  "todas",
+  "cada",
+  "everyday"
+ ],
+ "ends": [
+  "de",
+  "do",
+  "da",
+  "dos",
+  "das",
+  "com",
+  "em",
+  "no",
+  "na",
+  "nos",
+  "nas",
+  "o",
+  "a",
+  "os",
+  "as",
+  "the",
+  "of",
+  "in",
+  "at",
+  "with",
+  "to",
+  "for",
+  "um",
+  "uma",
+  "an",
+  "and",
+  "e",
+  "or",
+  "ou",
+  "on",
+  "by",
+  "pra",
+  "para",
+  "por",
+  "my",
+  "your",
+  "is",
+  "e",
+  "me",
+  "meu",
+  "minha",
+  "meus",
+  "minhas",
+  "nosso",
+  "nossa",
+  "seu",
+  "sua"
+ ],
+ "nothing": [
+  "im",
+  "ive",
+  "id",
+  "ill",
+  "is",
+  "was",
+  "has",
+  "had",
+  "did",
+  "does",
+  "are",
+  "were",
+  "who",
+  "sao",
+  "foi",
+  "era",
+  "tem",
+  "ta",
+  "eh",
+  "esta",
+  "fez",
+  "faz",
+  "disse",
+  "falou",
+  "said",
+  "says",
+  "you",
+  "u",
+  "ya",
+  "it",
+  "this",
+  "that",
+  "these",
+  "those",
+  "him",
+  "her",
+  "them",
+  "they",
+  "he",
+  "she",
+  "me",
+  "myself",
+  "us",
+  "isso",
+  "isto",
+  "voce",
+  "vc",
+  "vcs",
+  "ce",
+  "tu",
+  "te",
+  "ti",
+  "ela",
+  "ele",
+  "eles",
+  "elas",
+  "nada",
+  "tudo",
+  "nothing",
+  "everything",
+  "something",
+  "anything",
+  "algo",
+  "alguem",
+  "someone",
+  "anyone",
+  "everyone",
+  "nobody",
+  "ninguem",
+  "mim",
+  "here",
+  "there",
+  "aqui",
+  "la",
+  "ai",
+  "coisa",
+  "thing",
+  "things",
+  "coisas",
+  "stuff",
+  "muito",
+  "mais",
+  "menos",
+  "day",
+  "days",
+  "dia",
+  "one",
+  "ones",
+  "being",
+  "having",
+  "way",
+  "another",
+  "other",
+  "outro",
+  "outra",
+  "casa",
+  "home",
+  "not",
+  "nao",
+  "never",
+  "nunca",
+  "fingir",
+  "pretend",
+  "pra",
+  "para",
+  "for",
+  "lume"
+ ],
+ "swap": [
+  {
+   "word": "meu",
+   "becomes": "seu"
+  },
+  {
+   "word": "minha",
+   "becomes": "sua"
+  },
+  {
+   "word": "meus",
+   "becomes": "seus"
+  },
+  {
+   "word": "minhas",
+   "becomes": "suas"
+  },
+  {
+   "word": "nosso",
+   "becomes": "seu"
+  },
+  {
+   "word": "nossa",
+   "becomes": "sua"
+  },
+  {
+   "word": "eu",
+   "becomes": "você"
+  },
+  {
+   "word": "mim",
+   "becomes": "você"
+  },
+  {
+   "word": "my",
+   "becomes": "your"
+  },
+  {
+   "word": "our",
+   "becomes": "your"
+  },
+  {
+   "word": "me",
+   "becomes": "you"
+  },
+  {
+   "word": "i",
+   "becomes": "you"
+  },
+  {
+   "word": "im",
+   "becomes": "you're"
+  },
+  {
+   "word": "comigo",
+   "becomes": "com você"
+  }
+ ],
+ "andYou": "(?:^|(?<!\\bque )(?<!\\bquem )(?<!\\bqual )(?<!\\bonde )(?<!\\bcomo )\\b(?:and|e|but|mas) )(?:how about |what about )?(?:you|u|yourself|voce|vc|vcs|ce|tu|contigo|com voce|com vc)(?: lume)?(?:,? (?:tem|tambem|sente|gosta|faz|too|do you|are you|have any|has any|tem medo|ja sentiu))?\\s*\\?+$|^(?:are|do|did|have|were|can) you(?: too)?\\s*\\?+$|^(?:what|how) about you\\b.{0,12}$|^e (?:o|a) (?:sua|seu|teu|tua)\\s*\\?*$|^(?:voce|vc) tambem\\s*\\?+$|^(?:and )?yours\\s*\\?*$",
+ "leaving": "\\b(?:good ?night|gn|bye(?: bye)?|goodbye|see (?:you|ya)|cya|ttyl|(?:going|heading|off) to (?:bed|sleep)|gonna (?:go|sleep)|heading out|(?:have to|gotta|need to|should) (?:go|leave|sleep)|boa noite|tchau|xau|ate (?:mais|logo|ja|amanha)|fui|falou|flw|vou (?:dormir|sair|embora|indo|nessa|deitar|ter que ir)|(?:tenho que|preciso) (?:ir|dormir)|to (?:indo|saindo))(?:,? (?:now|agora|lume|ok|ta|viu|then|entao|bjs?|beijos?|beijo|for real|ja|amanha|tomorrow|later|depois|embora|to bed|dormir))*[ .!]*$",
+ "yourFavorite": "^(?:and |e |but |mas )?(?:whats |what is |which is |qual |qual e |cade )?(?:your|ur|a sua|o seu|a tua|o teu|sua|seu) (?:favou?rite|favorit[oa]|preferid[oa])(?: one)?\\s*\\?*$",
+ "sick": "\\b(?:sick|ill|unwell|hurt|injured|bleeding|limping|throwing up|vomiting|in pain|vet|dying|(?:very|getting|so) old|velh(?:o|a|inho|inha)|wont eat|not eating|missing|lost|doente|mal|passando mal|machucad[oa]|mancando|vomitando|vomitou|com dor|veterinari[oa]|sumiu|desaparec\\w+|se perdeu|nao voltou|ran away|didnt come (?:back|home)|perdid[oa]|nao quer comer|nao come|nao ta comendo|hospital|icu|uti|internad[oa]|surgery|cirurgia|cancer|tumou?r|stroke|avc|infarto|heart attack|coma|fell|caiu|(?:had an|in an|in a car|car) accident|sofreu (?:um )?acidente|acidente de|fever|febre|(?:has|got|with|caught) (?:a |the )?(?:cold|flu|covid|headache|infection)|cough\\w*|tossindo|gripad[oa]|gripe|resfriad[oa]|dengue|covid|infeccao|alzheimer\\w*|dementia|demencia|(?:is |hes |shes )?forgetting (?:things|everything|names)|esquecendo (?:as coisas|tudo|das coisas)|broke (?:his|her)|quebrou (?:o|a))\\b",
+ "unkind": "\\b(?:babaca|idiota|imbecil|escrot[oa]|insuportavel|gross[oa]|chat[oa]|ridicul[oa]|folgad[oa]|jerk|asshole|dick|(?:is|was|so|really|very|hes|shes|being|always) (?:\\w+ )?mean(?! that)|rude|awful|annoying|selfish|yell\\w*|scream\\w*|grit\\w+|ignor\\w+|cheated|traiu|lied|mentiu|left us|foi embora|dont talk|doesnt talk|nao fala comigo|nao (?:me )?liga|never calls)\\b",
+ "proud": "\\b(?:passed|got in|got into|graduated|won|got (?:the|a) (?:job|promotion|raise)|got promoted|engaged|got married|getting married|passou (?:no|na|em|de ano)|ganhou|conseguiu|se formou|foi promovid[oa]|casou|vai casar|noivou|foi aprovad[oa])\\b",
+ "well": "\\b(?:better|fine now|okay now|ok now|recovered|healthy|came home|back home|is home|went home|found (?:him|her|it)|melhorou|melhor|ta bem|esta bem|ficou bem|sarou|curou|recuperou|recebeu alta|teve alta|voltou pra casa|ja ta em casa|achei|achamos|apareceu)\\b",
+ "manyPointers": "\\b(?:they|them|their|theyre|theyve|eles|elas|deles|delas)\\b",
+ "pointers": "^(?:eh|foi|era|ta|tava|parece) |\\b(?:he|she|him|her|hers|his|hes|shes|they|them|theyre|theyve|it|its|ele|ela|eles|elas|dele|dela|deles|delas|nele|nela|del[ea]s?|esse|essa|isso|aquilo|disso|nisso)\\b",
+ "say": [
+  {
+   "kind": "named",
+   "en": "{who} is called {x}",
+   "pt": "{who} se chama {x}"
+  },
+  {
+   "kind": "pet",
+   "en": "you have {x}",
+   "pt": "você tem {x}"
+  },
+  {
+   "kind": "like",
+   "en": "you like {x}",
+   "pt": "você gosta {x}"
+  },
+  {
+   "kind": "hate",
+   "en": "you don't like {x}",
+   "pt": "você não gosta {x}"
+  },
+  {
+   "kind": "job",
+   "en": "you work {x}",
+   "pt": "você trabalha {x}"
+  },
+  {
+   "kind": "study",
+   "en": "you study {x}",
+   "pt": "você estuda {x}"
+  },
+  {
+   "kind": "favorite",
+   "en": "{who} is {x}",
+   "pt": "{who} é {x}"
+  },
+  {
+   "kind": "home",
+   "en": "you live {x}",
+   "pt": "você mora {x}"
+  },
+  {
+   "kind": "age",
+   "en": "you are {x}",
+   "pt": "você tem {x}"
+  },
+  {
+   "kind": "plan",
+   "en": "{x} is coming up",
+   "pt": "{x} tá chegando"
+  },
+  {
+   "kind": "name",
+   "en": "your name is {x}",
+   "pt": "o seu nome é {x}"
+  }
+ ],
+ "pronouns": "\\b(?:he|she|him|her|hers|his|hes|shes|ele|ela|dele|dela|nele|nela|they|them|their|theyre|theyve|eles|elas|deles|delas)\\b",
+ "andThem": "^(?:(?:and|e|but|mas) )?(?:(?:what|how) about )?(?:him|her|he|she|d?ele|d?ela)\\s*\\?+$|\\bo que (?:e que )?(?:voce|vc|ce|tu) acha del[ea]\\b|\\bwhat do (?:you|u) think (?:of|about) (?:him|her)\\b"
+}
