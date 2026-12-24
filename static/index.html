@@ -30,6 +30,7 @@ button:hover,button[aria-pressed=true]{background:#3b538c;border-color:var(--sof
 form{display:flex;gap:8px}
 form input{flex:1;background:#16213f;color:var(--ink);border:2px solid #3b538c;border-radius:4px;font:inherit;padding:0 12px;height:48px}
 form button,form button:hover{background:var(--accent);border-color:var(--accent);color:#1b1206}
+.meant{flex-basis:100%;padding:5px}.meant input{height:44px;font-size:16px}.meant button,.meant button:hover{background:none;color:var(--accent)}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 small,#about{color:var(--soft);font-size:15px;display:grid;gap:8px;justify-items:start}
@@ -53,13 +54,13 @@ a{color:var(--accent)}
 <script>{
 const $ = id => document.getElementById(id);
 const TEXT = {
-  en: {title: 'Talk to Lume', first: 'hi. is someone there?', hint: 'say something…', send: 'Send', awake: 'awake', thinking: 'thinking…', waking: 'waking up. This can take a minute…', good: 'made sense', bad: 'made no sense', unrated: 'not saved, try again', lost: 'this message was not saved', why: 'What went wrong? (optional)', reasons: {topic: 'wrong topic', forgot: 'forgot what I said', strange: 'strange answer', other: 'something else'},
+  en: {title: 'Talk to Lume', first: 'hi. is someone there?', hint: 'say something…', send: 'Send', awake: 'awake', thinking: 'thinking…', waking: 'waking up. This can take a minute…', good: 'made sense', bad: 'made no sense', unrated: 'not saved, try again', lost: 'this message was not saved', why: 'What went wrong? (optional)', reasons: {topic: 'wrong topic', forgot: 'forgot what I said', strange: 'strange answer', other: 'something else'}, meant: 'what did you mean?', thanks: 'thank you!',
     fail: 'Your message did not go through. Try again.', busy: 'Too many messages at once. Wait a minute.',
     intro: ['This is a test. Lume is the AI of a game in development, stuck in an old computer with no internet.', 'It answers with lines written by hand and will get things wrong. Rate them with the buttons.', 'Messages are saved. Do not write real names.'],
     notice: 'Relax: there is no sign-up. The chat is saved to make Lume and Pocket NPC, my other project, smarter. E-mails and phone numbers are erased before saving when they are spotted.',
     consent: 'Optional: the messages I send from now on may also be published on GitHub, without my name, to help other projects. Personal details are checked by hand first.',
     remove: 'Delete my messages', removed: 'Deleted.', kept: 'Could not delete. Try again.', contact: 'Questions? Write on GitHub'},
-  pt: {title: 'Converse com a Lume', first: 'oi. tem alguém aí?', hint: 'fala comigo…', send: 'Enviar', awake: 'acordada', thinking: 'pensando…', waking: 'acordando. Pode levar um minuto…', good: 'fez sentido', bad: 'não fez sentido', unrated: 'não salvou, tente de novo', lost: 'esta mensagem não foi salva', why: 'O que deu errado? (opcional)', reasons: {topic: 'não entendeu o assunto', forgot: 'esqueceu o que eu disse', strange: 'resposta estranha', other: 'outra coisa'},
+  pt: {title: 'Converse com a Lume', first: 'oi. tem alguém aí?', hint: 'fala comigo…', send: 'Enviar', awake: 'acordada', thinking: 'pensando…', waking: 'acordando. Pode levar um minuto…', good: 'fez sentido', bad: 'não fez sentido', unrated: 'não salvou, tente de novo', lost: 'esta mensagem não foi salva', why: 'O que deu errado? (opcional)', reasons: {topic: 'não entendeu o assunto', forgot: 'esqueceu o que eu disse', strange: 'resposta estranha', other: 'outra coisa'}, meant: 'o que você quis dizer?', thanks: 'valeu!',
     fail: 'Sua mensagem não foi enviada. Tente de novo.', busy: 'Muitas mensagens de uma vez. Espere um minuto.',
     intro: ['Isto é um teste. A Lume é a IA de um jogo em desenvolvimento, presa num computador antigo e sem internet.', 'Ela responde com falas escritas à mão e vai errar. Avalie cada uma nos botões.', 'As mensagens ficam salvas. Não escreva nomes reais.'],
     notice: 'Pode ficar à vontade: não tem cadastro. A conversa fica salva para deixar a Lume e o Pocket NPC, meu outro projeto, mais espertos. E-mails e telefones são apagados antes de salvar quando são reconhecidos.',
@@ -95,11 +96,28 @@ const addRating = (row, id) => {
     return b;
   };
   const answers = [], reasons = [];
-  for (const [reason, text] of Object.entries(t.reasons)) button(text, reasons, {good: false, reason});
-  const hide = () => { why.remove(); for (const x of reasons) x.remove(); };
+  const meant = document.createElement('form'), words = document.createElement('input'), send = document.createElement('button'), spoken = language;
+  meant.className = 'meant'; words.maxLength = 200; words.autocomplete = 'off'; words.placeholder = words.ariaLabel = t.meant; send.textContent = t.send;
+  meant.append(words, send);
+  meant.onsubmit = async e => {
+    e.preventDefault();
+    if (!words.value.trim() || send.disabled) return;
+    send.disabled = true;
+    const r = await post('api/meant', {id, language: spoken, text: words.value}).then(r => r.json()).catch(() => null);
+    send.disabled = false;
+    if (r?.help) { meant.remove(); add('lume', r.help); return; }
+    failed.textContent = r?.ok ? t.thanks : t.unrated;
+    if (r?.ok) meant.remove();
+  };
+  for (const [reason, text] of Object.entries(t.reasons)) button(text, reasons, {good: false, reason}, () => {
+    if (reason !== 'topic') { meant.remove(); return; }
+    failed.before(meant); words.focus({preventScroll: true}); meant.scrollIntoView({block: 'nearest'});
+  });
+  const hide = () => { why.remove(); meant.remove(); for (const x of reasons) x.remove(); };
   button(t.good, answers, {good: true}, hide);
   button(t.bad, answers, {good: false}, () => {
     for (const x of reasons) x.ariaPressed = 'false';
+    meant.remove();
     failed.before(why, ...reasons); row.scrollIntoView({block: 'nearest'});
   });
   box.append(...answers, failed); row.append(box); $('log').scrollTop = $('log').scrollHeight;
