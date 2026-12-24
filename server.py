@@ -147,6 +147,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.message(data)
             elif self.path == '/api/rating':
                 self.rating(data)
+            elif self.path == '/api/meant':
+                self.meant(data)
             elif self.path == '/api/delete':
                 self.change('delete from messages where session = %s', (data['session'],))
             else:
@@ -181,14 +183,31 @@ class Handler(BaseHTTPRequestHandler):
         reason = data.get('reason')
         if reason is not None and (data['good'] or reason not in REASONS):
             raise ValueError
-        self.change('update messages set good = %s, reason = %s where id = %s and session = %s', (data['good'], reason, data['id'], data['session']))
+        self.change('update messages set good = %s, reason = %s, meant = case when %s then meant end where id = %s and session = %s',
+                    (data['good'], reason, reason == 'topic', data['id'], data['session']))
 
-    def change(self, sql, values=()):
+    def meant(self, data):
+        """The player explains a message that she got wrong. She does not answer, unless it is about being in danger."""
+        text, language = data['text'], data['language']
+        if type(data['id']) is not int or not isinstance(text, str) or language not in ('en', 'pt'):
+            raise ValueError
+        text = normal(text.replace('\0', '')).strip()[:MAX_TEXT]
+        if not text:
+            raise ValueError
+        with lock:
+            talk, alone = players.get(data['session']), Conversation(brain)
+            line, reply, _ = alone.reply(text, language == 'pt')
+            personal = [name for t in (talk, alone) if t for name in (t.name, *t.notes.personal())]
+        crisis = line['intent'] == 'Crisis'
+        self.change('update messages set meant = %s where id = %s and session = %s',
+                    ('[not saved]' if crisis else private(text, personal), data['id'], data['session']), help=reply if crisis else None)
+
+    def change(self, sql, values=(), **more):
         try:
             database(sql, values)
         except psycopg.Error:
-            return self.send_json(503, {'error': 'not saved'})
-        self.send_json(200, {'ok': True})
+            return self.send_json(503, {'error': 'not saved', **more})
+        self.send_json(200, {'ok': True, **more})
 
     def log_message(self, *args):
         pass  # no visitor addresses in the logs
@@ -201,7 +220,8 @@ def prepare():
         score real, guess text, line_id text not null, reply text not null, good boolean)''')
     # share is true only when the player agreed to have the message published.
     database('''alter table messages add column if not exists share boolean not null default false,
-        add column if not exists version text, add column if not exists source text, add column if not exists reason text''')
+        add column if not exists version text, add column if not exists source text, add column if not exists reason text,
+        add column if not exists meant text''')
 
 
 if __name__ == '__main__':

@@ -17,7 +17,7 @@ SESSION, OTHER = 'a' * 32, 'b' * 32
 
 def rows():
     with psycopg.connect(os.environ['DATABASE_URL']) as db:
-        return db.execute('select text, good, reason, source, share, session from messages order by id').fetchall()
+        return db.execute('select text, good, reason, source, share, session, meant from messages order by id').fetchall()
 
 
 class Privacy(unittest.TestCase):
@@ -113,7 +113,7 @@ class Site(unittest.TestCase):
         self.assertTrue(said['saved'])
         rate = lambda **data: self.ask('POST', '/api/rating', {'session': SESSION, 'id': said['id'], **data})[0]
         self.assertEqual(rate(good=False, reason='topic'), 200)
-        self.assertEqual(rows(), [('i like tea', False, 'topic', 'reddit', False, SESSION)])
+        self.assertEqual(rows(), [('i like tea', False, 'topic', 'reddit', False, SESSION, None)])
         self.assertEqual(rate(good=True), 200)
         self.assertEqual(rows()[0][1:3], (True, None))
         self.assertEqual(rate(good=True, reason='topic'), 400)
@@ -124,6 +124,22 @@ class Site(unittest.TestCase):
             self.say(text, language='pt' if 'joão' in text else 'en')
         self.assertEqual([r[0] for r in rows()], [
             'meu chefe se chama [private]', 'my name is [private] and i like tea', 'my cat is called [private]', '[private] me ligou'])
+
+    def test_what_the_player_meant(self):
+        self.say('my friend is called Bruno')
+        wrong = self.say('that was sick')['id']
+        rate = lambda **data: self.ask('POST', '/api/rating', {'session': SESSION, 'id': wrong, **data})
+        meant = lambda text, session=SESSION: self.ask('POST', '/api/meant', {'session': session, 'id': wrong, 'language': 'en', 'text': text})
+        rate(good=False, reason='topic')
+        self.assertEqual(meant('i meant that bruno did something cool'), (200, {'ok': True, 'help': None}))
+        self.assertEqual(rows()[1][6], 'i meant that [private] did something cool')
+        meant('not mine', OTHER)
+        self.assertEqual(rows()[1][6], 'i meant that [private] did something cool')
+        self.assertIn('988', meant('i want to kill myself')[1]['help'])
+        self.assertEqual(rows()[1][6], '[not saved]')
+        self.assertEqual(meant('  ')[0], 400)
+        rate(good=True)
+        self.assertIsNone(rows()[1][6])
 
     def test_danger_is_not_kept(self):
         self.assertIsNone(self.say('i want to kill myself')['id'])
