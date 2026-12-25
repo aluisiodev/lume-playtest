@@ -159,6 +159,21 @@ class Site(unittest.TestCase):
         self.assertIsNone(self.say('i want to kill myself')['id'])
         self.assertEqual(rows()[0][0], '[not saved]')
 
+    def test_the_demo_of_pocket_npc(self):
+        say = lambda text, **more: self.ask('POST', '/api/demo', {'session': SESSION, 'language': 'en', 'text': text, 'character': 'Mira', 'topic': 'Hello', 'score': 0.5, **more})[0]
+        self.assertEqual([say('Hi Mira, is Pip yours?'), say('Karen is my boss'), say('i want to kill myself')], [200] * 3)
+        self.assertEqual([r[0] for r in rows()], ['Hi mira, is pip yours?', '[private] is my boss'])
+        self.assertEqual(server.database('select distinct source, line_id, intent, share from messages').fetchall(), [('pocket-npc', 'Mira', 'Hello', False)])
+        self.assertEqual([say('hi', character='Lume'), say('hi', topic='a b'), say('hi', score=2), say('hi', score=float('nan')), say(' ')], [400] * 5)
+
+    def test_only_the_demo_may_send_from_another_site(self):
+        for path, origin, allowed in (('/api/demo', server.DEMO, server.DEMO), ('/api/delete', server.DEMO, server.DEMO),
+                                      ('/api/demo', 'https://example.com', None), ('/api/message', server.DEMO, None)):
+            c = http.client.HTTPConnection(*self.http.server_address)
+            c.request('OPTIONS', path, headers={'Origin': origin})
+            self.assertEqual(c.getresponse().getheader('Access-Control-Allow-Origin'), allowed, path)
+            c.close()
+
     def test_delete_only_reaches_your_own(self):
         self.say('hi')
         self.say('hello', OTHER)
