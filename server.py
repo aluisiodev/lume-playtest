@@ -25,6 +25,10 @@ LIMITS = {'GET': (120, 600), 'POST': (30, 60)}  # requests per visitor, in how m
 SESSION = re.compile(r'[a-f0-9]{32}')
 SOURCE = re.compile(r'[a-z0-9-]{1,20}')  # ?from=reddit in the link
 VERSION = os.environ.get('RENDER_GIT_COMMIT', '')[:7] or None
+DEMO = 'https://aluisiodev.github.io'  # the Pocket NPC demo sends messages here when the visitor ticks the box
+DEMO_PATHS = ('/api/demo', '/api/delete')
+CHARACTERS = re.compile(r'\b(?:Mira|Pip)\b', re.I)  # of the demo: not names of people
+TOPIC = re.compile(r'[A-Za-z0-9]{1,40}')
 REASONS = ('topic', 'forgot', 'strange', 'other')  # why an answer made no sense
 SALT = os.urandom(16)  # new at every start, so a visitor code never leads back to an address
 
@@ -105,6 +109,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Security-Policy', POLICY)
         self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Cache-Control', cache)
+        if self.path in DEMO_PATHS:
+            self.send_header('Vary', 'Origin')
+            if self.headers.get('Origin') == DEMO:
+                self.send_header('Access-Control-Allow-Origin', DEMO)
+                self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+                self.send_header('Access-Control-Max-Age', '86400')
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)
@@ -128,6 +138,11 @@ class Handler(BaseHTTPRequestHandler):
 
     do_HEAD = do_GET
 
+    def do_OPTIONS(self):
+        """The browser asks if the demo may send its messages."""
+        if not self.too_many('GET'):
+            self.send_json(200 if self.path in DEMO_PATHS else 404, {})
+
     def read_json(self):
         size = int(self.headers.get('Content-Length') or 0)
         if not 0 < size <= MAX_BODY:
@@ -147,6 +162,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if self.path == '/api/message':
                 self.message(data)
+            elif self.path == '/api/demo':
+                self.demo(data)
             elif self.path == '/api/rating':
                 self.rating(data)
             elif self.path == '/api/meant':
@@ -178,6 +195,21 @@ class Handler(BaseHTTPRequestHandler):
         except psycopg.Error as e:
             print('could not save:', type(e).__name__, file=sys.stderr, flush=True)
         self.send_json(200, {'id': None if crisis else saved, 'text': reply, 'expression': line['expression'], 'saved': saved is not None})
+
+    def demo(self, data):
+        """A message from the Pocket NPC demo, with the topic that the package understood. Lume's own answer is not used."""
+        text, language, who, topic, score = data['text'], data['language'], data['character'], data['topic'], data['score']
+        if (not isinstance(text, str) or language not in ('en', 'pt') or who not in ('Mira', 'Pip')
+                or not TOPIC.fullmatch(str(topic)) or type(score) not in (int, float) or not 0 <= score <= 1):
+            raise ValueError
+        text = normal(text.replace('\0', '')).strip()[:MAX_TEXT]
+        if not text:
+            raise ValueError
+        line, _, _, text, _ = answer(data['session'], CHARACTERS.sub(lambda m: m[0].lower(), text), language)
+        if line['intent'] == 'Crisis':  # not kept
+            return self.send_json(200, {'ok': True})
+        self.change("insert into messages (session, language, text, intent, score, line_id, reply, version, source) values (%s,%s,%s,%s,%s,%s,'',%s,'pocket-npc')",
+                    (data['session'], language, text, topic, score, who, VERSION))
 
     def rating(self, data):
         if type(data['id']) is not int or type(data['good']) is not bool:
